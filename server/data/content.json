@@ -1,0 +1,867 @@
+{
+  "site": {
+    "name": "Bethel Associates",
+    "tagline": "A Home Changes Everything",
+    "logo": "/uploads/2023/08/Bethel-Associates-logo_page-0001.jpg",
+    "intro": "Bethel Associates was built in 2005. Real Estate is the foundation of our business. Bethel Associates’ is a mainland for Real Estate and Property Management Services, an organization adjusting the Bangalore metropolitan city.",
+    "address": "218, 1st cross, Arogyappa layout, kammanahalli Bangalore 560084",
+    "email": "bethel.realestate@gmail.com",
+    "phone": "9845608007",
+    "tel": "+919845608007",
+    "whatsapp": "https://wa.me/919845608007",
+    "social": [
+      {
+        "label": "Facebook",
+        "key": "facebook",
+        "href": "https://www.facebook.com/BethelAssociates.in/"
+      },
+      {
+        "label": "Instagram",
+        "key": "instagram",
+        "href": "https://www.instagram.com/bethel_associates/"
+      },
+      {
+        "label": "LinkedIn",
+        "key": "linkedin",
+        "href": "https://www.linkedin.com/in/bethel-associates-b6076b2a2/"
+      },
+      {
+        "label": "YouTube",
+        "key": "youtube",
+        "href": "https://youtube.com/@BethelAssociates?si=W7e_v-rtf8o3JGpE"
+      }
+    ],
+    "map": "https://maps.google.com/maps?q=Bethel%20Associates%2C218%2C%201st%20cross%2C%20Arogyappa%20layout%2C%20kammanahalli%20Bangalore%20560084%20kammanahalli&t=m&z=13&output=embed&iwloc=near",
+    "copyright": "Copyright© 2023 Bethel Associates. Powered by: Shanthatech.com",
+    "poweredBy": {
+      "label": "Shanthatech.com",
+      "href": "http://www.Shanthatech.com"
+    },
+    "footerBg": "/uploads/2023/10/g2-3.jpg"
+  },
+  "home": {
+    "heroSlides": [
+      {
+        "src": "/uploads/2023/11/Banner-1920-x-750-px.png",
+        "mobile": "/uploads/2023/11/Banner-1920-x-750-px-1920-x-1080-px.png",
+        "alt": "Bethel Associates - The simplest way to manage your real estate assets, commercial or residential in trustful hands."
+      },
+      {
+        "src": "/uploads/2023/11/real-estate-banner-1920-x-750-px.png",
+        "mobile": "/uploads/2023/11/real-estate-banner-1920-x-750-px-1920-x-1080-px.png",
+        "alt": "Bethel Associates - We strive to offer our customers the right place at the right value, from the best available options."
+      },
+      {
+        "src": "/uploads/2023/10/g1-1.jpg",
+        "mobile": "/uploads/2023/10/g1.jpg",
+        "alt": "Bethel Associates project aerial view",
+        "overlay": true
+      }
+    ],
+    "intro": {
+      "title": "Bethel Associates",
+      "kicker": "FOR 18 YEARS, WE HAVE BEEN AROUND EVERY ASPECT OF CUSTOMER DELIGHT",
+      "text": "Bethel Associates was built in 2005. Real Estate is the foundation of our business. Bethel Associates’ is a mainland for Real Estate and Property Management Services, an organization adjusting the Bangalore metropolitan city.",
+      "cta": {
+        "label": "Contact Us",
+        "to": "/contact-us"
+      },
+      "images": [
+        "/uploads/2023/10/lodha-hinjewadi-jdg.webp",
+        "/uploads/2023/10/4.webp"
+      ],
+      "badge": "Years of experience",
+      "bg": "/uploads/2023/11/bg-01-min.jpg",
+      "shape": "/uploads/2023/11/img-shape-01-min.png"
+    },
+    "who": {
+      "kicker": "About",
+      "title": "WHO WE ARE?",
+      "text": "Established in the year 2005,Bethel Associates in Kammanahalli,Bangalore is a top player in the category Estate Agents in the Bangalore. This well-known establishment acts as a one-stop destination servicing customers both local and from other parts of Bangalore. Over the course of it’s journey, this business has established a firm foothold in it’s industry.The belief that customer satisfaction is as important as their services.",
+      "list": [
+        "Properties",
+        "Plots",
+        "Apartments",
+        "Professional Services",
+        "Convenient payment options"
+      ],
+      "badge": {
+        "value": "18+",
+        "label": "Years of experience"
+      },
+      "images": [
+        "/uploads/2023/10/g2-2.jpg",
+        "/uploads/2023/10/1681886970_lodhamtp_1.jpg"
+      ],
+      "cta": {
+        "label": "About Us",
+        "to": "/about-us"
+      }
+    },
+    "dream": {
+      "title": "Find Your Future Dream Home",
+      "subtitle": "FIND YOUR DREAM HOUSE By- Bethel Associates Get the best houses in Bangalore as per your expectations.",
+      "paras": [
+        "Our effort is to deliver world-class services to our clients, with the emphasis on supplying simple and hassle-free procedure for finding the right property. Since inception, we have been successful to earn the respect and trust of our clients and will strive to continue this trend.",
+        "At Bethel Associates, we believe that each one of you deserves the best. We do not want you to settle for mediocre. Thus, this drive fuels the commitment to cater our clients with the exact property they want after understanding their requirements"
+      ],
+      "cta": {
+        "label": "Read More",
+        "to": "/our-projects"
+      },
+      "icon": "/uploads/2023/10/16433661472130220294lift.png",
+      "cards": [
+        "Modern flats consist of various types of living spaces that are designed to suit different needs and preferences.",
+        "apartment that is intended to provide its occupant with higher-than-average levels of comfort, quality and convenience."
+      ],
+      "stats": [
+        {
+          "icon": "/uploads/2023/10/customer-1.png",
+          "value": "18+",
+          "label": "Year of Experience"
+        },
+        {
+          "icon": "/uploads/2023/10/customer-2.png",
+          "value": "100+",
+          "label": "Properties build"
+        },
+        {
+          "icon": "/uploads/2023/10/customer-3.png",
+          "value": "100%",
+          "label": "Customer Satisfaction"
+        }
+      ],
+      "bg": "/uploads/2023/10/banner_image1.jpg",
+      "image": "/uploads/2023/10/g1-1.jpg",
+      "titles": [
+        "Modern Flats",
+        "Luxury Apartment"
+      ]
+    },
+    "bestPlace": {
+      "title": "The Best Place To Find Properties",
+      "cta": {
+        "label": "View All Properties",
+        "to": "/property"
+      },
+      "cards": [
+        {
+          "title": "NRI Layout",
+          "text": "East facing towards 40 feet by 116 feet site measuring 4200 sq ft site",
+          "image": "/uploads/2023/12/8c987216-2e61-45c5-94f8-d9e056221885.jpg",
+          "to": "/property/nri-layout"
+        },
+        {
+          "title": "Banjara Layout Horamavu",
+          "text": "30×40= 1200sqft Site ,Site Face:- South Face Main Doors Facing:- East Facing",
+          "image": "/uploads/2023/12/IMG-20231204-WA0094-1.jpg",
+          "to": "/property/banjara-layout-horamavu-no-44"
+        },
+        {
+          "title": "Kammanahalli",
+          "text": "Plot For Sale in Kammanahalli 50×65 South facing, 35×35 West facing",
+          "image": "/uploads/2023/12/IMG-20231207-WA0130.jpg",
+          "to": "/property/kammanahalli-50x65-south-facing"
+        }
+      ]
+    },
+    "realService": {
+      "title": "Real Service, Real Solutions",
+      "cta": {
+        "label": "View All Projects",
+        "to": "/our-projects"
+      },
+      "cards": [
+        {
+          "slug": "east-lalbagh",
+          "title": "East Lalbagh(Basic Project)",
+          "text": "WhiteField (Soukya Road), Bengaluru",
+          "image": "/uploads/2023/10/3.jpg"
+        },
+        {
+          "slug": "uber-luxury-project",
+          "title": "Uber Luxury Project",
+          "text": "Manayata Tech Park, Nagavara, Bengaluru.",
+          "image": "/uploads/2023/10/NRI_img.jpg"
+        },
+        {
+          "slug": "lodha-mirabelle",
+          "title": "Lodha Mirabelle",
+          "text": "Manayata Tech Park, Nagavara, Bengaluru.",
+          "image": "/uploads/2023/10/NRI_img.jpg"
+        }
+      ]
+    },
+    "underOneRoof": {
+      "title": "We provide you all real estate services under one roof.",
+      "subtitle": "Beautiful stories. Beautiful living.",
+      "text": "We are trusted by thousands of clients for our reliability in real estate services and property buying and selling. We offer professionalism, transparency, integrity, and trust from choosing the property to the end step of the documentation.",
+      "cta": {
+        "label": "Read More",
+        "to": "/our-projects"
+      },
+      "image": "/uploads/2023/10/interior-design.jpg",
+      "imageLeft": "/uploads/2023/10/interior-design-1.jpg"
+    },
+    "servicesTitle": "Our Services",
+    "gallery": [
+      "/uploads/2023/10/6.webp",
+      "/uploads/2023/10/5.webp",
+      "/uploads/2023/10/4.webp",
+      "/uploads/2023/10/3.webp",
+      "/uploads/2023/10/g2-3.jpg",
+      "/uploads/2023/10/g1-2.jpg"
+    ],
+    "clientsSay": {
+      "title": "What do our clients have to say?",
+      "image": "/uploads/orig/image151.png",
+      "items": [
+        {
+          "name": "Vimal Raj D",
+          "text": "I’ve dealt with many realtors on buying my first house. I have to say that Bethel Associates is by far the BEST realtor I’ve ever worked with, his professionalism, personality, attention to detail, responsiveness and his ability to close the deal was Outstanding!!!"
+        },
+        {
+          "name": "Rahul",
+          "text": "Thank you very much to the team for your great service far beyond our expectations. We are very glad to have met you and to have found such a nice home to start our new lives in Bangalore."
+        },
+        {
+          "name": "Suma",
+          "text": "I have worked with BiB for securing a rental house and subsequently an apartment. They carefully understand requirements. They truly work as your agent and don’t rest until the conclusion. Highly recommended!"
+        }
+      ]
+    }
+  },
+  "loans": {
+    "title": "Home Loans",
+    "items": [
+      {
+        "title": "HDFC",
+        "text": "There is no place like home and with HDFC Bank Home Loans you can gather hopes, achieve your dreams and create memories in your own space.",
+        "logo": "/uploads/2023/12/download-1-1-e1702719445374.png",
+        "icon": "/uploads/2023/11/icon-loan-2-min.png"
+      },
+      {
+        "title": "BAJAJ",
+        "text": "Bajaj offers competitive rates alongside nominal charges, where applicable. Our interest rates for housing loans start as low as 8.50%* p.a. for salaried applicants.",
+        "logo": "/uploads/2023/12/Bajaj-Logo-e1702719766362.png",
+        "icon": "/uploads/2023/11/icon-loan-4-min.png"
+      },
+      {
+        "title": "LIC",
+        "text": "Housing Loan is a stepping stone in realizing your dream home. LIC offers wide variety of home loans which will fulfill your needs at one of the lowest interest rates available.",
+        "logo": "/uploads/2023/12/a1b179d9483f725228f6e34ba90d7b96-e1702730032236.jpg",
+        "icon": "/uploads/2023/11/icon-loan-5-min.png"
+      },
+      {
+        "title": "INDIA BULL'S",
+        "text": "Indiabulls home loans are designed for the unique needs of our customer and are offered at highly competitive interest rates with flexible repayment options.",
+        "logo": "/uploads/2023/12/Indiabulls_Home_Loans_Logo.svg-e1702719653185.png",
+        "icon": "/uploads/2023/11/icon-loan-8-min.png"
+      },
+      {
+        "title": "LIFE INSURANCE",
+        "text": "Life Insurance protects future of your loved by paying a lump sum amount referred to as death benefit if an unfortunate event occurs."
+      },
+      {
+        "title": "LIC FINANCIAL ADVISOR",
+        "text": "Contacting the prospective buyer, analysis of the financial capacity of the person and family, suggestion as per the need of the person, helping in completing the insurance contract with company."
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "UPS Batteries",
+      "icon": "battery",
+      "text": "A UPS, or a uninterruptible power supply, is a device used to backup a power supply to prevent devices and systems from power supply problems, such as a power failure or lightning strikes. Refine the quality of the power as it reaches your building, office and equipment.",
+      "to": "/ups-batteries"
+    },
+    {
+      "title": "Constructions",
+      "icon": "hammer",
+      "text": "contractors build structures that serve a particular purpose, such as residential houses, schools, hospitals, public works such as roads, bridges, water and wastewater infrastructure, dams, and railways.",
+      "to": "/constructions"
+    },
+    {
+      "title": "Interior Designing",
+      "icon": "sofa",
+      "text": "An interior designer is a professional trained in creating a harmonious, functional space with a building, in contrast to architects, who focus on its exterior. Interior designers often specialize in a certain field.",
+      "to": "/interior-designing"
+    },
+    {
+      "title": "Paintings",
+      "icon": "paintbrush",
+      "text": "The design of a painting is its visual format: the arrangement of its lines, shapes, colours, tones, and textures into an expressive pattern. It is the sense of inevitability in this formal organization that gives a great painting its self-sufficiency and presence."
+    },
+    {
+      "title": "Electrical",
+      "icon": "zap",
+      "text": "Reliable and uninterrupted supply runs the equipment efficiently and continuously. The transportation of electricity is easy once the transmission lines are functional. They work for years and need no or very less maintenance."
+    },
+    {
+      "title": "Plumbing",
+      "icon": "droplets",
+      "text": "The Plumbing system makes water accessible to health, hygiene and well-being for the public. Plumbing enables us to enjoy, clean, convenient water, something we often take for granted. Improving plumbing efficiency is a necessary component of water sustainability."
+    },
+    {
+      "title": "Architecture House Plans",
+      "icon": "ruler",
+      "text": "The art and technique of designing and building, as distinguished from the skills associated with construction. It is both the process and the product of sketching, conceiving, planning, designing, and constructing buildings or other structures."
+    },
+    {
+      "title": "Carpentry Works",
+      "icon": "axe",
+      "text": "Construct and install building frameworks, including walls, floors, and doorframes. Inspect and replace damaged framework or other structures and fixtures. Instruct and direct laborers and other construction helpers."
+    }
+  ],
+  "upsPreview": {
+    "title": "UPS Batteries",
+    "images": [
+      "/uploads/orig/download.jpg",
+      "/uploads/orig/og-banner-326689.webp",
+      "/uploads/orig/bc12d936558767.Y3JvcCw5MTQsNzE0LDksMA.png",
+      "/uploads/orig/unnamed.png",
+      "/uploads/orig/download.png",
+      "/uploads/orig/microtek-logo-B940216309-seeklogo.com_.png",
+      "/uploads/orig/amaze-logo-1.png"
+    ],
+    "cta": {
+      "label": "Read More",
+      "to": "/clients"
+    }
+  },
+  "testimonials": {
+    "title": "What do our clients have to say?",
+    "subtitle": "Testimonials",
+    "image": "/uploads/orig/image151.png",
+    "google": [
+      {
+        "name": "MAHESHWARAN ARJUNAN",
+        "date": "2023-04-01",
+        "text": "",
+        "avatar": "/uploads/reviewers/r1.jpg"
+      },
+      {
+        "name": "charles wilfred",
+        "date": "2022-05-09",
+        "text": "",
+        "avatar": "/uploads/reviewers/r2.jpg"
+      },
+      {
+        "name": "Maria Raja",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r3.jpg"
+      },
+      {
+        "name": "Ankan Mukherjee",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r4.jpg"
+      },
+      {
+        "name": "Albert Anandraj",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r5.jpg"
+      },
+      {
+        "name": "Keerthi Kumar",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r6.jpg"
+      },
+      {
+        "name": "A. Angel Nitasha Preethi BCOM LLB H",
+        "date": "2022-05-06",
+        "text": "Best service",
+        "avatar": "/uploads/reviewers/r7.jpg"
+      },
+      {
+        "name": "jerald antony",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r8.jpg"
+      },
+      {
+        "name": "Santhosh Kumar",
+        "date": "2022-05-06",
+        "text": "This is the right place to buy your batteries and UPS, these guys have an amazing offers and also their service is phenomenal. From past 7 years not even once i had contacted them for service instead they call me without fail when the due date is nearing. Highly recommended place.",
+        "avatar": "/uploads/reviewers/r9.jpg"
+      },
+      {
+        "name": "Catherine Leena",
+        "date": "2022-05-06",
+        "text": "",
+        "avatar": "/uploads/reviewers/r10.jpg"
+      }
+    ],
+    "clients": {
+      "title": "What Our Clients Say About Us",
+      "items": [
+        {
+          "name": "Rahul",
+          "label": "What others thought of",
+          "text": "Thank you very much to the team for your great service far beyond our expectations. We are very glad to have met you and to have found such a nice home to start our new lives in Bangalore.",
+          "role": "Client"
+        },
+        {
+          "name": "Suma",
+          "label": "What others thought of",
+          "text": "I have worked with BiB for securing a rental house and subsequently an apartment. They carefully understand requirements. They truly work as your agent and don’t rest until the conclusion. Highly recommended!",
+          "role": "Client"
+        },
+        {
+          "name": "Nandhini",
+          "label": "What others thought of",
+          "text": "Very patient and courteous Realtors. They not only helped us in the whole process of buying our property hassle-free but now also help us in getting prospective and reliable tenants.",
+          "role": "Client"
+        },
+        {
+          "name": "Vimal Raj D",
+          "label": "What others thought of",
+          "text": "I’ve dealt with many realtors on buying my first house. I have to say that Bethel Associates is by far the BEST realtor I’ve ever worked with, his professionalism, personality, attention to detail, responsiveness and his ability to close the deal was Outstanding!!!",
+          "role": "Client"
+        }
+      ]
+    }
+  },
+  "about": {
+    "banner": [
+      "/uploads/2023/10/805e692de06d600492bbb078b76cd158-scaled.jpg",
+      "/uploads/2023/10/SNN-Clermont-1.webp",
+      "/uploads/2023/10/g2-1.jpg",
+      "/uploads/2023/10/g3-1.jpg"
+    ],
+    "title": "Bethel Associates",
+    "paras": [
+      "Established in the year 2005,Bethel Associates in Kammanahalli,Bangalore is a top player in the category Estate Agents in the Bangalore. This well-known establishment acts as a one-stop destination servicing customers both local and from other parts of Bangalore. Over the course of it’s journry, this business has established a firm foothold in it’s industry.The belief that customer satisfaction is as important as their services.",
+      "Which continues to grow by the day.This business employs individuals that are dedicated towards their respective roles and put in a lot of effort to achieve the common vision and larger goals of the company. In the near future .this business aims to expand its line of services and cater to a larger client base. In Bangalore this establishment occupies a prominent location in Kammanahalli. It is known to provide top service in the following categories: Estate Agents,Estate agents for residence,Loans,Estate Agents for land, Civil Contractors, Home loans,Estate Agents for plot, Electrical Contractors."
+    ],
+    "quote": "“Our ingredients for over 18 years of success”",
+    "cta": {
+      "label": "Read More",
+      "to": "/our-projects"
+    },
+    "images": [
+      "/uploads/orig/NRI_img.jpg",
+      "/uploads/orig/banner_image1.jpg",
+      "/uploads/orig/1_kbvpIpQmJqEEceDwnVAlpw.jpg"
+    ],
+    "section2": {
+      "title": "Bethel Associates",
+      "kicker": "FOR 18 YEARS, WE HAVE BEEN AROUND EVERY ASPECT OF CUSTOMER DELIGHT",
+      "text": "On a hunt for a great property for investment?Or looking forward to buying your dream house?Or searching for a good rental?be it investing,buying,selling or renting,Estate Agents take care of everything property-related. These agents are experts in the property market with great insights that can aid you in any property-related decision. if you are searching for a good agent in the market to help you with your real estate journey,then we suggest you get in touch with Bethel Associates in Kammanahalli, Bangalore. The agency was established in 2005. It has a rating of 4.5 for its real estate services.It is located near Empire Hotel in Kmmanahalli, Bangalore.",
+      "cta": {
+        "label": "Contact Us",
+        "to": "/contact-us"
+      },
+      "stats": [
+        {
+          "icon": "/uploads/2023/10/customer-1.png",
+          "value": "18+",
+          "label": "Year of Experience"
+        },
+        {
+          "icon": "/uploads/2023/10/customer-2.png",
+          "value": "550+",
+          "label": "Properties Sales"
+        },
+        {
+          "icon": "/uploads/2023/10/customer-3.png",
+          "value": "100%",
+          "label": "Customer Satisfaction"
+        }
+      ],
+      "bg": "/uploads/2023/11/bg-01-min.jpg",
+      "image": "/uploads/2023/10/805e692de06d600492bbb078b76cd158-1-scaled.jpg"
+    },
+    "aesthetic": {
+      "title": "We Create Home More Aesthetic",
+      "paras": [
+        "India’s No.2 Real Estate Developer with a reputation for identifying emerging real estate markets. The Group is known for speed, class, and Bethel Associates Lodha Mirabelle Group is a leading real estate builder in India.",
+        "The team has over 18+ years of Real Estate experience and is well-equipped to offer a holistic experience to Real Estate buying/selling needs. With a strong focus on luxury residential, Bethel Associates is known for its unique and fast-paced approach to closing realty deals and its ability to address teething issues post-transaction."
+      ],
+      "bg": "/uploads/2023/11/b2-1400w-2.webp"
+    },
+    "unique": {
+      "title": "What Makes Us Unique?",
+      "items": [
+        {
+          "icon": "/uploads/2023/10/corporate_fare.png",
+          "title": "Highly Recommended",
+          "text": "Highly recommended and rated by our clients (4.8 on Google)"
+        },
+        {
+          "icon": "/uploads/2023/10/verified.png",
+          "title": "Deep Understanding",
+          "text": "Deep understanding of Bengaluru’s realty landscape across segments"
+        },
+        {
+          "icon": "/uploads/2023/10/edit_document.png",
+          "title": "Large Network",
+          "text": "Large network consisting of 100+ associates and affiliates"
+        },
+        {
+          "icon": "/uploads/2023/10/verified.png",
+          "title": "Mandate Approach",
+          "text": "Transparent and hassle-free dealings through a “Mandate “approach"
+        },
+        {
+          "icon": "/uploads/2023/10/corporate_fare.png",
+          "title": "Extensive Experience",
+          "text": "1.2M sq.ft transacted (and counting)"
+        }
+      ]
+    },
+    "pattern": "/uploads/2023/10/pattern.png"
+  },
+  "contact": {
+    "banner": [
+      "/uploads/2023/10/1688890906-NYATA-TECH-PARK-Bangalore-banner2-1.webp",
+      "/uploads/2023/10/1688890906-NYATA-TECH-PARK-Bangalore-banner4.webp",
+      "/uploads/2023/10/1_kbvpIpQmJqEEceDwnVAlpw.jpg"
+    ],
+    "image": "/uploads/orig/contact-sect.jpg",
+    "title": "Contact Us",
+    "text": "We strive to offer our customers the RIGHT PLACE at the RIGHT VALUE, from the best available options.",
+    "infoTitle": "Info Contact",
+    "formTitle": "Get a Quote"
+  },
+  "projectsPage": {
+    "bannerTitle": "Our Projects",
+    "intro": {
+      "title": "We provide you all real estate services under one roof.",
+      "subtitle": "Beautiful stories. Beautiful living.",
+      "text": "We are trusted by thousands of clients for our reliability in real estate services and property buying and selling. We offer professionalism, transparency, integrity, and trust from choosing the property to the end step of the documentation.",
+      "imageLeft": "/uploads/2023/10/interior-design-1.jpg",
+      "image": "/uploads/2023/10/interior-design.jpg"
+    },
+    "tagline": "You are not buying a house,You are buying a lifestyle.",
+    "recentTitle": "Our Recent Projects",
+    "recentSub": "Real Service, Real Solutions",
+    "amenitiesTitle": "Amenities",
+    "amenities": [
+      {
+        "label": "Meditation",
+        "image": "/uploads/2023/10/Yoga-320w.webp"
+      },
+      {
+        "label": "Mini Theatre",
+        "image": "/uploads/2023/10/mini-320w.webp"
+      },
+      {
+        "label": "Kids Play Area",
+        "image": "/uploads/2023/10/kids-320w.webp"
+      },
+      {
+        "label": "Gymnasium",
+        "image": "/uploads/2023/10/gym-320w.webp"
+      },
+      {
+        "label": "Skating Rink",
+        "image": "/uploads/2023/10/skating-320w.webp"
+      },
+      {
+        "label": "Cafeteria",
+        "image": "/uploads/2023/10/Cafeteria-320w.webp"
+      },
+      {
+        "label": "Clubhouse",
+        "image": "/uploads/2023/10/club-320w.webp"
+      },
+      {
+        "label": "Amphitheatre",
+        "image": "/uploads/2023/10/ampi-320w.webp"
+      },
+      {
+        "label": "Swimming Pool",
+        "image": "/uploads/2023/10/swim-320w.webp"
+      },
+      {
+        "label": "Step Garden",
+        "image": "/uploads/2023/10/garden-320w.webp"
+      }
+    ],
+    "banner": "/uploads/2023/11/b3-1400w.webp",
+    "bannerSlides": [
+      "/uploads/2023/10/5.webp",
+      "/uploads/2023/10/g1-2.jpg",
+      "/uploads/2023/10/g2-3.jpg",
+      "/uploads/2023/10/3.webp",
+      "/uploads/2023/10/4.webp"
+    ],
+    "recentImages": [
+      "/uploads/2023/10/3.jpg",
+      "/uploads/2023/10/NRI_img.jpg",
+      "/uploads/2023/10/4.webp"
+    ],
+    "testimonialsBg": "/uploads/2023/10/testimoni-bg.jpg",
+    "recentIcons": [
+      "/uploads/2023/10/613347562garden.png",
+      "/uploads/2023/10/4256002371740597112staff.png",
+      "/uploads/2023/10/16433661472130220294lift.png"
+    ]
+  },
+  "propertyPage": {
+    "title": "Our Property",
+    "heading": "Transforming Dreams into Reality",
+    "text": "FIND YOUR DREAM HOUSE By- Bethel Associates Get the best houses in Bangalore as per your expectations.",
+    "slides": [
+      "/uploads/2023/11/g4-1.jpg",
+      "/uploads/2023/11/g1-1-1.jpg",
+      "/uploads/2023/11/b3-1400w.webp",
+      "/uploads/2023/11/fitness-320w.webp"
+    ],
+    "bg": "/uploads/2023/11/bg-01-min.jpg",
+    "image": "/uploads/2023/10/3.webp"
+  },
+  "servicesPage": {
+    "bannerTitle": "Our Services",
+    "slides": [
+      "/uploads/2023/10/Prestige-Sanctury.webp",
+      "/uploads/2023/10/luxury-real-estate.jpg",
+      "/uploads/2023/10/modern-house-facade-2021-08-27-19-27-44-utc.jpg"
+    ],
+    "loanHero": {
+      "kicker": "Fast approval",
+      "title": "Realize your dream of owning a home with ease, get a home loan today!",
+      "text": "A home loan is a secured loan that is obtained to purchase a property by offering it as collateral. Home loans offer high-value funding at economical interest rates and for long tenures. They are repaid through EMIs. After repayment, the property's title is transferred back to the borrower.",
+      "cta": {
+        "label": "Read more",
+        "to": "/contact-us"
+      },
+      "phone": "+91 9845608007",
+      "images": [
+        "/uploads/2023/10/89D454B1E4D67B2A50D35C98D9_1677738114271.webp",
+        "/uploads/2023/10/AF6D17C37728A39CF04A08DC33_1677738094814.webp"
+      ]
+    },
+    "buy": {
+      "title": "Looking to buy a home?",
+      "subtitle": "We've got you covered with our low-interest rates.",
+      "lines": [
+        "ALL LEADING BANKS LOAN DONE HERE.",
+        "ALL KINDS OF BANK LOANS DONE HERE."
+      ],
+      "list": [
+        "Home Loans.",
+        "Business & Personal Loans.",
+        "A and B Khatha.",
+        "Panchayat Khatha Form 9 and 11 Khatha.",
+        "Loan Takeover and Topup."
+      ],
+      "cta": {
+        "label": "Contact Us",
+        "to": "/contact-us"
+      },
+      "apply": "Apply now to make owning a home a reality!",
+      "bg": "/uploads/2023/12/Bank-for-Home-Loan.jpg",
+      "image": "/uploads/2023/12/mb-2-scaled-1.jpg"
+    },
+    "ups": {
+      "title": "UPS Batteries",
+      "subtitle": "Protect against power interruptions.",
+      "text": "A UPS, or a uninterruptible power supply, is a device used to backup a power supply to prevent devices and systems from power supply problems, such as a power failure or lightning strikes. Refine the quality of the power as it reaches your building, office and equipment.",
+      "cta": {
+        "label": "More Details",
+        "to": "/ups-batteries"
+      },
+      "image": "/uploads/2023/11/blog-banner-batteries.jpg"
+    },
+    "details": [
+      {
+        "title": "Constructions",
+        "subtitle": "one or more designs are developed, with which the project result can apparently be achieved.",
+        "text": "contractors build structures that serve a particular purpose, such as residential houses, schools, hospitals, public works such as roads, bridges, water and wastewater infrastructure, dams, and railways.",
+        "box": {
+          "title": "Structure",
+          "lines": [
+            "RCC Framed Structure"
+          ]
+        },
+        "images": [
+          "/uploads/orig/Building-Types-Hero.webp"
+        ]
+      },
+      {
+        "title": "Interior Designing",
+        "subtitle": "contrast, balance, emphasis, proportion, hierarchy, repetition, rhythm, pattern, white space, movement, variety, and unity",
+        "text": "An interior designer is a professional trained in creating a harmonious, functional space with a building, in contrast to architects, who focus on its exterior. Interior designers often specialize in a certain field, such as residential (homes), commercial (businesses) or hospitality (hotels).",
+        "box": {
+          "title": "Door and Windows",
+          "lines": [
+            "Main Door: engineered door with both side veneer.",
+            "Other Door: Engineered door with both side laminate.",
+            "Toilet Door: Flush/Factory finish doors.",
+            "Windows: Aluminium sliding/Fixed galss panel.",
+            "Ventilators: Aluminium frames with openable glass panel and provision for exhaust.",
+            "Hardware:Quality Hardware with good quality lock for main door."
+          ]
+        },
+        "images": [
+          "/uploads/orig/pexels-pixabay-276724.jpg"
+        ]
+      },
+      {
+        "title": "Paintings",
+        "subtitle": "It Can Be Used to Set the Mood",
+        "text": "The design of a painting is its visual format: the arrangement of its lines, shapes, colours, tones, and textures into an expressive pattern. It is the sense of inevitability in this formal organization that gives a great painting its self-sufficiency and presence.",
+        "box": {
+          "title": "Paint",
+          "lines": [
+            "Ceiling: Emulsion paint",
+            "Internal: Premium emulsion paint",
+            "External: Exterior grade emulsion piant"
+          ]
+        },
+        "images": [
+          "/uploads/orig/10220104826_thumb.jpg"
+        ]
+      },
+      {
+        "title": "Electrical",
+        "subtitle": "lighting, heating, cooling, and refrigeration and for operating appliances etc.",
+        "text": "Reliable and uninterrupted supply runs the equipment efficiently and continuously. The transportation of electricity is easy once the transmission lines are functional. They work for years and need no or very less maintenance.",
+        "box": {
+          "title": "Electrical",
+          "lines": [
+            "Complete electrical wiring with quality makes such as anchor or equivalent.",
+            "Each flat will have A/C Provision."
+          ]
+        },
+        "images": [
+          "/uploads/orig/Blog-GettyImages-1129160928.jpg"
+        ]
+      },
+      {
+        "title": "Plumbing",
+        "subtitle": "Potable water, sanitary, and stormwater system",
+        "text": "The Plumbing system makes water accessible to health, hygiene and well-being for the public. Plumbing enables us to enjoy, clean, convenient water, something we often take for granted. Improving plumbing efficiency is a necessary component of water sustainability.",
+        "box": {
+          "title": "Plumbing",
+          "lines": [
+            "Concealed plumbing work.",
+            "Shower provision, western closet and wash basin in all toilets - kohier, toto or an equivalent brand."
+          ]
+        },
+        "images": [
+          "/uploads/orig/360_F_216282910_yjxZDV8zDD2FaaBzxaQcNBhFMnmpuoFj.jpg"
+        ]
+      },
+      {
+        "title": "Architecture House Plans",
+        "subtitle": "The overall design of a building",
+        "text": "The art and technique of designing and building, as distinguished from the skills associated with construction. It is both the process and the product of sketching, conceiving, planning, designing, and constructing buildings or other structures.",
+        "box": {
+          "title": "Kitchen",
+          "lines": [
+            "Ceramic Glazed Tile Dado to 2' above the working platform",
+            "Exhaust fan provision",
+            "Polished Granite Counter",
+            "Stainless Stell Sink with single bowl without drain board"
+          ]
+        },
+        "images": [
+          "/uploads/orig/mod-three-bedroom.png"
+        ]
+      },
+      {
+        "title": "Carpentry Works",
+        "subtitle": "Measure, cut, and shape wood, plastic, and other materials",
+        "text": "Construct and install building frameworks, including walls, floors, and doorframes. Inspect and replace damaged framework or other structures and fixtures. Instruct and direct laborers and other construction helpers.",
+        "box": {
+          "title": "Flooring",
+          "lines": [
+            "Vitrified Tiles for bedrooms",
+            "Anti-skid ceramic tiles for Toilet, Utility & Balcony",
+            "Bathroom Wall Tiles up to 7' height"
+          ]
+        },
+        "images": [
+          "/uploads/orig/roofer-carpenter-working-on-roof-600nw-748292161.webp"
+        ]
+      }
+    ]
+  },
+  "ups": {
+    "title": "UPS Batteries",
+    "heading": "Service Details",
+    "subtitle": "Provide adequate power during short-term interruptions and “ride-through” time to convert to backup supply.",
+    "brands": [
+      {
+        "name": "Luminous",
+        "image": "/uploads/orig/Luminous_Eclipse2.jpeg",
+        "text": "Luminous Power Technologies is a powerful and trustworthy brand with a wide range of innovative products in the power backup, and residential solar space. Objects that emit or give out light or energy of their own are referred to as luminous objects. The sensation of light is caused by luminous objects."
+      },
+      {
+        "name": "Liveguard",
+        "image": "/uploads/orig/lgs1600pv-1500va-sinewave-inverter-pt-2066tt-200ah-long-tubular-battery-500x500-1.webp",
+        "text": "LivGuard is a well-known brand in India that offers a range of high-quality batteries and inverters for various applications. Some of the key features of LivGuard’s products are: Advanced Technology: LivGuard uses advanced technology in its batteries and inverters to provide reliable and efficient performance."
+      },
+      {
+        "name": "V guard",
+        "image": "/uploads/orig/v-guard-stabilizer-vsdi-100.jpg",
+        "text": "V-Guard Industries Ltd is an Indian electricals and home appliances manufacturer, headquartered in Kochi. The company manufactures voltage stabilizers, electrical cable, electric pumps, electric motors, geysers, solar water heaters, electric fans and UPSs."
+      },
+      {
+        "name": "Livfast",
+        "image": "/uploads/orig/livfast-inverters-product-page.png",
+        "text": "We are a trustable brand when it comes to delivering safe, secure, durable, and long-lasting performance in case of providing power to any vehicle. Let’s see to various reasons that make Livfast one of the best manufacturers of automotive batteries in India."
+      },
+      {
+        "name": "Amaze",
+        "image": "/uploads/orig/da5a655aaeddd1c1a74fb658f44fee0d.jpg",
+        "text": "The first-generation Amaze debuted in India in April 2013 and developed at Honda R&D Asia Pacific Co., Ltd. in Bangkok, Thailand. Manufactured at Honda’s facilities in Greater Noida and Rajasthan, it was claimed to have a localisation level of more than 90%."
+      },
+      {
+        "name": "Exide",
+        "image": "/uploads/orig/2813_B9545C5928_1457594315_exide-invaplus.jpg",
+        "text": "Exide was originally a brand name for batteries produced by The Electric Storage Battery Company and later became Exide Corporation doing business as Exide Technologies, an American multinational lead-acid batteries manufacturing company. It manufactures automotive batteries and industrial batteries."
+      },
+      {
+        "name": "Microtech",
+        "image": "/uploads/orig/product-jpeg-500x500-1.webp",
+        "text": "Microtech specialises in providing support, software and products to a broad range of clients across the public and private sectors, including SME’s and large corporate enterprises."
+      },
+      {
+        "name": "Massimo battery",
+        "image": "/uploads/orig/microtek-1100-va-massimo-150-ah-tall-tubular-battery-2020517530-72dn4ahb.jpg",
+        "text": "Inverter batteries are designed to provide a small amount of current consistently for longer durations of time. All the backup power solutions, Inverters and UPS function by converting the DC current into AC current as all of our electric appliances run on AC power."
+      }
+    ]
+  },
+  "mainServices": [
+    {
+      "slug": "home-loans",
+      "title": "Home Loans",
+      "icon": "landmark",
+      "to": "/home-loans",
+      "text": "A home loan is a secured loan that is obtained to purchase a property by offering it as collateral. Home loans offer high-value funding at economical interest rates and for long tenures. They are repaid through EMIs. After repayment, the property's title is transferred back to the borrower.",
+      "image": "/uploads/2023/10/89D454B1E4D67B2A50D35C98D9_1677738114271.webp"
+    },
+    {
+      "slug": "ups-batteries",
+      "title": "UPS Batteries",
+      "icon": "battery",
+      "to": "/ups-batteries",
+      "text": "A UPS, or a uninterruptible power supply, is a device used to backup a power supply to prevent devices and systems from power supply problems, such as a power failure or lightning strikes. Refine the quality of the power as it reaches your building, office and equipment.",
+      "image": "/uploads/2023/11/blog-banner-batteries.jpg"
+    },
+    {
+      "slug": "constructions",
+      "title": "Constructions",
+      "icon": "hammer",
+      "to": "/constructions",
+      "text": "contractors build structures that serve a particular purpose, such as residential houses, schools, hospitals, public works such as roads, bridges, water and wastewater infrastructure, dams, and railways.",
+      "image": "/uploads/orig/Building-Types-Hero.webp"
+    },
+    {
+      "slug": "interior-designing",
+      "title": "Interior Designing",
+      "icon": "sofa",
+      "to": "/interior-designing",
+      "text": "An interior designer is a professional trained in creating a harmonious, functional space with a building, in contrast to architects, who focus on its exterior. Interior designers often specialize in a certain field, such as residential (homes), commercial (businesses) or hospitality (hotels).",
+      "image": "/uploads/orig/pexels-pixabay-276724.jpg"
+    }
+  ]
+}

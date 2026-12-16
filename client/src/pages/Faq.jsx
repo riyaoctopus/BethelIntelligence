@@ -1,0 +1,115 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Building2, Home, Map as MapIcon, Sparkles, Landmark, Wrench, Plus, Phone, MessageCircle, SearchX, HelpCircle } from 'lucide-react';
+import { useApi } from '../lib/api.js';
+import { useContent } from '../context/ContentContext.jsx';
+import PageBanner from '../components/PageBanner.jsx';
+import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
+import SearchBox from '../components/SearchBox.jsx';
+
+const ICONS = { building: Building2, home: Home, map: MapIcon, sparkles: Sparkles, landmark: Landmark, wrench: Wrench, help: HelpCircle };
+
+function Item({ q, a, open, onToggle, id }) {
+  return (
+    <div className={`overflow-hidden rounded-2xl border bg-white transition ${open ? 'border-accent-500/50 shadow-xl shadow-brand-900/10' : 'border-brand-100 shadow-sm hover:border-brand-300'}`}>
+      <h3>
+        <button type="button" onClick={onToggle} aria-expanded={open} aria-controls={id} className="flex w-full items-center gap-4 p-4 text-left sm:p-5">
+          <span className="flex-1 font-display text-base font-bold text-brand-800 sm:text-lg">{q}</span>
+          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-300 ${open ? 'hdr-grad rotate-45 text-white' : 'bg-brand-50 text-brand-700'}`}><Plus size={18} aria-hidden="true" /></span>
+        </button>
+      </h3>
+      <div id={id} role="region" className={`grid transition-[grid-template-rows] duration-300 ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden"><p className="border-t border-brand-100 px-4 pb-5 pt-4 leading-relaxed text-slate-600 sm:px-5">{a}</p></div>
+      </div>
+    </div>
+  );
+}
+
+export default function Faq() {
+  const { data, loading, error } = useApi('/api/faq');
+  const { site } = useContent();
+  const [cat, setCat] = useState('all');
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState('company-0');
+  const groups = data || [];
+  const term = q.trim().toLowerCase();
+
+  const shown = useMemo(() => groups
+    .filter((g) => cat === 'all' || g.id === cat)
+    .map((g) => ({ ...g, items: g.items.map((it, i) => ({ ...it, key: `${g.id}-${i}` })).filter((it) => !term || `${it.q} ${it.a}`.toLowerCase().includes(term)) }))
+    .filter((g) => g.items.length), [groups, cat, term]);
+  const suggest = useMemo(() => groups.flatMap((g) => [{ label: g.title, kind: 'topic' }, ...g.items.map((it) => ({ label: it.q, kind: 'question' }))]), [groups]);
+  const total = shown.reduce((n, g) => n + g.items.length, 0);
+  const wa = `${site.whatsapp}?text=${encodeURIComponent('Hi Bethel Associates, I have a question about a property.')}`;
+
+  return (
+    <>
+      <Seo title="FAQ" description="Answers to common questions about buying plots, apartments and villas in Bangalore, khata, RERA, home loans, new launches and our services." />
+      <PageBanner title="Frequently Asked Questions" subtitle="Straight answers on buying property, home loans and our services." crumbs={[{ label: 'FAQ' }]} slides={['/uploads/2023/10/g3-1.jpg', '/uploads/2023/10/g2-1.jpg']} waveColor="#f6f8fc" />
+
+      <section className="relative isolate overflow-clip bg-[linear-gradient(180deg,#f6f8fc,#ffffff_75%)] pb-16 pt-6 sm:pb-24">
+        <span className="pointer-events-none absolute -left-24 top-24 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute -right-24 top-[34rem] -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
+        <div className="container-x">
+          <div className="relative mb-10 rounded-[2rem] border border-brand-100 bg-white p-5 shadow-2xl shadow-brand-900/10 sm:p-7">
+            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-4 sm:p-6">
+              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+                <span className="deco-grid absolute inset-0 opacity-30" />
+                <span className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent-500/30 blur-3xl" />
+              </div>
+              <p className="relative text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">Ask us anything</p>
+              <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mt-3" />
+            </div>
+            <div role="tablist" aria-label="Question topics" className="relative mt-4 flex gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+              {[{ id: 'all', title: 'All topics', icon: 'help' }, ...groups].map((g) => {
+                const Icon = ICONS[g.icon] || HelpCircle;
+                const on = cat === g.id;
+                return (
+                  <button key={g.id} type="button" role="tab" aria-selected={on} onClick={() => setCat(g.id)} className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ${on ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white hover:shadow-md'}`}><Icon size={16} aria-hidden="true" />{g.title}</button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mx-auto max-w-4xl">
+            {loading && <div className="space-y-3">{Array.from({ length: 5 }, (_, i) => <div key={i} className="h-16 animate-pulse rounded-2xl bg-brand-50" />)}</div>}
+            {error && <p className="rounded-xl bg-red-50 p-6 text-center text-red-600">Could not load the questions. Please refresh the page.</p>}
+            {!loading && !error && total === 0 && (
+              <div className="rounded-2xl bg-brand-50 p-10 text-center"><SearchX size={40} className="mx-auto text-brand-300" aria-hidden="true" /><p className="mt-3 font-display text-xl font-bold text-brand-800">No question matches your search</p><p className="mt-1 text-slate-600">Ask us directly and we will answer.</p><button type="button" onClick={() => { setQ(''); setCat('all'); }} className="btn-brand mt-5">Clear search</button></div>
+            )}
+            {shown.map((g) => {
+              const Icon = ICONS[g.icon] || HelpCircle;
+              return (
+                <Reveal key={g.id} as="section" className="mb-10" aria-label={g.title}>
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="hdr-grad grid h-11 w-11 place-items-center rounded-2xl text-white shadow-md"><Icon size={20} aria-hidden="true" /></span>
+                    <h2 className="font-display text-xl font-bold text-brand-800 sm:text-2xl">{g.title}</h2>
+                    <span className="h-px flex-1 bg-gradient-to-r from-brand-100 to-transparent" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-3">
+                    {g.items.map((it) => <Item key={it.key} id={`faq-${it.key}`} q={it.q} a={it.a} open={!!term || open === it.key} onToggle={() => setOpen(open === it.key ? '' : it.key)} />)}
+                  </div>
+                </Reveal>
+              );
+            })}
+            <p className="text-center text-xs text-slate-500">This page gives general information to help you ask the right questions. It is not legal, tax or financial advice. Rules and rates change, so please confirm with the relevant authority or a qualified professional.</p>
+          </div>
+        </div>
+      </section>
+
+      <Reveal as="section" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#f28c28,#e8692c_45%,#2b4c9b)] py-14 text-center text-white sm:py-16">
+        <span className="deco-grid pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
+        <div className="container-x">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">Still have a question?</h2>
+          <p className="mx-auto mt-3 max-w-xl text-white/90">Our team in Kammanahalli will be glad to help. Call, WhatsApp or send us an enquiry.</p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a href={`tel:${site.tel}`} className="btn bg-white text-brand-800 hover:bg-brand-50"><Phone size={16} aria-hidden="true" />Call {site.phone}</a>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#25d366] text-white hover:bg-[#1ebe5b]"><MessageCircle size={16} aria-hidden="true" />WhatsApp us</a>
+            <Link to="/contact-us" className="btn border-2 border-white/80 text-white hover:bg-white/15">Contact Us</Link>
+          </div>
+        </div>
+      </Reveal>
+    </>
+  );
+}

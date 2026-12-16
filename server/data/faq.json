@@ -1,0 +1,171 @@
+[
+  {
+    "id": "company",
+    "title": "About Bethel Associates",
+    "icon": "building",
+    "items": [
+      {
+        "q": "What does Bethel Associates do?",
+        "a": "Bethel Associates is a real estate consultancy and property management company in Bangalore. We help clients buy, sell and rent plots, houses, villas and apartments, and we represent projects and new launches across the city. Under the same roof we also offer home loan assistance, UPS and battery supply, constructions, interior designing, paintings, electrical, plumbing, architecture house plans and carpentry works."
+      },
+      {
+        "q": "Since when has Bethel Associates been in business?",
+        "a": "We were established in 2005 and have been serving customers in Bangalore for over 18 years."
+      },
+      {
+        "q": "Where is your office?",
+        "a": "218, 1st Cross, Arogyappa Layout, Kammanahalli, Bangalore 560084, near Empire Hotel in Kammanahalli. The Contact Us page has a map and a Get directions link."
+      },
+      {
+        "q": "How can I contact you?",
+        "a": "Call or WhatsApp 9845608007, email bethel.realestate@gmail.com, or fill in the enquiry form on any property page or on the Contact Us page. Every property page also has a WhatsApp button that sends the property name to us."
+      },
+      {
+        "q": "Do you only deal with property in Kammanahalli?",
+        "a": "No. Our office is in Kammanahalli, but the properties and projects we list are spread across Bangalore, including North, East, South, West and Central zones. Use the location filters on the Property and New Launch Properties pages to narrow them down."
+      }
+    ]
+  },
+  {
+    "id": "website",
+    "title": "Using this website",
+    "icon": "help",
+    "items": [
+      {
+        "q": "How do I find a property that suits my budget?",
+        "a": "On the New Launch Properties page you can filter by property type, area, location and budget, and sort by price. On the Property and Our Projects pages you can search and filter by location."
+      },
+      {
+        "q": "Do I need to create an account?",
+        "a": "No. You can browse everything without signing up. To enquire, fill the short form on a property page or the Contact Us page, or simply call or WhatsApp us."
+      },
+      {
+        "q": "Where does my enquiry go?",
+        "a": "Your enquiry is sent by email to the Bethel Associates team, who will contact you on the phone number you give. We use it only to respond to you."
+      },
+      {
+        "q": "Are the details on the listings guaranteed?",
+        "a": "Listings are prepared from the information available to us and from developers. Prices, availability and dates can change, so please confirm the latest details with us before you decide."
+      }
+    ]
+  },
+  {
+    "id": "buying",
+    "title": "Buying property",
+    "icon": "home",
+    "items": [
+      {
+        "q": "Which documents should I check before buying a property?",
+        "a": "At a minimum: the title or sale deed and the chain of earlier deeds, the Encumbrance Certificate (EC), the khata certificate and extract, the latest property tax receipts, the sanctioned building plan and approvals for flats and houses, and the conversion order and layout approval for plots. For projects, also check the RERA registration. Always have a lawyer review the documents before you pay any significant amount."
+      },
+      {
+        "q": "What is the difference between A khata and B khata?",
+        "a": "A khata generally means the property is in an approved layout and complies with the rules, so it is fully recognised in the civic body's records. B khata is usually given to properties that do not meet all approval requirements, for example sites in unapproved layouts. Banks are usually more comfortable lending against A khata property, and B khata properties can face limits on loans and building plan approvals. Rules change, so confirm the current position with the civic authority and your lawyer."
+      },
+      {
+        "q": "What is an Encumbrance Certificate (EC)?",
+        "a": "An EC is an official record of registered transactions and charges, such as mortgages, on a property for a period of time. A clean EC for a long period (many buyers and lawyers ask for around 30 years) helps show the property is free of registered loans or claims. It does not by itself prove ownership."
+      },
+      {
+        "q": "What is RERA and why does it matter?",
+        "a": "RERA (the Real Estate (Regulation and Development) Act, 2016) requires most real estate projects to be registered with the state authority. In Karnataka that is K-RERA. A project generally needs registration if the land is over 500 square metres or has more than 8 apartments. A registered project must publish its approvals, plans and possession timeline, and a registration number you can look up on the authority's website. Look for the RERA number on every new launch before you book."
+      },
+      {
+        "q": "What are stamp duty and registration charges?",
+        "a": "They are government charges paid when a property is registered in your name. The rates are set by the Karnataka government and can change, and they depend on the value and type of property. We do not quote a fixed figure here. Check the current rates with the Department of Stamps and Registration or the sub-registrar office, and add them to your budget along with the price of the property."
+      },
+      {
+        "q": "Can Non-Resident Indians (NRIs) buy property in India?",
+        "a": "Yes. NRIs and OCI cardholders can buy residential and commercial property in India. They cannot buy agricultural land, plantation property or a farmhouse. Payments have to be routed through proper banking channels, and tax and repatriation rules apply, so speak to your bank or a chartered accountant as well."
+      },
+      {
+        "q": "How do I visit a property?",
+        "a": "Call or WhatsApp us with the property name, or use the enquiry form on its page. Tell us your preferred time and we will arrange a site visit with you."
+      }
+    ]
+  },
+  {
+    "id": "plots",
+    "title": "Plots and layouts",
+    "icon": "map",
+    "items": [
+      {
+        "q": "What should I verify before buying a plot?",
+        "a": "Check that the land has been converted from agricultural use by the competent authority, that the layout is approved, that the plot has a proper khata and a clear title with a clean EC, and that the roads, drainage and utilities shown in the approved plan exist on site. Match the plot number and dimensions in the deed with what you see on the ground."
+      },
+      {
+        "q": "What do sizes like 30x40 or 40x60 mean?",
+        "a": "They are the width and length of the plot in feet. A 30x40 plot is 1,200 square feet and a 40x60 plot is 2,400 square feet. Prices on listings are often quoted for the whole plot, so read the details carefully to see whether the price includes registration and other charges."
+      },
+      {
+        "q": "Which facing is better, east or north?",
+        "a": "It is a personal and cultural preference rather than a rule. Many buyers prefer east or north facing plots for natural light and Vastu reasons, and these are often priced higher. Ask us about the facings available in the layout you like."
+      }
+    ]
+  },
+  {
+    "id": "newlaunch",
+    "title": "New launch properties",
+    "icon": "sparkles",
+    "items": [
+      {
+        "q": "What is a new launch property?",
+        "a": "It is a project, whether apartments, villas or plots, that has recently been announced or opened for sale by the developer. Many are still under construction. Our New Launch Properties page lists them with location, configuration, starting price, possession date and RERA number where available."
+      },
+      {
+        "q": "Are the prices on the New Launch page final?",
+        "a": "No. Prices are shown as a starting price (\"Starting from\") and reflect the information available when the listing was prepared. Final prices depend on the unit, floor, facing, payment plan and the developer's current offers, so please ask us for the latest price sheet before you decide."
+      },
+      {
+        "q": "What does possession date mean?",
+        "a": "It is the date by which the developer plans to hand over the property. For a registered project it is the date declared to RERA. Check the RERA record and the agreement for sale to see what happens if there is a delay."
+      },
+      {
+        "q": "Can I book directly through Bethel Associates?",
+        "a": "We help you shortlist projects, arrange site visits and coordinate with the developer. Booking and the agreement are done with the developer. Read the agreement for sale carefully and have it reviewed before you sign."
+      }
+    ]
+  },
+  {
+    "id": "loans",
+    "title": "Home loans",
+    "icon": "landmark",
+    "items": [
+      {
+        "q": "Do you help with home loans?",
+        "a": "Yes. We assist with home loans from lenders such as HDFC, Bajaj, LIC Housing Finance and Indiabulls, as listed on our Home Loans page. The lender decides eligibility, the rate and the final sanction."
+      },
+      {
+        "q": "Which documents are usually needed for a home loan?",
+        "a": "Commonly: identity and address proof, PAN, recent salary slips or income tax returns, bank statements for the last few months, proof of employment or business, and the property documents. Each lender has its own list, so confirm with them before applying."
+      },
+      {
+        "q": "What decides how much loan I can get?",
+        "a": "Mostly your income, existing loans and monthly obligations, credit score, age, the loan tenure and the value and legal status of the property. Lenders usually finance a percentage of the property value, and you pay the remainder as down payment."
+      },
+      {
+        "q": "Are there tax benefits on a home loan?",
+        "a": "Under the Income Tax Act, deductions on the principal and interest of a home loan have been available subject to conditions and limits, and some apply only under the old tax regime. The rules change, so please check with a chartered accountant."
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "title": "Our other services",
+    "icon": "wrench",
+    "items": [
+      {
+        "q": "Which UPS and battery brands do you supply?",
+        "a": "Our UPS Batteries page lists the brands we work with: Luminous, Livguard, V-Guard, Livfast, Amaze, Exide, Microtek and Massimo. Tell us your load and the backup time you need and we will suggest a suitable inverter and battery."
+      },
+      {
+        "q": "What construction and interior services do you offer?",
+        "a": "We handle residential and commercial construction, interior designing, paintings, electrical works, plumbing, architecture house plans and carpentry works. The Constructions and Interior Designing pages list the specifications we follow, from RCC framed structure to flooring, doors, windows, kitchen and bathroom fittings."
+      },
+      {
+        "q": "How do I get a quote?",
+        "a": "Use the enquiry form on the Services pages or the Contact Us page, or call or WhatsApp us with your requirement."
+      }
+    ]
+  }
+]
