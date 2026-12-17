@@ -8,7 +8,9 @@ import Reveal from '../components/Reveal.jsx';
 import RevealText from '../components/RevealText.jsx';
 import CountUp from '../components/CountUp.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
-import Gallery from '../components/Gallery.jsx';
+import LoanBand from '../components/LoanBand.jsx';
+import FlipCards from '../components/FlipCards.jsx';
+import GableMosaic from '../components/GableMosaic.jsx';
 import Img from '../components/Img.jsx';
 import NewLaunchCard from '../components/NewLaunchCard.jsx';
 import GableCard from '../components/GableCard.jsx';
@@ -26,14 +28,14 @@ function QuickLinks() {
   ];
   return (
     <div className="container-x relative z-20 -mt-8 sm:-mt-10">
-      <ul className="grid gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl shadow-brand-900/15 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl shadow-brand-900/15 lg:grid-cols-4">
         {items.map(({ icon: Icon, title, text, to, hot }, i) => (
           <Reveal as="li" key={to} delay={i * 80}>
-            <Link to={to} className={`group flex h-full items-center gap-3 rounded-xl px-3.5 py-2.5 transition duration-300 hover:-translate-y-1 ${hot ? 'bg-accent-500 text-white hover:bg-accent-600' : 'hover:bg-brand-50'}`}>
-              <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition group-hover:rotate-6 ${hot ? 'bg-white/20 text-white' : 'bg-brand-600 text-white'}`}><Icon size={20} aria-hidden="true" /></span>
+            <Link to={to} className={`group flex h-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 transition sm:gap-3 sm:px-3.5 duration-300 hover:-translate-y-1 ${hot ? 'bg-accent-500 text-white hover:bg-accent-600' : 'hover:bg-brand-50'}`}>
+              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition group-hover:rotate-6 sm:h-10 sm:w-10 ${hot ? 'bg-white/20 text-white' : 'bg-brand-600 text-white'}`}><Icon size={20} aria-hidden="true" /></span>
               <span className="min-w-0">
-                <span className={`block truncate font-display text-[0.95rem] font-bold leading-tight ${hot ? 'text-white' : 'text-brand-800'}`}>{title}</span>
-                <span className={`mt-0.5 block truncate text-xs ${hot ? 'text-white/85' : 'text-slate-500'}`}>{text}</span>
+                <span className={`block font-display text-[0.8rem] font-bold leading-tight sm:truncate sm:text-[0.95rem] ${hot ? 'text-white' : 'text-brand-800'}`}>{title}</span>
+                <span className={`mt-0.5 hidden truncate text-xs sm:block ${hot ? 'text-white/85' : 'text-slate-500'}`}>{text}</span>
               </span>
             </Link>
           </Reveal>
@@ -77,7 +79,7 @@ function IntroArt({ src }) {
         </div>
 
         {/* floating glass card */}
-        <div className="intro-float absolute -bottom-5 left-1/2 flex w-max -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/70 bg-white/90 py-2.5 pl-2.5 pr-5 shadow-2xl shadow-brand-900/25 backdrop-blur-md">
+        <div className="intro-float absolute -bottom-5 left-1/2 z-20 flex w-max -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/70 bg-white/90 py-2.5 pl-2.5 pr-5 shadow-2xl shadow-brand-900/25 backdrop-blur-md">
           <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent-500 to-brand-600 text-white shadow-lg">
             <Building2 size={22} aria-hidden="true" />
             <span className="absolute -right-1 -top-1 flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" /></span>
@@ -135,10 +137,10 @@ function Who({ d }) {
           <RevealText as="h2" className="section-title mt-3" text={d.title} />
           <span className="mt-4 block h-1 w-14 rounded bg-accent-500" aria-hidden="true" />
           <p className="mt-5 text-base leading-relaxed text-slate-600">{d.text}</p>
-          <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3">
             {d.list.map((t) => (
-              <li key={t} className="group flex items-center gap-3 rounded-xl border border-brand-100 bg-white px-4 py-3 font-semibold text-brand-800 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent-300 hover:shadow-md">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-500 text-white shadow shadow-accent-500/40 transition group-hover:scale-110"><Check size={15} aria-hidden="true" /></span>{t}
+              <li key={t} className="group flex items-center gap-2 rounded-xl border border-brand-100 bg-white px-2.5 py-2 text-[0.8rem] font-semibold leading-tight text-brand-800 shadow-sm last:odd:col-span-2 sm:gap-3 sm:px-4 sm:py-3 sm:text-base transition duration-300 hover:-translate-y-0.5 hover:border-accent-300 hover:shadow-md">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-500 text-white shadow shadow-accent-500/40 transition group-hover:scale-110 sm:h-7 sm:w-7"><Check size={14} aria-hidden="true" /></span>{t}
               </li>
             ))}
           </ul>
@@ -164,11 +166,7 @@ function Dream({ d }) {
             <Link to={d.cta.to} className="btn-accent mt-8">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
 
-          {/* image + text merged tiles */}
-          <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-5">
-            <DreamTile img={d.bg} alt="Modern interior" d={d} i={0} />
-            <div className="mt-10 sm:mt-14"><DreamTile img={d.image} alt="Luxury apartments" d={d} i={1} delay={150} /></div>
-          </div>
+          <FlipCards d={d} />
         </div>
 
         {/* stats band */}
@@ -186,27 +184,48 @@ function Dream({ d }) {
   );
 }
 
-function DreamTile({ img, alt, d, i, delay = 0 }) {
-  return (
-    <Reveal variant="zoom" delay={delay} className="sun-frame group relative rounded-3xl"><span className="sun-halo" aria-hidden="true" /><div className="relative h-full overflow-hidden rounded-3xl shadow-xl shadow-brand-900/25">
-      <Img src={img} alt={alt} className="aspect-[3/5] w-full object-cover transition duration-700 group-hover:scale-110" />
-      <span className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-brand-900/25 to-transparent" aria-hidden="true" />
-      <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 font-display text-sm font-extrabold text-brand-700 shadow" aria-hidden="true">{`0${i + 1}`}</span>
-      <div className="absolute inset-x-2.5 bottom-2.5 rounded-2xl border border-white/20 bg-brand-900/60 p-4 text-white backdrop-blur-md transition duration-500 group-hover:bg-brand-900/75 sm:inset-x-3 sm:bottom-3">
-        <div className="flex items-center gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white shadow-lg transition group-hover:rotate-6"><img src={d.icon} alt="" aria-hidden="true" className="h-8 w-8 object-contain" /></span>
-          <h3 className="font-display text-base font-bold leading-tight text-accent-400">{d.titles[i]}</h3>
-        </div>
-        <span className="mt-3 block h-0.5 w-8 rounded bg-accent-500" aria-hidden="true" />
-        <p className="mt-2 text-xs leading-relaxed text-white/90">{d.cards[i]}</p>
-      </div>
-      </div>
-    </Reveal>
-  );
-}
-
 function ImageCard({ image, title, text, place, to, i = 0, cta = 'Read more' }) {
   return <GableCard to={to} image={image} title={title} text={text} place={place} cta={cta} index={i} />;
+}
+
+function AboutBethel({ a, site }) {
+  // the second paragraph ends with the list of categories the agency serves: show that list as chips
+  const listText = (a.paras[1].split('categories:')[1] || '').replace(/\.$/, '');
+  const categories = listText.split(',').map((t) => t.trim()).filter(Boolean);
+  const story = a.paras[1].split('categories:')[0].replace(/\s*It is known to provide top service in the following\s*$/i, '').trim();
+  return (
+    <section className="relative isolate overflow-hidden bg-white py-20 sm:py-24">
+      <span className="pointer-events-none absolute -left-24 top-10 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
+      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <Reveal variant="stagger">
+          <p className="eyebrow">Our story</p>
+          <RevealText as="h2" className="section-title mt-3" text={a.title} />
+          <span className="mt-4 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-16 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-brand-600" /></span>
+          <p className="mt-6 text-lg leading-relaxed text-slate-700">{a.paras[0]}</p>
+          <p className="mt-4 leading-relaxed text-slate-600">{story}</p>
+          {categories.length > 1 && (
+            <>
+              <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-brand-600">Categories we serve</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {categories.map((t) => <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-700"><Check size={13} className="text-accent-500" aria-hidden="true" />{t}</li>)}
+              </ul>
+            </>
+          )}
+          <Link to="/about-us" className="btn-accent mt-8">Know more about us <ArrowRight size={16} aria-hidden="true" /></Link>
+        </Reveal>
+        <Reveal variant="right" className="relative mx-auto w-full max-w-xl">
+          <div className="grid grid-cols-2 gap-4">
+            <Img src={a.images[0]} alt="NRI layout plots" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
+            <Img src={a.images[1]} alt="Find your dream house" className="mt-8 aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
+          </div>
+          <figure className="relative -mt-6 ml-4 mr-4 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 to-brand-700 p-5 pl-7 text-white shadow-2xl shadow-brand-900/30 sm:ml-10 sm:mr-0">
+            <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-accent-500 to-sky-400" aria-hidden="true" />
+            <blockquote className="font-display text-lg font-bold italic leading-snug sm:text-xl">{a.quote}</blockquote>
+          </figure>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 function BestPlace({ d }) {
@@ -215,11 +234,12 @@ function BestPlace({ d }) {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading center={false} title={d.title} />
-          <Reveal><Link to={d.cta.to} className="btn-outline-dark">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+          <Reveal className="hidden sm:block"><Link to={d.cta.to} className="btn-outline-dark">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
         </div>
-        <div className="m-scroll mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="m-scroll mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {d.cards.map((c, i) => <ImageCard key={c.title} i={i} {...c} />)}
         </div>
+        <Reveal className="mt-4 text-center sm:hidden"><Link to={d.cta.to} className="btn-outline-dark">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>
   );
@@ -228,7 +248,7 @@ function BestPlace({ d }) {
 function NewLaunches() {
   const { data } = useApi('/api/new-launches');
   const all = data || [];
-  const list = all.filter((p) => p.featured).slice(0, 6);
+  const list = all.filter((p) => p.featured).slice(0, 3);
   if (!list.length) return null;
   const types = [['apartment', 'Apartments', Building2], ['villa', 'Villas', HomeIcon], ['plot', 'Plots', Trees]].map(([v, l, I]) => ({ v, l, I, n: all.filter((p) => p.category === v).length })).filter((t) => t.n);
   return (
@@ -238,9 +258,9 @@ function NewLaunches() {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading center={false} eyebrow="Just launched" title="New Launch Properties" text="Explore the latest apartments, villas and plots launching across Bengaluru." />
-          <Reveal><Link to="/new-launch-properties" className="btn-accent">View all new launches <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+          <Reveal className="hidden sm:block"><Link to="/new-launch-properties" className="btn-accent">View all new launches <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
         </div>
-        <Reveal className="mt-8 flex gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+        <Reveal className="no-scrollbar -mx-4 mt-8 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {types.map(({ v, l, I, n }) => (
             <Link key={v} to={`/new-launch-properties?category=${v}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-brand-100 bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-400 hover:text-accent-600">
               <span className="hdr-grad grid h-7 w-7 place-items-center rounded-full text-white"><I size={14} aria-hidden="true" /></span>{l}<span className="rounded-full bg-brand-50 px-2 text-xs font-extrabold text-brand-700">{n}</span>
@@ -262,11 +282,12 @@ function RealService({ d }) {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading center={false} title={d.title} />
-          <Reveal><Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+          <Reveal className="hidden sm:block"><Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
         </div>
-        <div className="m-scroll mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="m-scroll mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
           {d.cards.map((c, i) => <ImageCard key={c.slug} i={i} image={c.image} title={c.title} place={c.text.replace(/\.$/, '')} to={`/${c.slug}`} />)}
         </div>
+        <Reveal className="mt-4 text-center sm:hidden"><Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>
   );
@@ -284,7 +305,7 @@ function UnderOneRoof({ d }) {
   }, []);
   return (
     <section className="overflow-hidden py-16 sm:py-20">
-      <div ref={stage} className="door-stage container-x grid grid-cols-2 items-center gap-4 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
+      <div ref={stage} className="door-stage container-x grid grid-cols-2 items-center gap-x-4 gap-y-8 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-8">
         {/* left door */}
         <div className="door-leaf door-l sun-frame relative z-10 rounded-2xl"><span className="sun-halo" aria-hidden="true" />
           <Img src={d.imageLeft} alt="Interior design" className="relative aspect-[3/4] w-full rounded-2xl object-cover shadow-xl shadow-brand-900/25" />
@@ -311,7 +332,6 @@ function UnderOneRoof({ d }) {
   );
 }
 
-const loanFallback = { 'LIFE INSURANCE': ShieldCheck, 'LIC FINANCIAL ADVISOR': BadgeCheck };
 
 function Services({ main, loans, services, details = [], title, loanLine }) {
   const mainTitles = main.map((m) => m.title);
@@ -352,31 +372,7 @@ function Services({ main, loans, services, details = [], title, loanLine }) {
         </ul>
 
         {/* home loans & partners */}
-        <Reveal className="relative mt-8 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 p-6 text-white shadow-2xl shadow-brand-900/30 sm:p-10">
-          <span className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
-          <span className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full border-[24px] border-white/5" aria-hidden="true" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-            <div>
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-accent-400"><Landmark size={16} aria-hidden="true" />{loans.title}</p>
-              <h3 className="mt-3 font-display text-2xl font-bold leading-snug sm:text-3xl">{loanLine}</h3>
-              <Link to="/home-loans" className="btn-accent mt-6">Home loan details <ArrowRight size={16} aria-hidden="true" /></Link>
-            </div>
-            <Reveal as="ul" variant="stagger" delay={150} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {loans.items.map((l) => {
-                const FallbackIcon = loanFallback[l.title] || ShieldCheck;
-                return (
-                  <li key={l.title}>
-                    <Link to="/home-loans" className={`group flex h-20 items-center justify-center rounded-2xl p-3 text-center transition duration-300 hover:-translate-y-1 ${l.logo ? 'bg-white shadow-lg' : 'border border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20'}`}>
-                      {l.logo
-                        ? <Img src={l.logo} alt={l.title} className="max-h-full max-w-full object-contain" />
-                        : <span className="flex flex-col items-center gap-1 text-[0.7rem] font-extrabold uppercase leading-tight tracking-wide"><FallbackIcon size={20} className="text-accent-400" aria-hidden="true" />{l.title}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </Reveal>
-          </div>
-        </Reveal>
+        <Reveal className="mt-8"><LoanBand loans={loans} loanLine={loanLine} /></Reveal>
 
         {/* more services */}
         <Reveal className="mt-16 text-center">
@@ -547,6 +543,7 @@ export default function Home() {
       <Intro d={h.intro} />
       <Who d={h.who} />
       <Dream d={h.dream} />
+      <AboutBethel a={c.about} site={c.site} />
       <BestPlace d={h.bestPlace} />
       <NewLaunches />
       <RealService d={h.realService} />
@@ -556,7 +553,7 @@ export default function Home() {
       <section className="py-20">
         <div className="container-x">
           <SectionHeading eyebrow="Our work" title="Gallery" />
-          <div className="mt-10"><Gallery images={h.gallery} alt="Bethel Associates gallery" /></div>
+          <div className="mt-10"><GableMosaic images={h.gallery} alt="Bethel Associates gallery" /></div>
         </div>
       </section>
       <HomeGuides />

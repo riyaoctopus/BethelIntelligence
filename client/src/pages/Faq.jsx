@@ -31,7 +31,7 @@ export default function Faq() {
   const { site } = useContent();
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
-  const [open, setOpen] = useState('company-0');
+  const [open, setOpen] = useState('');
   const groups = data || [];
   const term = q.trim().toLowerCase();
 
@@ -44,7 +44,7 @@ export default function Faq() {
   const wa = `${site.whatsapp}?text=${encodeURIComponent('Hi Bethel Associates, I have a question about a property.')}`;
 
   return (
-    <>
+    <div className="theme-faq">
       <Seo title="FAQ" description="Answers to common questions about buying plots, apartments and villas in Bangalore, khata, RERA, home loans, new launches and our services." />
       <PageBanner title="Frequently Asked Questions" subtitle="Straight answers on buying property, home loans and our services." crumbs={[{ label: 'FAQ' }]} slides={['/uploads/2023/10/g3-1.jpg', '/uploads/2023/10/g2-1.jpg']} waveColor="#f6f8fc" />
 
@@ -53,15 +53,24 @@ export default function Faq() {
         <span className="pointer-events-none absolute -right-24 top-[34rem] -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
           <div className="relative mb-10 rounded-[2rem] border border-brand-100 bg-white p-5 shadow-2xl shadow-brand-900/10 sm:p-7">
-            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-4 sm:p-6">
+            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-5 sm:p-10">
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
                 <span className="deco-grid absolute inset-0 opacity-30" />
                 <span className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent-500/30 blur-3xl" />
               </div>
-              <p className="relative text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">Ask us anything</p>
-              <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mt-3" />
+              <div className="relative text-center">
+                <p className="inline-flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400"><HelpCircle size={16} aria-hidden="true" />Ask us anything</p>
+                <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-4xl">How can we help you today?</h2>
+                <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto mt-6 max-w-xl text-left" />
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+                  <span className="font-semibold text-white/55">Try:</span>
+                  {['Khata', 'RERA', 'Home loan', 'New launch'].map((t) => (
+                    <button key={t} type="button" onClick={() => setQ(t)} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:border-accent-400 hover:bg-accent-500">{t}</button>
+                  ))}
+                </div>
+              </div>
             </div>
-            <div role="tablist" aria-label="Question topics" className="relative mt-4 flex gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+            <div role="tablist" aria-label="Question topics" className="no-scrollbar relative -mx-5 mt-4 flex snap-x gap-2.5 sm:justify-center overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               {[{ id: 'all', title: 'All topics', icon: 'help' }, ...groups].map((g) => {
                 const Icon = ICONS[g.icon] || HelpCircle;
                 const on = cat === g.id;
@@ -110,6 +119,6 @@ export default function Faq() {
           </div>
         </div>
       </Reveal>
-    </>
+    </div>
   );
 }

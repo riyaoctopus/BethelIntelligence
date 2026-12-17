@@ -153,7 +153,7 @@ export function PropertyPage() {
                 <span className="sun-halo" aria-hidden="true" />
                 <Img src={d.image} alt="Bethel Associates properties" className="relative aspect-[436/420] w-full rounded-[2rem] border-4 border-white object-cover shadow-2xl" />
               </div>
-              <div className="intro-float absolute -bottom-1 left-0 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/90 py-2.5 pl-2.5 pr-5 shadow-2xl shadow-brand-900/25 backdrop-blur-md">
+              <div className="intro-float absolute -bottom-1 left-0 z-20 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/90 py-2.5 pl-2.5 pr-5 shadow-2xl shadow-brand-900/25 backdrop-blur-md">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent-500 to-brand-600 text-white shadow-lg"><Building2 size={20} aria-hidden="true" /></span>
                 <span className="leading-tight"><span className="block font-display text-sm font-bold text-brand-800">Bethel Associates</span><span className="block text-[0.68rem] font-semibold uppercase tracking-wider text-slate-500">Since 2005</span></span>
               </div>

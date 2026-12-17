@@ -13,9 +13,7 @@ function activeKeyFor(pathname, projectSlugs) {
   const p = pathname.replace(/\/+$/, '') || '/';
   if (p === '/') return 'home';
   if (p === '/about-us') return 'about';
-  if (p.startsWith('/property')) return 'property';
-  if (p.startsWith('/new-launch-properties')) return 'launch';
-  if (p === '/our-projects' || projectSlugs.includes(p.slice(1))) return 'projects';
+  if (p.startsWith('/property') || p.startsWith('/new-launch-properties') || p === '/our-projects' || projectSlugs.includes(p.slice(1))) return 'properties';
   if (p === '/clients' || ['/ups-batteries', '/home-loans', '/constructions', '/interior-designing'].includes(p)) return 'services';
   if (p.startsWith('/insights')) return 'insights';
   if (p === '/faq') return 'faq';
@@ -23,6 +21,8 @@ function activeKeyFor(pathname, projectSlugs) {
   return '';
 }
 
+// transparent-background logo, so it blends into the bar whether it is white or frosted
+const LOGO = '/uploads/2023/08/Bethel-Associates-logo.png';
 import { lockScroll } from '../lib/scrollLock.js';
 const MASK_URL = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0%20-1%20H1440%20V14%20C%201300%2040,%201120%2040,%20960%2020%20S%20600%20-2,%20420%2016%20S%20130%2038,%200%2016%20Z\' fill=\'black\'/%3E%3C/svg%3E")';
 
@@ -43,6 +43,11 @@ export default function Header() {
 
   const projectList = projects || [];
   const projectItems = projectList.map((p) => ({ label: p.navLabel || p.title, to: `/${p.slug}`, img: (p.heroImgs && (p.heroImgs[1] || p.heroImgs[0])) || '', place: p.location, tag: p.tag }));
+  const propertyItems = [
+    { key: 'property', label: 'Property', to: '/property', place: 'Plots, houses & apartments', img: '/uploads/2023/10/g3-1.jpg', icon: Building2 },
+    { key: 'launch', label: 'New Launch Properties', to: '/new-launch-properties', place: 'Latest launches across Bengaluru', img: '/uploads/2023/11/b3-1400w.webp', icon: Sparkles, badge: 'New' },
+    { key: 'projects', label: 'Our Projects', to: '/our-projects', place: 'Lodha, Godrej, Arvind & more', img: projectItems[0]?.img || '/uploads/2023/10/g1-1.jpg', icon: Landmark },
+  ];
   const serviceItems = mainServices.map((m) => ({ label: m.title, to: m.to, img: m.image, icon: SERVICE_ICONS[m.icon] || Briefcase }));
   const activeKey = activeKeyFor(pathname, projectList.map((p) => p.slug));
   // each item is filled in place (no moving highlight): orange fill = current page, white fill = hovered
@@ -108,7 +113,7 @@ export default function Header() {
         />
         <div className={`container-x flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'h-[3.5rem]' : 'h-[4.1rem]'}`}>
           <Link to="/" aria-label={`${site.name} home`} className="group flex shrink-0 items-center">
-            <img src={site.logo} alt={site.name} className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? 'h-9' : 'h-12'}`} />
+            <img src={LOGO} alt={site.name} className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? 'h-10' : 'h-14'}`} />
           </Link>
 
           {/* Desktop navigation: a floating pill with a sliding highlight */}
@@ -125,64 +130,58 @@ export default function Header() {
               <li className={liCls('about')} onMouseEnter={() => enter('about', false)}>
                 <NavLink to="/about-us" className={itemCls('about')}>{ico('about', Info)}About Us</NavLink>
               </li>
-              <li className={liCls('property')} onMouseEnter={() => enter('property', false)}>
-                <NavLink to="/property" className={itemCls('property')}>{ico('property', Building2)}Property</NavLink>
-              </li>
-              <li className={liCls('launch')} onMouseEnter={() => enter('launch', false)}>
-                <NavLink to="/new-launch-properties" className={itemCls('launch')}>
-                  New Launch Properties
-                  <span className={`relative hidden xl:inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-sm ${state('launch') === 'active' ? 'bg-white text-brand-700' : 'bg-gradient-to-r from-accent-500 to-brand-600 text-white'}`}>
-                    <span className="absolute -right-0.5 -top-0.5 flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-80" /><span className="relative inline-flex h-2 w-2 rounded-full bg-accent-300" /></span>
-                    New
-                  </span>
-                </NavLink>
-              </li>
-
-              {/* Our Projects + mega dropdown */}
-              <li className={liCls('projects')} onMouseEnter={() => enter('projects', true)}>
+              {/* Properties mega dropdown: Property, New Launch Properties, Our Projects */}
+              <li className={liCls('properties')} onMouseEnter={() => enter('properties', true)}>
                 <div className="flex items-center">
-                  <NavLink to="/our-projects" className={`${itemCls('projects')} !pr-0`}>{ico('projects', Landmark)}Our Projects</NavLink>
+                  <NavLink to="/property" className={`${itemCls('properties')} !pr-0`}>Properties</NavLink>
                   <button
                     type="button"
-                    aria-label="Show Our Projects menu"
-                    aria-expanded={openKey === 'projects'}
-                    onClick={() => setOpenKey(openKey === 'projects' ? null : 'projects')}
-                    className={`relative z-10 -ml-0.5 mr-0.5 grid h-6 w-6 place-items-center rounded-full text-brand-700 transition hover:bg-brand-50`}
+                    aria-label="Show Properties menu"
+                    aria-expanded={openKey === 'properties'}
+                    onClick={() => setOpenKey(openKey === 'properties' ? null : 'properties')}
+                    className="relative z-10 -ml-0.5 mr-0.5 grid h-6 w-6 place-items-center rounded-full text-brand-700 transition hover:bg-brand-50"
                   >
-                    <ChevronDown size={15} className={`transition duration-300 ${openKey === 'projects' ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <ChevronDown size={15} className={`transition duration-300 ${openKey === 'properties' ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                 </div>
-                <div className={`absolute left-1/2 top-full z-50 w-[38rem] -translate-x-[58%] pt-5 transition duration-300 ${openKey === 'projects' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
-                  <div className="grid grid-cols-[12.5rem_1fr] overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
-                    <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 p-5 text-white">
-                      <span className="hdr-orb absolute -right-10 -top-10 h-36 w-36 rounded-full bg-accent-500/40 blur-2xl" aria-hidden="true" />
-                      <span className="absolute -bottom-12 -left-8 h-36 w-36 rounded-full border-[18px] border-white/10" aria-hidden="true" />
+                <div className={`absolute left-1/2 top-full z-50 w-[46rem] -translate-x-[42%] pt-5 transition duration-300 ${openKey === 'properties' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
+                  <div className="overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
+                    <div className="relative flex items-center justify-between overflow-hidden bg-[linear-gradient(160deg,#0b1a3d,#16307a)] px-6 py-4 text-white">
+                      <span className="deco-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+                      <span className="pointer-events-none absolute -right-8 -top-12 h-32 w-32 rounded-full bg-accent-500/40 blur-2xl" aria-hidden="true" />
                       <div className="relative">
-                        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25"><Landmark size={22} aria-hidden="true" /></span>
-                        <p className="mt-4 font-display text-xl font-bold leading-tight">Our Projects</p>
-                        <span className="mt-2 block h-1 w-10 rounded bg-accent-500" />
+                        <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-accent-400">Find your place</p>
+                        <p className="mt-0.5 font-display text-lg font-bold leading-tight">Properties, launches &amp; projects</p>
                       </div>
-                      <Link to="/our-projects" className="group relative mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent-300 transition hover:text-white">
-                        View all projects <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
-                      </Link>
+                      <span className="relative hidden h-1 w-12 rounded bg-accent-500 sm:block" />
                     </div>
-                    <ul className="p-2.5">
-                      {projectItems.map((it, i) => (
-                        <li key={it.to} style={{ transitionDelay: openKey === 'projects' ? `${80 + i * 55}ms` : '0ms' }} className={`transition duration-300 ${openKey === 'projects' ? 'translate-x-0 opacity-100' : 'translate-x-4 opacity-0'}`}>
-                          <Link to={it.to} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-brand-50">
-                            <span className="relative h-12 w-[4.25rem] shrink-0 overflow-hidden rounded-xl bg-brand-100">
-                              {it.img && <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />}
-                              <span className="absolute inset-0 bg-gradient-to-t from-brand-900/40 to-transparent" aria-hidden="true" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm font-bold text-brand-900 transition group-hover:text-accent-600">{it.label}</span>
-                              {it.place && <span className="mt-0.5 flex items-center gap-1 truncate text-xs text-brand-600"><MapPin size={11} className="shrink-0 text-accent-500" aria-hidden="true" />{it.place}</span>}
-                            </span>
-                            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition group-hover:bg-accent-500 group-hover:text-white"><ArrowUpRight size={15} aria-hidden="true" /></span>
-                          </Link>
-                        </li>
-                      ))}
+                    <ul className="grid grid-cols-3 gap-3 p-3">
+                      {propertyItems.map((it, i) => {
+                        const Icon = it.icon;
+                        return (
+                          <li key={it.to} style={{ transitionDelay: openKey === 'properties' ? `${70 + i * 70}ms` : '0ms' }} className={`transition duration-300 ${openKey === 'properties' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
+                            <Link to={it.to} className="group relative block h-full overflow-hidden rounded-2xl bg-brand-900 shadow-md ring-1 ring-brand-100 transition duration-500 hover:-translate-y-1 hover:shadow-xl">
+                              <img src={it.img} alt="" loading="lazy" className="h-28 w-full object-cover opacity-90 transition duration-700 group-hover:scale-110" />
+                              <span className="absolute inset-x-0 top-0 h-28 bg-gradient-to-t from-brand-900 via-brand-900/30 to-transparent" aria-hidden="true" />
+                              <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/90 text-brand-700 shadow"><Icon size={18} aria-hidden="true" /></span>
+                              {it.badge && <span className="absolute right-3 top-3 rounded-full bg-gradient-to-r from-accent-500 to-amber-400 px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-white shadow">{it.badge}</span>}
+                              <span className="relative block p-3.5 pt-3 text-white">
+                                <span className="flex items-center justify-between gap-2 font-display text-[0.95rem] font-bold leading-tight">{it.label}<ArrowUpRight size={16} className="shrink-0 text-accent-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
+                                <span className="mt-1 block text-xs leading-snug text-white/70">{it.place}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
                     </ul>
+                    {projectItems.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-brand-100 bg-brand-50/60 px-5 py-3">
+                        <span className="mr-1 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-brand-600">Projects</span>
+                        {projectItems.map((it) => (
+                          <Link key={it.to} to={it.to} className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-semibold text-brand-800 transition hover:border-accent-500 hover:bg-accent-500 hover:text-white">{it.label}</Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </li>
@@ -243,9 +242,9 @@ export default function Header() {
             </ul>
             </div>
 
-            <Link to="/contact-us" className="hdr-cta hdr-grad group relative inline-flex shrink-0 whitespace-nowrap items-center gap-2 overflow-hidden rounded-full py-2 px-4 text-xs xl:py-2.5 xl:pl-6 xl:pr-2.5 xl:text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgb(43_76_155/0.7)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-8px_rgb(43_76_155/0.85)]">
+            <Link to="/contact-us" className="hdr-cta hdr-grad group relative inline-flex shrink-0 whitespace-nowrap items-center gap-2 overflow-hidden rounded-full py-1.5 px-3.5 text-[0.7rem] xl:py-1.5 xl:pl-4 xl:pr-1.5 xl:text-xs font-extrabold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgb(43_76_155/0.7)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-8px_rgb(43_76_155/0.85)]">
               <span className="relative z-10">Contact Us</span>
-              <span className="relative z-10 hidden xl:grid h-8 w-8 place-items-center rounded-full bg-white/25 ring-1 ring-white/40 transition group-hover:bg-white group-hover:text-brand-700"><ArrowUpRight size={15} aria-hidden="true" /></span>
+              <span className="relative z-10 hidden xl:grid h-6 w-6 place-items-center rounded-full bg-white/25 ring-1 ring-white/40 transition group-hover:bg-white group-hover:text-brand-700"><ArrowUpRight size={13} aria-hidden="true" /></span>
             </Link>
           </nav>
 
@@ -277,7 +276,6 @@ export default function Header() {
             {[
               { to: '/', label: 'Home', icon: Home, end: true },
               { to: '/about-us', label: 'About Us', icon: Info },
-              { to: '/property', label: 'Property', icon: Building2 },
             ].map((l, i) => (
               <li key={l.to} className="hdr-item" style={{ animationDelay: `${i * 45}ms` }}>
                 <NavLink to={l.to} end={l.end} className={mobileLink}>
@@ -286,14 +284,8 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
-            <li className="hdr-item" style={{ animationDelay: '135ms' }}>
-              <NavLink to="/new-launch-properties" className={mobileLink}>
-                <span className="hdr-grad grid h-9 w-9 place-items-center rounded-xl text-white"><Sparkles size={18} aria-hidden="true" /></span>
-                <span className="inline-flex items-center gap-2">New Launch Properties <span className="rounded-full bg-gradient-to-r from-accent-500 to-brand-600 px-2 py-0.5 text-[10px] font-bold uppercase text-white">New</span></span>
-              </NavLink>
-            </li>
             {[
-              { key: 'projects', label: 'Our Projects', to: '/our-projects', items: projectItems, icon: Landmark },
+              { key: 'properties', label: 'Properties', to: '/property', items: propertyItems, icon: Building2 },
               { key: 'services', label: 'Services', to: '/clients', items: serviceItems, icon: Briefcase },
             ].map((g, gi) => (
               <li key={g.key} className="hdr-item" style={{ animationDelay: `${180 + gi * 45}ms` }}>
@@ -332,7 +324,7 @@ export default function Header() {
                     ))}
                   </ul>
                   <Link to={g.to} className="flex items-center justify-between border-t border-brand-100 px-4 py-3 text-sm font-bold text-accent-600">
-                    {g.key === 'services' ? 'View all services' : 'View all projects'} <ArrowRight size={16} aria-hidden="true" />
+                    {g.key === 'services' ? 'View all services' : 'View all properties'} <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </li>

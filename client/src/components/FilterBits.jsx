@@ -7,7 +7,7 @@ export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon
   return (
     <div className="min-w-0">
       <p className={`mb-2 flex items-center gap-1.5 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] ${dark ? 'text-white/60' : 'text-slate-500'}`}>{Icon && <Icon size={12} aria-hidden="true" />}{label}</p>
-      <div role="group" aria-label={label} className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+      <div role="group" aria-label={label} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-1 sm:flex-wrap sm:overflow-visible sm:px-1 sm:pb-0">
         {options.map((o) => {
           const on = value === o.value;
           return (
@@ -26,10 +26,10 @@ export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon
 // Result count, removable chips for every active filter, "clear all", and a slot (children) for the sort control.
 export function ResultsBar({ count, noun, chips = [], onClear, children }) {
   return (
-    <div className="z-30 md:sticky md:top-[3.75rem] mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-brand-100 bg-white/90 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur-md" aria-live="polite">
+    <div className="relative z-[45] md:sticky md:top-[3.75rem] mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-brand-100 bg-white/90 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur-md" aria-live="polite">
       <p className="font-display text-lg font-bold text-brand-800"><span className="text-accent-600">{count}</span> {noun}</p>
       {chips.length > 0 && (
-        <ul className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        <ul className="order-last flex w-full min-w-0 flex-wrap items-center gap-2 sm:order-none sm:w-auto sm:flex-1">
           {chips.map((c) => (
             <li key={c.key}>
               <button type="button" onClick={c.onRemove} aria-label={`Remove filter ${c.label}`} className="group inline-flex items-center gap-1.5 rounded-full bg-brand-50 py-1 pl-3 pr-1.5 text-xs font-bold text-brand-700 ring-1 ring-brand-100 transition hover:bg-accent-50 hover:text-accent-700">

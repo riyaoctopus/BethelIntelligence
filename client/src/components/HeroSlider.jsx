@@ -1,19 +1,30 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Sun } from 'lucide-react';
+import { ArrowRight, Sparkles, Sun, Building2 } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import CountUp from './CountUp.jsx';
 import ClothBanner from './ClothBanner.jsx';
 import HeroDeco from './HeroDeco.jsx';
 
 const pick = (s) => s.mobile || s.src;
-// Letters rise one by one from behind a mask.
+const ARCHES = [
+  { src: '/images/new-launch/prestige-greenbrook/hero.webp', label: 'Apartments', to: '/new-launch-properties' },
+  { src: '/images/new-launch/sumadhura-panorama/hero.webp', label: 'Villas', to: '/property' },
+  { src: '/images/new-launch/arvind-the-park/hero.webp', label: 'Plots', to: '/property' },
+];
+// Letters rise one by one from behind a mask (words never break across lines).
 function Letters({ text, from = 0, tone = '' }) {
+  let n = 0;
   return (
-    <span className="inline-block whitespace-nowrap">
-      {[...text].map((ch, k) => (
-        <span key={k} className="inline-block overflow-hidden align-bottom -mb-[0.2em]">
-          <span className={'hero-word inline-block pb-[0.2em] ' + tone} style={{ animationDelay: (0.3 + (from + k) * 0.05) + 's' }}>{ch === ' ' ? '\u00A0' : ch}</span>
+    <span className="inline-block">
+      {text.split(' ').map((w, wi) => (
+        <span key={wi} className="inline-block whitespace-nowrap">
+          {[...w].map((ch, k) => (
+            <span key={k} className="inline-block overflow-hidden align-bottom -mb-[0.2em]">
+              <span className={'hero-word inline-block pb-[0.2em] ' + tone} style={{ animationDelay: (0.3 + (from + n++) * 0.05) + 's' }}>{ch}</span>
+            </span>
+          ))}
+          {'\u00A0'}
         </span>
       ))}
     </span>
@@ -40,7 +51,7 @@ export default function HeroSlider({ slides }) {
             src={pick(s)}
             alt=""
             loading={k === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-cover blur-[3px] transition-opacity duration-[1800ms] ${k === i ? 'opacity-45 ' + (k % 2 ? 'hero-kb-b' : 'hero-kb-a') : 'opacity-0'}`}
+            className={`absolute inset-0 h-full w-full object-cover blur-[3px] transition-opacity duration-[1800ms] ${k === i ? 'opacity-65 ' + (k % 2 ? 'hero-kb-b' : 'hero-kb-a') : 'opacity-0'}`}
           />
         ))}
       </div>
@@ -51,49 +62,62 @@ export default function HeroSlider({ slides }) {
 
       <div className="container-x relative grid w-full items-center gap-8 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.75rem+1vh)]">
         {/* Waving cloth showing all three banners (main one first and longest) */}
-        <div className="relative order-first lg:order-last lg:-my-[8vh]">
+        <div className="relative order-last lg:-my-[3vh] lg:-ml-[3%] lg:-mr-5">
           <HeroDeco />
-          <ClothBanner onImage={setI} images={[{ ...main, src: main.mobile || main.src, fit: 'contain', dwell: 8000 }, ...others.map((o) => ({ ...o, src: o.mobile || o.src, fit: o.overlay ? 'cover' : 'contain', dwell: 4000 }))]} className="hero-frame-in relative z-10 mx-auto w-full max-w-md sm:max-w-xl lg:ml-auto lg:mr-0 lg:max-w-[min(48rem,calc((100dvh-8rem)*1.5))]" />
+          <ClothBanner onImage={setI} images={[{ ...main, src: main.mobile || main.src, fit: 'contain', dwell: 8000 }, ...others.map((o) => ({ ...o, src: o.mobile || o.src, fit: o.overlay ? 'cover' : 'contain', dwell: 4000 }))]} className="hero-frame-in relative z-10 mx-auto w-full max-w-md sm:max-w-xl lg:ml-auto lg:mr-0 lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))]" />
+          {/* three arch "doorways" sit in the empty space under the hanging cloth */}
+          <div className="relative z-20 mx-auto -mt-2 grid w-full max-w-md grid-cols-3 items-end gap-3 sm:max-w-xl lg:ml-auto lg:mr-0 lg:-mt-[8%] lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))] lg:gap-4 lg:px-[10%]">
+            {ARCHES.map((a, k) => (
+              <Link key={a.label} to={a.to} className={'hero-pop group relative aspect-[3/3.5] overflow-hidden rounded-t-[999px] rounded-b-xl border-[3px] border-white/35 shadow-2xl shadow-black/50 ' + (k === 1 ? '-translate-y-3' : '')} style={{ animationDelay: `${1.6 + k * 0.15}s` }}>
+                <img src={a.src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 pt-8 text-center text-[0.6rem] font-bold uppercase tracking-widest sm:text-[0.68rem]">{a.label}</span>
+              </Link>
+            ))}
+          </div>
         </div>
 
-        {/* Copy (overlaps the frame on desktop) */}
+        {/* Copy */}
         <div className="relative z-30 lg:pr-4">
           <p className="hero-rise inline-flex items-center gap-3 rounded-full border border-accent-400/40 bg-gradient-to-r from-accent-500/25 to-brand-500/30 py-1.5 pl-1.5 pr-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur sm:text-xs" style={{ animationDelay: '0.1s' }}>
             <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg shadow-accent-600/40"><Sun size={15} className="hero-spin" aria-hidden="true" /></span>
             Bethel Associates <span className="h-3 w-px bg-white/40" aria-hidden="true" /> Since 2005
           </p>
 
-          <div className="relative mt-6 lg:mt-[2vh]">
-            <h1 className="font-display font-extrabold leading-[0.98] tracking-tight [filter:drop-shadow(0_8px_18px_rgb(0_0_0/0.45))]">
-              <span className="block text-[2.4rem] text-white/95 sm:text-5xl lg:text-[min(3.1rem,6vh)] xl:text-[min(3.75rem,6.4vh)]"><Letters text="A Home" /></span>{' '}
-              <span className="block text-[3.7rem] sm:text-[5.3rem] lg:text-[min(5rem,10.5vh)] xl:text-[min(6.4rem,11.5vh)]"><Letters text="Changes" from={6} tone="hero-gold" /></span>{' '}
-              <span className="relative block text-[2.7rem] text-white sm:text-[3.9rem] lg:text-[min(3.7rem,7.5vh)] xl:text-[min(4.7rem,8.6vh)]">
-                <Letters text="Everything" from={13} />
-                <svg viewBox="0 0 300 16" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3.5 w-[78%] overflow-visible" aria-hidden="true">
-                  <path className="hero-draw" d="M3 11 C 70 2, 170 2, 297 9" fill="none" stroke="#f28c28" strokeWidth="5" strokeLinecap="round" />
-                  <path className="hero-draw hero-draw-2" d="M40 14 C 110 8, 190 8, 250 13" fill="none" stroke="#60a5fa" strokeWidth="3" strokeLinecap="round" />
-                </svg>
+          <div className="relative mt-7 sm:mt-9 lg:mt-[2.4vh]">
+            <h1 className="hero-title leading-[1.04] [filter:drop-shadow(0_10px_22px_rgb(0_0_0/0.5))] lg:leading-[1]">
+              <span className="block text-[1.7rem] font-[600] tracking-[0.01em] text-white sm:text-[2.3rem] lg:text-[min(2.1rem,4.8vh)] xl:text-[min(2.6rem,5.4vh)]">
+                <Letters text="Open the door to your" />
+              </span>
+              <span className="mt-1 block text-[3.2rem] font-[900] leading-[1] tracking-[-0.01em] sm:text-[5rem] lg:text-[min(3.6rem,8.4vh)] min-[1200px]:text-[min(4.2rem,9.4vh)] xl:text-[min(5.2rem,10.5vh)]"><Letters text="dream home" from={21} tone="hero-gold" /></span>
+              <span className="mt-2 flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-sm lg:text-[min(0.8rem,1.9vh)]">
+                <span className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-accent-500 to-accent-300" aria-hidden="true" />Kammanahalli, Bengaluru
               </span>
             </h1>
           </div>
 
-          <p className="hero-rise mt-9 max-w-md border-l-4 border-accent-500 pl-4 text-base leading-relaxed text-white/90 sm:text-lg lg:mt-[calc(3vh+0.6rem)] lg:text-[min(1.125rem,2.2vh)]" style={{ animationDelay: '1.5s' }}>
-            We strive to offer our customers the <b className="font-bold text-accent-400">RIGHT PLACE</b> at the <b className="font-bold text-accent-400">RIGHT VALUE</b>, from the best available options.
+          <p className="hero-rise mt-7 max-w-md border-l-4 border-accent-500 py-0.5 pl-4 text-base leading-[1.7] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[2.6vh] lg:max-w-[30rem] lg:text-[min(1.05rem,2.2vh)]" style={{ animationDelay: '1.5s' }}>
+            Plots, houses, apartments and the latest new launches, with <b className="font-bold text-accent-400">home loans, construction and interiors</b> under one roof.
           </p>
 
-          <div className="hero-rise mt-7 flex flex-wrap gap-3 lg:flex-nowrap lg:gap-2.5 xl:gap-3 lg:mt-[2.6vh]" style={{ animationDelay: '1.7s' }}>
-            <Link to="/new-launch-properties" className="btn-accent hero-shine group lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm">
-              <Sparkles size={16} aria-hidden="true" /> New Launch Properties <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
+          <ul className="hero-rise mt-5 flex flex-wrap gap-2 lg:mt-[2vh]" style={{ animationDelay: '1.6s' }} aria-label="What we offer">
+            {['Plots', 'Villas', 'Apartments', 'New Launches', 'Home Loans', 'Construction', 'Interiors'].map((t) => (
+              <li key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-white/90 backdrop-blur sm:text-xs lg:text-[min(0.75rem,1.8vh)]">{t}</li>
+            ))}
+          </ul>
+
+          <div className="hero-rise mt-7 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:gap-4 lg:mt-[2.6vh] lg:flex-nowrap lg:gap-2.5 xl:gap-3" style={{ animationDelay: '1.7s' }}>
+            <Link to="/new-launch-properties" className="btn-accent hero-shine group justify-center whitespace-nowrap lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm">
+              <Sparkles size={16} aria-hidden="true" /> New Launches <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-            <Link to="/contact-us" className="btn-outline lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm">Contact Us</Link>
+            <Link to="/property" className="btn-outline justify-center whitespace-nowrap lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm"><Building2 size={16} aria-hidden="true" /> Properties</Link>
           </div>
 
           {stats.length > 0 && (
-            <ul className="mt-8 grid max-w-md grid-cols-3 gap-3 lg:mt-[2.8vh]">
+            <ul className="mt-8 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[30rem] lg:py-[1.2vh]">
               {stats.map((s, k) => (
-                <li key={s.label} className="hero-pop rounded-xl border border-white/20 bg-white/10 px-3 py-3 backdrop-blur-md lg:py-[1.2vh]" style={{ animationDelay: `${1.9 + k * 0.15}s` }}>
-                  <p className="font-display text-2xl font-extrabold text-accent-400"><CountUp value={s.value} /></p>
-                  <p className="mt-0.5 text-[0.68rem] font-medium leading-tight text-white/80 sm:text-xs">{s.label}</p>
+                <li key={s.label} className="hero-pop min-w-0 flex-1 px-3 sm:px-4" style={{ animationDelay: `${1.9 + k * 0.15}s` }}>
+                  <p className="font-display text-xl font-extrabold leading-none text-accent-400 sm:text-2xl"><CountUp value={s.value} /></p>
+                  <p className="mt-1 text-[0.66rem] font-medium leading-tight text-white/80 sm:text-xs">{s.label}</p>
                 </li>
               ))}
             </ul>

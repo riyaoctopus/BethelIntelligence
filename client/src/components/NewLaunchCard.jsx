@@ -21,18 +21,18 @@ export default function NewLaunchCard({ property: p, index = 0 }) {
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-900 via-brand-900/35 to-brand-900/25" aria-hidden="true" />
           <span className="nl-flash pointer-events-none absolute inset-0" aria-hidden="true" />
 
-          <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between">
-            <span className="nl-badge relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-accent-500 to-amber-400 px-3.5 py-1.5 text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-white shadow-lg"><Sparkles size={12} aria-hidden="true" />{p.status}</span>
-            <span className="rounded-full border border-white/30 bg-white/15 px-3 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">{categoryLabel[p.category] || p.category}</span>
+          <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between sm:inset-x-4 sm:top-4">
+            <span className="nl-badge relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-r from-accent-500 to-amber-400 px-3 py-1 text-[0.62rem] font-extrabold uppercase tracking-[0.14em] text-white shadow-lg sm:px-3.5 sm:py-1.5 sm:text-[0.68rem] sm:tracking-[0.16em]"><Sparkles size={12} aria-hidden="true" />{p.status}</span>
+            <span className="rounded-full border border-white/30 bg-white/15 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:px-3 sm:py-1.5 sm:text-[0.68rem] sm:tracking-[0.16em]">{categoryLabel[p.category] || p.category}</span>
           </div>
 
           {/* frosted glass panel */}
-          <div className="absolute inset-x-3 bottom-3 rounded-2xl border border-white/20 bg-brand-900/55 p-4 text-white shadow-2xl backdrop-blur-xl">
+          <div className="absolute inset-x-2.5 bottom-2.5 rounded-2xl border border-white/20 bg-brand-900/55 p-3 text-white sm:inset-x-3 sm:bottom-3 sm:p-4 shadow-2xl backdrop-blur-xl">
             {p.developer && <p className="truncate text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-accent-400">by {p.developer}</p>}
-            <h3 className="mt-1 font-display text-xl font-bold leading-snug"><Link to={to} className="after:absolute after:inset-0">{p.name}</Link></h3>
-            <p className="mt-1 flex items-start gap-1.5 text-sm text-white/80"><MapPin size={14} className="mt-0.5 shrink-0 text-accent-400" aria-hidden="true" />{p.location}</p>
+            <h3 className="mt-0.5 font-display text-base font-bold leading-snug sm:mt-1 sm:text-xl"><Link to={to} className="after:absolute after:inset-0">{p.name}</Link></h3>
+            <p className="mt-0.5 flex items-start gap-1.5 text-xs text-white/80 sm:mt-1 sm:text-sm [&>svg]:size-3 sm:[&>svg]:size-3.5"><MapPin size={14} className="mt-0.5 shrink-0 text-accent-400" aria-hidden="true" />{p.location}</p>
 
-            <div className="nl-more">
+            <div className="nl-more max-sm:!hidden">
               <div className="min-h-0 overflow-hidden">
                 <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="min-w-0 rounded-lg bg-white/10 px-1.5 py-2"><dt className="flex items-center justify-center gap-1 text-[0.58rem] uppercase tracking-wider text-white/60"><BedDouble size={11} aria-hidden="true" />Type</dt><dd className="mt-0.5 truncate text-xs font-bold" title={p.bhk}>{p.bhk || '—'}</dd></div>
@@ -42,12 +42,12 @@ export default function NewLaunchCard({ property: p, index = 0 }) {
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between gap-3 border-t border-white/15 pt-3">
+            <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-white/15 pt-2.5 sm:mt-3 sm:pt-3">
               <div className="min-w-0">
                 <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/55">{p.price ? p.priceLabel || 'Starting from' : 'Price'}</p>
-                <p className="truncate font-display text-2xl font-extrabold text-accent-400">{p.price ? formatPrice(p.price) : 'On request'}</p>
+                <p className="truncate font-display text-xl font-extrabold text-accent-400 sm:text-2xl">{p.price ? formatPrice(p.price) : 'On request'}</p>
               </div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent-500 to-accent-600 shadow-lg shadow-accent-600/40 transition duration-500 group-hover:scale-110 group-hover:-rotate-45" aria-hidden="true"><ArrowRight size={18} /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br sm:h-11 sm:w-11 from-accent-500 to-accent-600 shadow-lg shadow-accent-600/40 transition duration-500 group-hover:scale-110 group-hover:-rotate-45" aria-hidden="true"><ArrowRight size={18} /></span>
             </div>
           </div>
         </div>

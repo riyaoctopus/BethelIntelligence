@@ -89,7 +89,7 @@ export default function NewLaunches() {
   const active = f.category !== 'all' || f.q || f.zone || f.location || f.budget || f.sort !== 'default';
 
   return (
-    <>
+    <div className="theme-launch">
       <Seo title="New Launch Properties" description="Browse apartments, villas and plots from the latest new launches in Bengaluru." />
       <PageBanner title="New Launch Properties" subtitle="Browse apartments, villas and plots from the latest launches." crumbs={[{ label: 'New Launch Properties' }]} slides={['/uploads/2023/10/g1-1.jpg', '/uploads/2023/11/b3-1400w.webp']} waveColor="#f6f8fc" />
 
@@ -97,7 +97,7 @@ export default function NewLaunches() {
         <span className="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-24 top-96 -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
-          <div className="relative z-40 mb-8 rounded-[2rem] bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-5 shadow-2xl shadow-brand-900/30 sm:p-8">
+          <div className="relative z-40 mb-8 rounded-[1rem] rounded-br-[4rem] rounded-tl-[4rem] bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-5 shadow-2xl shadow-brand-900/30 sm:p-8">
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden="true">
               <span className="deco-grid absolute inset-0 opacity-30" />
               <span className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-accent-500/30 blur-3xl" />
@@ -111,7 +111,7 @@ export default function NewLaunches() {
 
             <SearchBox id="nl-search" label="Search new launches" value={f.q} onChange={(v) => set({ q: v })} placeholder="Project, developer or location" options={suggest} popular={popular} className="relative z-30 mt-5" />
 
-            <div role="tablist" aria-label="Property type" className="relative z-10 mt-5 flex gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+            <div role="tablist" aria-label="Property type" className="no-scrollbar relative z-10 -mx-5 mt-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
               {tabs.map((t) => {
                 const on = f.category === t.value;
                 const n = t.value === 'all' ? all.length : all.filter((p) => p.category === t.value).length;
@@ -119,8 +119,8 @@ export default function NewLaunches() {
                   <button key={t.value} type="button" role="tab" aria-selected={on} onClick={() => set({ category: t.value })} className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition sm:px-5 ${on ? 'hdr-grad text-white shadow-lg shadow-black/30' : 'border border-white/15 bg-white/10 text-white/90 hover:-translate-y-0.5 hover:bg-white/20'}`}><t.icon size={16} aria-hidden="true" />{t.label}{!loading && <span className={`rounded-full px-1.5 text-xs font-extrabold ${on ? 'bg-white/25' : 'bg-white/15 text-white/80'}`}>{n}</span>}</button>
                 );
               })}
-              <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={[f.zone, f.location, f.budget].filter(Boolean).length} className="ml-auto" />
             </div>
+            <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={[f.zone, f.location, f.budget].filter(Boolean).length} className="mt-4" />
 
             <FilterSheet open={showFilters} onClose={() => setShowFilters(false)} title="Filter new launches" hasActive={chips.length > 0} onClear={() => setParams({}, { replace: true })} resultsText={loading ? 'Show results' : `Show ${results.length} ${results.length === 1 ? 'new launch' : 'new launches'}`} className="lg:grid-cols-[1fr_1fr_16rem]">
               <ChipGroup label="Area" icon={Compass} value={f.zone} onChange={(v) => set({ zone: v })} options={zones.map((z) => ({ value: z, label: zoneLabel(z), count: all.filter((p) => p.zone === z).length }))} />
@@ -145,7 +145,7 @@ export default function NewLaunches() {
         </div>
       </section>
 
-      <Reveal as="section" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#f28c28,#e8692c_45%,#2b4c9b)] py-14 text-center text-white sm:py-16">
+      <Reveal as="section" className="relative isolate overflow-hidden bg-[linear-gradient(135deg,var(--color-accent-500),var(--color-accent-600)_45%,var(--color-brand-600))] py-14 text-center text-white sm:py-16">
         <span className="deco-grid pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
         <div className="container-x">
           <h2 className="font-display text-2xl font-bold sm:text-3xl">Can't find what you are looking for?</h2>
@@ -153,6 +153,6 @@ export default function NewLaunches() {
           <Link to="/contact-us" className="btn mt-6 bg-white text-brand-800 hover:bg-brand-50">Contact Us</Link>
         </div>
       </Reveal>
-    </>
+    </div>
   );
 }

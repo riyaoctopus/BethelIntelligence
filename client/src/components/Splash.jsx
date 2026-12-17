@@ -5,12 +5,14 @@ const OUT_MS = 1100; // zoom-through + curtain exit
 
 function shouldShow() {
   try {
-    // ?splash forces it (even with reduced motion on); otherwise it plays on every fresh load unless the
+    // ?splash forces it (even with reduced motion on); otherwise it plays once when the site is first opened unless the
     // visitor asked their system for reduced motion.
     if (new URLSearchParams(window.location.search).has('splash')) return true;
     // crawlers and speed-test bots get the page straight away
     if (navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|pagespeed|headless/i.test(navigator.userAgent)) return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    // only when the visitor first opens the site (per browser tab session), not on every refresh or revisit
+    if (sessionStorage.getItem('bethel-splash-seen')) return false;
     return true;
   } catch {
     return true;
@@ -30,9 +32,12 @@ const DUST = Array.from({ length: 12 }, (_, i) => ({ x: (i - 5.5) * 8 + (rnd(i, 
 const DIRT = Array.from({ length: 22 }, (_, i) => ({ dx: (rnd(i, 6) - 0.5) * 720, up: 70 + rnd(i, 7) * 190, s: 5 + rnd(i, 8) * 9, r: (rnd(i, 9) - 0.5) * 540, t: 0.9 + rnd(i, 10) * 0.5, w: rnd(i, 11) * 0.1 }));
 
 // Opening: a big house crashes onto the page with a shockwave and sizzling sparks, the "Bethel Homes" name
-// flickers in with a heat glow, and the camera zooms through the door into the website. On every fresh page load.
+// flickers in with a heat glow, and the camera zooms through the door into the website. Once per visit (first open of the site in a tab).
 export default function Splash() {
   const [phase, setPhase] = useState(() => (shouldShow() ? 'in' : 'done'));
+
+  // remember that this visit has seen the opening (set in an effect so React's double-invoked initialiser can't skip it)
+  useEffect(() => { try { if (phase !== 'done') sessionStorage.setItem('bethel-splash-seen', '1'); } catch { /* storage blocked */ } }, [phase]);
 
   useEffect(() => {
     if (phase === 'done') return undefined;

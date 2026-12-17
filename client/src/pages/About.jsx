@@ -7,6 +7,7 @@ import CountUp from '../components/CountUp.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Img from '../components/Img.jsx';
 import Seo from '../components/Seo.jsx';
+import { PhotosPolaroid } from '../components/PolaroidPhotos.jsx';
 
 export default function About() {
   const { about: a, site } = useContent();
@@ -47,18 +48,7 @@ export default function About() {
             <Link to={a.cta.to} className="btn-accent mt-8">{a.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
 
-          <Reveal variant="right" className="relative mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-5">
-            <span className="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-accent-500/25 via-transparent to-brand-600/25 blur-xl" aria-hidden="true" />
-            <div className="grid gap-4 sm:gap-5">
-              <div className="sun-frame relative rounded-3xl"><span className="sun-halo" aria-hidden="true" /><Img src={a.images[0]} alt="NRI layout plots" className="relative aspect-[352/338] w-full rounded-3xl object-cover shadow-xl" /></div>
-              <div className="sun-frame relative rounded-3xl"><span className="sun-halo" aria-hidden="true" /><Img src={a.images[1]} alt="Find your dream house" className="relative aspect-[352/338] w-full rounded-3xl object-cover shadow-xl" /></div>
-            </div>
-            <div className="sun-frame relative rounded-3xl"><span className="sun-halo" aria-hidden="true" /><Img src={a.images[2]} alt="Bethel Associates project" className="relative h-full w-full rounded-3xl object-cover shadow-xl" /></div>
-            <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/60 bg-white/95 px-5 py-3 shadow-2xl backdrop-blur">
-              <span className="hdr-grad grid h-10 w-10 place-items-center rounded-xl text-white"><Sparkles size={18} aria-hidden="true" /></span>
-              <span className="leading-tight"><span className="block text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">Established</span><span className="block font-display text-lg font-extrabold text-brand-800">2005</span></span>
-            </div>
-          </Reveal>
+          <Reveal variant="right"><PhotosPolaroid imgs={a.images} /></Reveal>
         </div>
       </section>
 
@@ -83,7 +73,7 @@ export default function About() {
           <Reveal variant="left" className="relative mx-auto w-full max-w-md">
             <span className="absolute -inset-3 -rotate-2 rounded-[2rem] bg-gradient-to-br from-accent-500 to-brand-600" aria-hidden="true" />
             <div className="sun-frame relative rounded-[1.75rem]"><span className="sun-halo" aria-hidden="true" /><Img src={s2.image} alt="Bethel Associates" className="relative aspect-[43/50] w-full rounded-[1.75rem] object-cover object-top shadow-2xl" /></div>
-            <div className="absolute -right-3 bottom-8 flex items-center gap-2 rounded-2xl border border-white/60 bg-white/95 px-4 py-2.5 shadow-2xl backdrop-blur sm:-right-6">
+            <div className="absolute -right-3 bottom-8 z-20 flex items-center gap-2 rounded-2xl border border-white/60 bg-white/95 px-4 py-2.5 shadow-2xl backdrop-blur sm:-right-6">
               <Star size={18} className="fill-accent-500 text-accent-500" aria-hidden="true" /><span className="font-display text-lg font-extrabold text-brand-800">4.5</span><span className="text-xs font-semibold text-slate-500">rating</span>
             </div>
           </Reveal>

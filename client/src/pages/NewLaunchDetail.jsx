@@ -119,7 +119,7 @@ export default function NewLaunchDetail() {
   const extra = photos.slice(1, 5);
 
   return (
-    <>
+    <div className="theme-launch">
       <Seo title={`${p.name} – New Launch`} description={p.description} />
 
       <section className="relative isolate overflow-clip bg-[linear-gradient(180deg,#eef3fb,#f6f8fc_70%)] pb-10 pt-6 sm:pt-8">
@@ -150,7 +150,7 @@ export default function NewLaunchDetail() {
               {p.reraNo && <p className="mt-4 inline-flex max-w-full items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 sm:text-sm"><ShieldCheck size={16} className="shrink-0" aria-hidden="true" /><span className="min-w-0 break-all">RERA: {p.reraNo}</span></p>}
             </Reveal>
 
-            <Reveal className="relative min-w-0 overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-6 text-white shadow-2xl shadow-brand-900/30 sm:p-8">
+            <Reveal className="relative min-w-0 overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-6 text-white shadow-2xl shadow-brand-900/30 sm:p-8">
               <span className="deco-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
               <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-accent-500/40 blur-3xl" aria-hidden="true" />
               <div className="relative">
@@ -367,7 +367,7 @@ export default function NewLaunchDetail() {
 
       {/* sticky action bar */}
       <div className={`fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 bg-white/95 shadow-[0_-12px_30px_-12px_rgb(11_26_61/0.25)] backdrop-blur transition duration-300 ${bar ? 'translate-y-0' : 'translate-y-full'}`} aria-hidden={!bar}>
-        <div className="container-x flex items-center justify-between gap-3 py-3 pr-20 sm:pr-24">
+        <div className="container-x flex items-center justify-between gap-3 py-3 pl-[4.5rem] pr-[6.25rem] sm:pl-20 sm:pr-28">
           <div className="hidden min-w-0 md:block"><p className="truncate text-xs font-bold uppercase tracking-wider text-slate-400">{p.developer}</p><p className="truncate font-display text-base font-bold text-brand-800">{p.name}{p.price ? <span className="ml-3 text-accent-600">{formatPrice(p.price)}+</span> : null}</p></div>
           <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3 md:flex-none">
             <a href={wa} target="_blank" rel="noopener noreferrer" tabIndex={bar ? 0 : -1} className="btn bg-[#25d366] !px-4 !py-2.5 text-xs text-white hover:bg-[#1ebe5b] sm:text-sm"><MessageCircle size={16} aria-hidden="true" /><span className="hidden sm:inline">WhatsApp enquiry</span><span className="sm:hidden">WhatsApp</span></a>
@@ -376,6 +376,6 @@ export default function NewLaunchDetail() {
         </div>
       </div>
       {bar && <span className="block h-16" aria-hidden="true" />}
-    </>
+    </div>
   );
 }

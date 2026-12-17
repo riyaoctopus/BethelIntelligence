@@ -9,7 +9,7 @@ export function ContentProvider({ children }) {
     return (
       <div className="grid min-h-screen place-items-center bg-white">
         <div className="flex flex-col items-center gap-4">
-          <img src="/uploads/2023/08/Bethel-Associates-logo_page-0001.jpg" alt="Bethel Associates" className="h-24 w-auto animate-float" />
+          <img src="/uploads/2023/08/Bethel-Associates-logo.png" alt="Bethel Associates" className="h-24 w-auto animate-float" />
           <div className="h-1 w-32 overflow-hidden rounded-full bg-brand-100"><div className="h-full w-1/2 animate-marquee rounded-full bg-accent-500" /></div>
         </div>
       </div>

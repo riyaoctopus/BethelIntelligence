@@ -51,19 +51,19 @@ export default function SearchBox({ id, label, value, onChange, placeholder, opt
   const show = open && items.length > 0;
 
   return (
-    <div ref={wrap} className={`relative ${className}`}>
+    <div ref={wrap} className={`relative w-full max-w-2xl ${className}`}>
       <label htmlFor={id} className="sr-only">{label}</label>
-      <div className="group flex items-center gap-2 rounded-full bg-white p-1.5 pl-2 shadow-[0_10px_30px_-10px_rgb(11_26_61/0.45)] ring-1 ring-brand-100 transition focus-within:ring-4 focus-within:ring-accent-500/40">
-        <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-full text-white shadow-md" aria-hidden="true"><Search size={18} /></span>
+      <div className="group flex items-center gap-2 rounded-full bg-white p-1 pl-1.5 shadow-[0_10px_30px_-10px_rgb(11_26_61/0.45)] ring-1 ring-brand-100 transition focus-within:ring-4 focus-within:ring-accent-500/40">
+        <span className="hdr-grad grid h-8 w-8 shrink-0 place-items-center rounded-full text-white shadow-md" aria-hidden="true"><Search size={15} /></span>
         <input
           id={id} type="text" role="combobox" aria-expanded={show} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           autoComplete="off" spellCheck="false" value={value} placeholder={placeholder}
           onChange={(e) => { onChange(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)} onKeyDown={onKey}
-          className="min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] font-medium text-brand-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none sm:text-base"
+          className="min-w-0 flex-1 bg-transparent py-1 text-sm font-medium text-brand-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
         />
         {value && <button type="button" aria-label="Clear search" onClick={() => { onChange(''); setOpen(true); document.getElementById(id)?.focus(); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-brand-700"><X size={16} /></button>}
-        <button type="button" onClick={() => { setOpen(false); onSubmit?.(value); }} className="hdr-grad hidden shrink-0 rounded-full px-6 py-2.5 text-sm font-extrabold uppercase tracking-wide text-white shadow-md transition hover:brightness-110 sm:block">Search</button>
+        <button type="button" onClick={() => { setOpen(false); onSubmit?.(value); }} className="hdr-grad hidden shrink-0 rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-md transition hover:brightness-110 sm:block">Search</button>
       </div>
 
       {show && (

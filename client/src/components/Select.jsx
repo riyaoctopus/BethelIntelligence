@@ -30,7 +30,7 @@ export default function Select({ label, value, onChange, options, icon: Icon, to
 
   const openMenu = () => {
     const r = btn.current.getBoundingClientRect();
-    setUp(window.innerHeight - r.bottom < 340 && r.top > 340);
+    setUp(window.innerHeight - r.bottom < (pill ? 200 : 340) && r.top > (pill ? 200 : 340));
     setFilter(''); setActive(Math.max(0, options.findIndex((o) => o.value === value))); setOpen(true);
   };
   const close = (refocus = true) => { setOpen(false); if (refocus) btn.current?.focus(); };

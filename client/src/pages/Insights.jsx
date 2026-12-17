@@ -38,7 +38,7 @@ export default function Insights() {
   const suggest = useMemo(() => all.flatMap((a) => [{ label: a.title, kind: 'guide' }, { label: a.category, kind: 'topic' }]), [all]);
 
   return (
-    <>
+    <div>
       <Seo title="Insights" description="Practical guides on khata, RERA, documents to verify, home loans, plots versus apartments, new launches and power backup from Bethel Associates." />
       <PageBanner title="Insights" subtitle="Plain-language guides for property buyers in Bangalore." crumbs={[{ label: 'Insights' }]} slides={['/uploads/2023/10/805e692de06d600492bbb078b76cd158-scaled.jpg', '/uploads/2023/10/g1-1.jpg']} waveColor="#f6f8fc" />
 
@@ -51,10 +51,22 @@ export default function Insights() {
               <span className="deco-grid absolute inset-0 opacity-30" />
               <span className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent-500/30 blur-3xl" />
             </div>
-            <p className="relative text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">Search the guides</p>
-            <SearchBox id="insight-search" label="Search guides" value={q} onChange={setQ} placeholder="e.g. khata, home loan, payment plan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Payment plan', 'UPS']} className="relative mt-3" />
+            <div className="relative grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">Search the guides</p>
+                <SearchBox id="insight-search" label="Search guides" value={q} onChange={setQ} placeholder="e.g. khata, home loan, payment plan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Payment plan', 'UPS']} className="relative mt-3 max-w-none" />
+              </div>
+              <div className="lg:border-l lg:border-white/15 lg:pl-10">
+                <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-white/55">Popular searches</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {['Khata', 'RERA', 'Home loan', 'Payment plan', 'UPS'].map((t) => (
+                    <button key={t} type="button" onClick={() => setQ(t)} className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:border-accent-400 hover:bg-accent-500">{t}</button>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <div role="tablist" aria-label="Topics" className="mb-10 flex gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          <div role="tablist" aria-label="Topics" className="no-scrollbar -mx-4 mb-8 flex snap-x gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0">
             {cats.map((c) => (
               <button key={c} type="button" role="tab" aria-selected={cat === c} onClick={() => setCat(c)} className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition ${cat === c ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-white text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:shadow-md'}`}>{c}</button>
             ))}
@@ -81,6 +93,6 @@ export default function Insights() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{rest.map((a, i) => a && <ArticleCard key={a.slug} a={a} index={i} />)}</div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

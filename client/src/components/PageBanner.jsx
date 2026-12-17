@@ -24,7 +24,7 @@ export default function PageBanner({ title, subtitle, crumbs = [], slides = [], 
           className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-1000 ${n === i ? 'animate-kenburns opacity-100' : 'opacity-0'}`}
         />
       ))}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgb(8_18_48/0.95)_0%,rgb(20_38_96/0.86)_48%,rgb(43_76_155/0.55)_100%)]" aria-hidden="true" />
+      <div className="banner-ov absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgb(8_18_48/0.95)_0%,rgb(20_38_96/0.86)_48%,rgb(43_76_155/0.55)_100%)]" aria-hidden="true" />
       <span className="hero-orb absolute -left-20 bottom-0 -z-10 h-72 w-72 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
       <span className="hero-orb hero-orb-2 absolute -right-16 -top-16 -z-10 h-80 w-80 rounded-full bg-sky-400/25 blur-3xl" aria-hidden="true" />
       <span className="hero-dots absolute right-8 top-6 -z-10 hidden h-24 w-40 sm:block" aria-hidden="true" />
