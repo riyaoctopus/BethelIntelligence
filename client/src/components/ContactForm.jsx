@@ -165,13 +165,13 @@ export default function ContactForm({ variant = 'general', subject = '', title, 
             {cfg.groups.map((g) => (
               <fieldset key={g.key} className="sm:col-span-2">
                 <legend className={`mb-2 text-xs font-extrabold uppercase tracking-[0.14em] ${dark ? 'text-white/70' : 'text-slate-500'}`}>{g.legend}</legend>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                   {g.options.map(([label, Icon]) => {
                     const on = picked[g.key] === label;
                     return (
                       <label key={label} className={`cursor-pointer select-none rounded-full transition focus-within:ring-4 focus-within:ring-accent-500/30 ${on ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white'}`}>
                         <input type="radio" name={`cf-${g.key}`} value={label} checked={on} onChange={() => setPicked((s) => ({ ...s, [g.key]: label }))} onClick={() => on && setPicked((s) => ({ ...s, [g.key]: '' }))} className="sr-only" />
-                        <span className="inline-flex items-center gap-2 px-4 py-2 text-sm font-bold"><Icon size={15} aria-hidden="true" />{label}</span>
+                        <span className="flex h-full w-full items-center justify-center gap-1.5 px-2 py-2.5 text-center text-[0.76rem] font-bold leading-tight sm:inline-flex sm:w-auto sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"><Icon size={14} className="shrink-0" aria-hidden="true" />{label}</span>
                       </label>
                     );
                   })}
@@ -188,7 +188,7 @@ export default function ContactForm({ variant = 'general', subject = '', title, 
             <div className="absolute -left-[9999px]" aria-hidden="true"><label>Website<input tabIndex={-1} autoComplete="off" value={v.website} onChange={set('website')} /></label></div>
           </div>
 
-          <button type="submit" className="group relative mt-6 inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#25d366] to-[#128c7e] px-7 py-4 text-base font-extrabold uppercase tracking-wide text-white shadow-xl shadow-[#25d366]/30 transition hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto">
+          <button type="submit" className="group relative mt-6 inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#25d366] to-[#128c7e] px-5 py-3 text-[0.8rem] font-extrabold sm:px-7 sm:py-4 sm:text-base uppercase tracking-wide text-white shadow-xl shadow-[#25d366]/30 transition hover:-translate-y-0.5 hover:shadow-2xl sm:w-auto">
             <WaIcon className="h-6 w-6" />{cfg.button}<Send size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
           </button>
           <p className={`mt-4 flex items-center gap-2 text-xs ${dark ? 'text-white/70' : 'text-slate-500'}`}><ShieldCheck size={15} className="shrink-0 text-emerald-500" aria-hidden="true" />Opens WhatsApp with your message ready. We only use your details to reply to your query.</p>

@@ -121,7 +121,7 @@ function Who({ d }) {
       <span className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-50" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-accent-500/10 blur-2xl" aria-hidden="true" />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal variant="left" className="relative mx-auto w-full max-w-lg pb-16 pl-4 pt-4 sm:pl-6 lg:mx-0">
+        <Reveal variant="left" className="relative mx-auto w-full max-w-lg pb-16 pl-4 pt-4 max-lg:order-last sm:pl-6 lg:mx-0">
           {/* offset brand frame + dot grid */}
           <span className="absolute left-0 top-0 h-[88%] w-[64%] rounded-[1.75rem] border-2 border-accent-500/70" aria-hidden="true" />
           <span className="absolute -right-2 top-10 hidden h-24 w-24 bg-[radial-gradient(#2b4c9b_1.6px,transparent_1.6px)] [background-size:12px_12px] opacity-40 sm:block" aria-hidden="true" />

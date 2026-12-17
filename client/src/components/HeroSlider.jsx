@@ -60,13 +60,13 @@ export default function HeroSlider({ slides }) {
       <span className="hero-orb hero-orb-2 absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true" />
       <span className="hero-bokeh absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="container-x relative grid w-full items-center gap-8 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.75rem+1vh)]">
+      <div className="container-x relative grid w-full items-center gap-6 pb-14 pt-8 sm:gap-8 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.75rem+1vh)]">
         {/* Waving cloth showing all three banners (main one first and longest) */}
         <div className="relative order-last lg:-my-[3vh] lg:-ml-[3%] lg:-mr-5">
           <HeroDeco />
           <ClothBanner onImage={setI} images={[{ ...main, src: main.mobile || main.src, fit: 'contain', dwell: 8000 }, ...others.map((o) => ({ ...o, src: o.mobile || o.src, fit: o.overlay ? 'cover' : 'contain', dwell: 4000 }))]} className="hero-frame-in relative z-10 mx-auto w-full max-w-md sm:max-w-xl lg:ml-auto lg:mr-0 lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))]" />
           {/* three arch "doorways" sit in the empty space under the hanging cloth */}
-          <div className="relative z-20 mx-auto -mt-2 grid w-full max-w-md grid-cols-3 items-end gap-3 sm:max-w-xl lg:ml-auto lg:mr-0 lg:-mt-[8%] lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))] lg:gap-4 lg:px-[10%]">
+          <div className="relative z-20 mx-auto -mt-2 hidden w-full max-w-md grid-cols-3 sm:grid items-end gap-3 sm:max-w-xl lg:ml-auto lg:mr-0 lg:-mt-[8%] lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))] lg:gap-4 lg:px-[10%]">
             {ARCHES.map((a, k) => (
               <Link key={a.label} to={a.to} className={'hero-pop group relative aspect-[3/3.5] overflow-hidden rounded-t-[999px] rounded-b-xl border-[3px] border-white/35 shadow-2xl shadow-black/50 ' + (k === 1 ? '-translate-y-3' : '')} style={{ animationDelay: `${1.6 + k * 0.15}s` }}>
                 <img src={a.src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
@@ -95,17 +95,17 @@ export default function HeroSlider({ slides }) {
             </h1>
           </div>
 
-          <p className="hero-rise mt-7 max-w-md border-l-4 border-accent-500 py-0.5 pl-4 text-base leading-[1.7] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[2.6vh] lg:max-w-[30rem] lg:text-[min(1.05rem,2.2vh)]" style={{ animationDelay: '1.5s' }}>
+          <p className="hero-rise mt-5 max-w-md border-l-4 border-accent-500 py-0.5 pl-3.5 text-[0.95rem] leading-[1.6] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[2.6vh] lg:max-w-[30rem] lg:text-[min(1.05rem,2.2vh)]" style={{ animationDelay: '1.5s' }}>
             Plots, houses, apartments and the latest new launches, with <b className="font-bold text-accent-400">home loans, construction and interiors</b> under one roof.
           </p>
 
-          <ul className="hero-rise mt-5 flex flex-wrap gap-2 lg:mt-[2vh]" style={{ animationDelay: '1.6s' }} aria-label="What we offer">
+          <ul className="hero-rise mt-5 hidden flex-wrap gap-2 sm:flex lg:mt-[2vh]" style={{ animationDelay: '1.6s' }} aria-label="What we offer">
             {['Plots', 'Villas', 'Apartments', 'New Launches', 'Home Loans', 'Construction', 'Interiors'].map((t) => (
               <li key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-white/90 backdrop-blur sm:text-xs lg:text-[min(0.75rem,1.8vh)]">{t}</li>
             ))}
           </ul>
 
-          <div className="hero-rise mt-7 grid gap-3 sm:mt-8 sm:flex sm:flex-wrap sm:gap-4 lg:mt-[2.6vh] lg:flex-nowrap lg:gap-2.5 xl:gap-3" style={{ animationDelay: '1.7s' }}>
+          <div className="hero-rise mt-5 flex flex-wrap gap-2.5 sm:mt-8 sm:flex-wrap sm:gap-4 lg:mt-[2.6vh] lg:flex-nowrap lg:gap-2.5 xl:gap-3" style={{ animationDelay: '1.7s' }}>
             <Link to="/new-launch-properties" className="btn-accent hero-shine group justify-center whitespace-nowrap lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm">
               <Sparkles size={16} aria-hidden="true" /> New Launches <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
             </Link>
@@ -113,7 +113,7 @@ export default function HeroSlider({ slides }) {
           </div>
 
           {stats.length > 0 && (
-            <ul className="mt-8 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[30rem] lg:py-[1.2vh]">
+            <ul className="mt-6 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[30rem] lg:py-[1.2vh]">
               {stats.map((s, k) => (
                 <li key={s.label} className="hero-pop min-w-0 flex-1 px-3 sm:px-4" style={{ animationDelay: `${1.9 + k * 0.15}s` }}>
                   <p className="font-display text-xl font-extrabold leading-none text-accent-400 sm:text-2xl"><CountUp value={s.value} /></p>

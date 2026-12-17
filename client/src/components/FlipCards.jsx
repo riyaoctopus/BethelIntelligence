@@ -13,7 +13,7 @@ export default function FlipCards({ d }) {
   return (
     <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-6">
       {items(d).map((it, i) => (
-        <button key={it.title} type="button" aria-pressed={flip === i} onClick={() => setFlip(flip === i ? -1 : i)} className={`group relative aspect-[3/5.2] w-full sm:aspect-[3/4.4] text-left [perspective:1000px] ${i ? 'mt-8' : ''}`}>
+        <button key={it.title} type="button" aria-pressed={flip === i} onClick={() => setFlip(flip === i ? -1 : i)} className={`group relative aspect-[3/5.2] w-full sm:aspect-[3/4.4] text-left [perspective:1000px]`}>
           <span className={`absolute inset-0 transition duration-[800ms] [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] ${flip === i ? '[transform:rotateY(180deg)]' : ''}`}>
             <span className="absolute inset-0 overflow-hidden rounded-3xl shadow-xl shadow-brand-900/25 [backface-visibility:hidden]">
               <Img src={it.img} alt={it.alt} className="h-full w-full object-cover" />

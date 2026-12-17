@@ -97,7 +97,7 @@ export default function Header() {
     `relative z-10 inline-flex items-center gap-2 whitespace-nowrap px-1.5 py-2 xl:px-2.5 2xl:px-3.5 font-display text-[0.8rem] xl:text-[0.9rem] 2xl:text-[0.98rem] font-semibold leading-none tracking-tight transition-colors duration-200 ${textCls(key)}`;
 
   const mobileLink = ({ isActive }) =>
-    `flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base font-semibold transition ${isActive ? 'bg-gradient-to-r from-accent-50 to-brand-50 text-brand-700 ring-1 ring-accent-200' : 'text-brand-800 hover:bg-brand-50'}`;
+    `relative flex items-center gap-3 overflow-hidden rounded-2xl py-2 pl-2 pr-3 text-[0.95rem] font-bold shadow-sm shadow-brand-900/5 ring-1 transition ${isActive ? 'bg-gradient-to-r from-accent-50 to-white text-brand-900 ring-accent-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r before:bg-accent-500' : 'bg-white text-brand-800 ring-brand-100 hover:bg-brand-50'}`;
 
   return (
     <header className="sticky top-0 z-50">
@@ -271,15 +271,16 @@ export default function Header() {
 
       {/* Mobile menu */}
       <div id="mobile-menu" className={`min-[1100px]:hidden ${mobile ? 'block' : 'hidden'}`}>
-        <nav className="hdr-drop max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-brand-100 bg-white px-4 pb-6 pt-3 shadow-2xl" aria-label="Mobile navigation">
-          <ul className="space-y-1">
+        <nav className="hdr-drop max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-brand-100 bg-[linear-gradient(180deg,#ffffff,#eef3fb)] px-4 pb-6 pt-4 shadow-2xl" aria-label="Mobile navigation">
+          <p className="mb-3 px-1 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-slate-400">Menu</p>
+          <ul className="space-y-2">
             {[
               { to: '/', label: 'Home', icon: Home, end: true },
               { to: '/about-us', label: 'About Us', icon: Info },
             ].map((l, i) => (
               <li key={l.to} className="hdr-item" style={{ animationDelay: `${i * 45}ms` }}>
                 <NavLink to={l.to} end={l.end} className={mobileLink}>
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-accent-50 text-brand-700 ring-1 ring-brand-100"><l.icon size={18} aria-hidden="true" /></span>
+                  <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><l.icon size={18} aria-hidden="true" /></span>
                   {l.label}
                 </NavLink>
               </li>
@@ -291,7 +292,7 @@ export default function Header() {
               <li key={g.key} className="hdr-item" style={{ animationDelay: `${180 + gi * 45}ms` }}>
                 <div className="flex items-center">
                   <NavLink to={g.to} className={(s) => `${mobileLink(s)} flex-1`}>
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-accent-50 text-brand-700 ring-1 ring-brand-100"><g.icon size={18} aria-hidden="true" /></span>
+                    <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><g.icon size={18} aria-hidden="true" /></span>
                     {g.label}
                   </NavLink>
                   <button
@@ -299,7 +300,7 @@ export default function Header() {
                     aria-label={`Show ${g.label} menu`}
                     aria-expanded={sub === g.key}
                     onClick={() => setSub(sub === g.key ? '' : g.key)}
-                    className="grid h-11 w-11 place-items-center rounded-2xl text-brand-700 hover:bg-brand-50"
+                    className="ml-1 grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-700 shadow-sm ring-1 ring-brand-100"
                   >
                     <ChevronDown size={20} className={`transition duration-300 ${sub === g.key ? 'rotate-180 text-accent-600' : ''}`} />
                   </button>
@@ -332,15 +333,16 @@ export default function Header() {
             {[{ to: '/insights', label: 'Insights', icon: BookOpen }, { to: '/faq', label: 'FAQ', icon: HelpCircle }].map((l) => (
               <li key={l.to} className="hdr-item">
                 <NavLink to={l.to} className={mobileLink}>
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-50 to-accent-50 text-brand-700 ring-1 ring-brand-100"><l.icon size={18} aria-hidden="true" /></span>
+                  <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><l.icon size={18} aria-hidden="true" /></span>
                   {l.label}
                 </NavLink>
               </li>
             ))}
             <li className="hdr-item pt-3" style={{ animationDelay: '300ms' }}>
-              <Link to="/contact-us" className="hdr-grad inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg">
+              <Link to="/contact-us" className="hdr-grad inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">
                 Contact Us <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#25d366]/60 bg-white px-6 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#16a34a]">WhatsApp us</a>
             </li>
           </ul>
         </nav>

@@ -53,7 +53,7 @@ export default function GableCard({ to, image, chip, title, date, place, text, f
                   </p>
                 )}
                 {facts.length > 0 && (
-                  <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5">
+                  <dl className="grid grid-cols-1 gap-x-3 gap-y-2.5 min-[480px]:grid-cols-2">
                     {facts.map((f) => {
                       const Icon = ICONS[f.icon] || Home;
                       return (
@@ -61,7 +61,7 @@ export default function GableCard({ to, image, chip, title, date, place, text, f
                           <span className="hdr-grad grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white shadow-sm"><Icon size={15} aria-hidden="true" /></span>
                           <span className="min-w-0 leading-tight">
                             <dt className="text-[0.62rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt>
-                            <dd className="truncate text-sm font-bold text-brand-800">{f.value}</dd>
+                            <dd className="break-words text-sm font-bold leading-snug text-brand-800">{f.value}</dd>
                           </span>
                         </div>
                       );

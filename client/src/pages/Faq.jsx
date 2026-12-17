@@ -52,30 +52,30 @@ export default function Faq() {
         <span className="pointer-events-none absolute -left-24 top-24 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-24 top-[34rem] -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
-          <div className="relative mb-10 rounded-[2rem] border border-brand-100 bg-white p-5 shadow-2xl shadow-brand-900/10 sm:p-7">
-            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-5 sm:p-10">
+          <div className="relative mb-10 rounded-[1.75rem] border border-brand-100 bg-white p-3 shadow-2xl shadow-brand-900/10 sm:rounded-[2rem] sm:p-7">
+            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] px-4 py-6 sm:p-10">
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
                 <span className="deco-grid absolute inset-0 opacity-30" />
                 <span className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent-500/30 blur-3xl" />
               </div>
               <div className="relative text-center">
                 <p className="inline-flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400"><HelpCircle size={16} aria-hidden="true" />Ask us anything</p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-4xl">How can we help you today?</h2>
-                <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto mt-6 max-w-xl text-left" />
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
-                  <span className="font-semibold text-white/55">Try:</span>
+                <h2 className="mx-auto mt-2 max-w-[16rem] font-display text-[1.45rem] font-bold leading-tight text-white sm:max-w-none sm:text-4xl">How can we help you today?</h2>
+                <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto mt-5 max-w-xl text-left" />
+                <div className="no-scrollbar -mx-4 mt-4 flex items-center gap-2 overflow-x-auto px-4 text-xs sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:text-sm">
+                  <span className="shrink-0 font-semibold text-white/55">Try:</span>
                   {['Khata', 'RERA', 'Home loan', 'New launch'].map((t) => (
-                    <button key={t} type="button" onClick={() => setQ(t)} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:border-accent-400 hover:bg-accent-500">{t}</button>
+                    <button key={t} type="button" onClick={() => setQ(t)} className="shrink-0 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:border-accent-400 hover:bg-accent-500">{t}</button>
                   ))}
                 </div>
               </div>
             </div>
-            <div role="tablist" aria-label="Question topics" className="no-scrollbar relative -mx-5 mt-4 flex snap-x gap-2.5 sm:justify-center overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            <div role="tablist" aria-label="Question topics" className="relative mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5">
               {[{ id: 'all', title: 'All topics', icon: 'help' }, ...groups].map((g) => {
                 const Icon = ICONS[g.icon] || HelpCircle;
                 const on = cat === g.id;
                 return (
-                  <button key={g.id} type="button" role="tab" aria-selected={on} onClick={() => setCat(g.id)} className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition ${on ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white hover:shadow-md'}`}><Icon size={16} aria-hidden="true" />{g.title}</button>
+                  <button key={g.id} type="button" role="tab" aria-selected={on} onClick={() => setCat(g.id)} className={`inline-flex min-w-0 items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-[0.78rem] font-bold leading-tight transition sm:shrink-0 sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${on ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white hover:shadow-md'}`}><Icon size={16} aria-hidden="true" />{g.title}</button>
                 );
               })}
             </div>

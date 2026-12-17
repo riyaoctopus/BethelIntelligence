@@ -51,7 +51,7 @@ export default function Select({ label, value, onChange, options, icon: Icon, to
   const pill = variant === 'pill';
   const set = !!current?.value;
   const trigger = pill
-    ? `inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm ${dark ? `border-white/20 bg-white/10 text-white hover:bg-white/20 ${open ? 'bg-white/20' : ''}` : `border-brand-100 bg-white text-brand-800 shadow-sm hover:border-brand-300 ${open ? 'border-accent-500' : ''}`}`
+    ? `inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-sm sm:gap-2 sm:px-4 sm:py-2.5 ${dark ? `border-white/20 bg-white/10 text-white hover:bg-white/20 ${open ? 'bg-white/20' : ''}` : `border-brand-100 bg-white text-brand-800 shadow-sm hover:border-brand-300 ${open ? 'border-accent-500' : ''}`}`
     : `flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left ${dark ? `border border-white/15 bg-white/10 text-white backdrop-blur hover:bg-white/15 ${open ? 'border-accent-400 bg-white/20' : ''}` : `border border-brand-100 bg-white text-brand-800 hover:border-brand-300 ${open ? 'border-accent-500' : ''}`}`;
 
   return (
@@ -63,8 +63,8 @@ export default function Select({ label, value, onChange, options, icon: Icon, to
         className={`${trigger} font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-accent-500/40`}
       >
         {Icon && <span className={`grid shrink-0 place-items-center rounded-xl ${pill ? 'h-6 w-6 rounded-full' : 'h-8 w-8'} ${set ? 'hdr-grad text-white' : dark ? 'bg-white/15 text-white' : 'bg-brand-50 text-brand-600'}`}><Icon size={pill ? 13 : 15} aria-hidden="true" /></span>}
-        {pill && <span className={`text-xs font-extrabold uppercase tracking-wider ${dark ? 'text-white/60' : 'text-slate-400'}`}>{label}</span>}
-        <span id={`${uid}-b`} className={`min-w-0 truncate text-sm ${pill ? '' : 'flex-1'}`}>{current?.label}</span>
+        {pill && <span className={`hidden text-xs font-extrabold uppercase tracking-wider sm:inline ${dark ? 'text-white/60' : 'text-slate-400'}`}>{label}</span>}
+        <span id={`${uid}-b`} className={`min-w-0 truncate text-[0.8rem] font-semibold sm:text-sm ${pill ? 'max-w-[7.5rem] sm:max-w-none' : 'flex-1'}`}>{current?.label}</span>
         <ChevronDown size={pill ? 16 : 18} aria-hidden="true" className={`shrink-0 transition duration-300 ${open ? 'rotate-180 text-accent-400' : dark ? 'text-white/70' : 'text-slate-400'}`} />
       </button>
 

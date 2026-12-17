@@ -26,8 +26,8 @@ export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon
 // Result count, removable chips for every active filter, "clear all", and a slot (children) for the sort control.
 export function ResultsBar({ count, noun, chips = [], onClear, children }) {
   return (
-    <div className="relative z-[45] md:sticky md:top-[3.75rem] mb-8 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-brand-100 bg-white/90 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur-md" aria-live="polite">
-      <p className="font-display text-lg font-bold text-brand-800"><span className="text-accent-600">{count}</span> {noun}</p>
+    <div className="relative z-[45] md:sticky md:top-[3.75rem] mb-8 flex flex-wrap items-center gap-x-3 gap-y-3 rounded-2xl border border-brand-100 bg-white/90 px-4 py-3 shadow-lg shadow-brand-900/5 backdrop-blur-md" aria-live="polite">
+      <p className="min-w-0 shrink font-display text-base font-bold leading-tight text-brand-800 sm:text-lg"><span className="text-accent-600">{count}</span> {noun}</p>
       {chips.length > 0 && (
         <ul className="order-last flex w-full min-w-0 flex-wrap items-center gap-2 sm:order-none sm:w-auto sm:flex-1">
           {chips.map((c) => (
@@ -40,7 +40,7 @@ export function ResultsBar({ count, noun, chips = [], onClear, children }) {
           <li><button type="button" onClick={onClear} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-slate-500 transition hover:text-accent-600"><RotateCcw size={12} aria-hidden="true" />Clear all</button></li>
         </ul>
       )}
-      <div className="ml-auto flex items-center gap-2">{children}</div>
+      <div className="ml-auto flex shrink-0 items-center gap-2">{children}</div>
     </div>
   );
 }

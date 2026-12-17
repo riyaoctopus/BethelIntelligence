@@ -42,11 +42,12 @@ export default function Contact() {
 
           <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
             <Reveal variant="left" className="relative flex flex-col">
-              <div className="sun-frame relative flex-1 rounded-[2rem]">
+              <div className="relative flex flex-1 flex-col"><div className="sun-frame relative rounded-[2rem] lg:flex-1">
                 <span className="sun-halo" aria-hidden="true" />
-                <Img src={c.image} alt="Contact Bethel Associates" className="relative h-full min-h-[30rem] w-full rounded-[2rem] object-cover shadow-2xl" />
-                <span className="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-t from-brand-900/85 via-brand-900/25 to-transparent" aria-hidden="true" />
-                <div className="absolute inset-x-3 bottom-3 rounded-3xl border border-white/20 bg-brand-900/60 p-5 text-white backdrop-blur-md sm:inset-x-5 sm:bottom-5 sm:p-6">
+                <Img src={c.image} alt="Contact Bethel Associates" className="relative h-72 w-full rounded-[2rem] object-cover shadow-2xl sm:h-96 lg:h-full lg:min-h-[30rem]" />
+                <span className="pointer-events-none absolute inset-0 hidden rounded-[2rem] bg-gradient-to-t from-brand-900/85 via-brand-900/25 to-transparent lg:block" aria-hidden="true" />
+                </div>
+                <div className="relative z-10 mx-3 -mt-10 rounded-3xl lg:absolute lg:inset-x-5 lg:bottom-5 lg:mx-0 lg:mt-0 lg:rounded-3xl border border-white/20 bg-brand-900/90 p-5 text-white shadow-2xl backdrop-blur-md sm:p-6 lg:bg-brand-900/60">
                   <h2 className="font-display text-2xl font-bold text-accent-400">{c.infoTitle}</h2>
                   <span className="mt-2 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-12 rounded-full bg-accent-500" /><span className="h-1.5 w-5 rounded-full bg-sky-400" /></span>
                   <p className="mt-3 text-sm leading-relaxed text-white/90">{c.text}</p>

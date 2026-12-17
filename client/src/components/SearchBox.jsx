@@ -60,7 +60,7 @@ export default function SearchBox({ id, label, value, onChange, placeholder, opt
           autoComplete="off" spellCheck="false" value={value} placeholder={placeholder}
           onChange={(e) => { onChange(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)} onKeyDown={onKey}
-          className="min-w-0 flex-1 bg-transparent py-1 text-sm font-medium text-brand-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] font-medium text-brand-900 sm:py-1 sm:text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
         />
         {value && <button type="button" aria-label="Clear search" onClick={() => { onChange(''); setOpen(true); document.getElementById(id)?.focus(); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-brand-700"><X size={16} /></button>}
         <button type="button" onClick={() => { setOpen(false); onSubmit?.(value); }} className="hdr-grad hidden shrink-0 rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-md transition hover:brightness-110 sm:block">Search</button>

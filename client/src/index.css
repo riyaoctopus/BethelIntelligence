@@ -674,3 +674,19 @@ html[data-locked="sheet"] header { z-index: 0; }
 .theme-faq .banner-ov { background-image: linear-gradient(105deg, rgb(20 12 60 / 0.95) 0%, rgb(57 39 130 / 0.86) 48%, rgb(115 87 224 / 0.5) 100%); }
 @keyframes sky-twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
 .sky-win { animation: sky-twinkle 4s ease-in-out infinite; }
+
+
+/* ── Mobile polish ─────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  /* smaller buttons on phones */
+  .btn-accent, .btn-brand, .btn-outline, .btn-outline-dark { padding: 0.55rem 0.55rem 0.55rem 1.05rem; font-size: 0.68rem; gap: 0.5rem; letter-spacing: 0.06em; }
+  .btn-accent:not(:has(> svg:last-child)), .btn-brand:not(:has(> svg:last-child)), .btn-outline:not(:has(> svg:last-child)), .btn-outline-dark:not(:has(> svg:last-child)) { padding-right: 1.2rem; }
+  .btn-accent > svg, .btn-brand > svg, .btn-outline > svg, .btn-outline-dark > svg { width: 0.85rem; height: 0.85rem; padding: 0.35rem; }
+  /* card rows: every card the same height */
+  .m-scroll { align-items: stretch; }
+  .m-scroll > * { height: auto; }
+  /* the two photo "doors": clean white frame with a solid orange shadow instead of the glow */
+  .door-leaf .sun-halo { display: none; }
+  .door-leaf.sun-frame::after { border: 0; box-shadow: none; }
+  .door-leaf img { border: 4px solid #fff; box-shadow: 0 9px 0 0 #f28c28, 0 22px 30px -10px rgb(242 140 40 / 0.55) !important; }
+  }
