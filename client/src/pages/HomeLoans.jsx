@@ -7,6 +7,7 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import Img from '../components/Img.jsx';
 import Seo from '../components/Seo.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import EmiCalculator from '../components/EmiCalculator.jsx';
 
 // /home-loans = home loan & finance service page
 export default function HomeLoans() {
@@ -82,6 +83,13 @@ export default function HomeLoans() {
             </div>
             <Img src={buy.image} alt="Home loan approval" className="absolute bottom-[8%] left-0 h-[50%] w-[45%] rounded-2xl border-4 border-white object-cover object-left-top shadow-2xl" />
           </Reveal>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff,#f6f8fc)] py-16 sm:py-20">
+        <div className="container-x">
+          <SectionHeading eyebrow="EMI calculator" title="Plan your home loan" text="Slide the amount, rate and tenure, or type your own values, to see your monthly EMI." />
+          <Reveal className="mt-10"><EmiCalculator /></Reveal>
         </div>
       </section>
 

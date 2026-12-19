@@ -4,6 +4,7 @@ import { Facebook, Instagram, Linkedin, Youtube, MapPin, Mail, Phone, Send, Chev
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
 import { openWhatsApp } from '../lib/whatsapp.js';
+import Reveal from './Reveal.jsx';
 
 const socialIcons = { facebook: Facebook, instagram: Instagram, linkedin: Linkedin, youtube: Youtube };
 
@@ -97,7 +98,7 @@ export default function Footer() {
         </div>
 
         {/* columns */}
-        <div className="grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-8 sm:py-12 lg:grid-cols-[1.5fr_1fr_1.1fr_1.4fr] lg:gap-12">
+        <Reveal variant="stagger" className="grid grid-cols-2 gap-x-5 gap-y-9 py-10 sm:gap-x-8 sm:py-12 lg:grid-cols-[1.5fr_1fr_1.1fr_1.4fr] lg:gap-12">
           <div className="col-span-2 sm:grid sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-8 lg:col-span-1 lg:block">
             <Link to="/" className="inline-block rounded-2xl bg-white p-2.5 shadow-lg shadow-black/25"><img src={site.logo} alt={site.name} className="h-14 w-auto sm:h-16" /></Link>
             <p className="mt-5 max-w-sm sm:col-start-2 sm:row-start-1 sm:mt-0 sm:max-w-none lg:mt-5 lg:max-w-sm text-sm leading-relaxed text-white/75">{site.intro}</p>
@@ -130,7 +131,7 @@ export default function Footer() {
               <li className="flex items-center gap-3"><Chip icon={Phone} /><a href={`tel:${site.tel}`} className="transition hover:text-accent-400">{site.phone}</a></li>
             </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       <div className="relative border-t border-white/10 bg-black/20">

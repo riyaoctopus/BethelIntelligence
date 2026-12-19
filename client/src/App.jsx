@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ContentProvider } from './context/ContentContext.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -32,6 +32,7 @@ const projectSlugs = ['east-lalbagh', 'uber-luxury-project', 'lodha-mirabelle', 
 const Fallback = () => <div className="grid min-h-[50vh] place-items-center"><div className="h-1 w-32 overflow-hidden rounded-full bg-brand-100"><div className="h-full w-1/2 animate-marquee rounded-full bg-accent-500" /></div></div>;
 
 export default function App() {
+  const { pathname } = useLocation();
   return (
     <>
     <Splash />
@@ -40,6 +41,7 @@ export default function App() {
       <ScrollManager />
       <Header />
       <main id="main">
+        <div key={pathname} className="page-in">
         <Suspense fallback={<Fallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -66,6 +68,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
+        </div>
       </main>
       <Footer />
       <WhatsAppButton />

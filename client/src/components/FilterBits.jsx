@@ -2,12 +2,12 @@ import { X, RotateCcw } from 'lucide-react';
 
 // A labelled row of single-choice chips. Clicking the selected chip clears it.
 // tone "dark" is for the navy filter panel.
-export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon: Icon }) {
+export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon: Icon, wrap = false }) {
   const dark = tone === 'dark';
   return (
     <div className="min-w-0">
       <p className={`mb-2 flex items-center gap-1.5 text-[0.68rem] font-extrabold uppercase tracking-[0.14em] ${dark ? 'text-white/60' : 'text-slate-500'}`}>{Icon && <Icon size={12} aria-hidden="true" />}{label}</p>
-      <div role="group" aria-label={label} className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-1 sm:flex-wrap sm:overflow-visible sm:px-1 sm:pb-0">
+      <div role="group" aria-label={label} className={wrap ? 'flex flex-wrap gap-2' : 'no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-1 sm:flex-wrap sm:overflow-visible sm:px-1 sm:pb-0'}>
         {options.map((o) => {
           const on = value === o.value;
           return (

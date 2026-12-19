@@ -60,7 +60,7 @@ export default function HeroSlider({ slides }) {
       <span className="hero-orb hero-orb-2 absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true" />
       <span className="hero-bokeh absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div className="container-x relative grid w-full items-center gap-6 pb-14 pt-8 sm:gap-8 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.75rem+1vh)]">
+      <div className="container-x relative grid w-full items-center gap-6 pb-14 pt-8 sm:gap-8 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-stretch lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.5rem+3vh)]">
         {/* Waving cloth showing all three banners (main one first and longest) */}
         <div className="relative order-last lg:-my-[3vh] lg:-ml-[3%] lg:-mr-5">
           <HeroDeco />
@@ -77,43 +77,43 @@ export default function HeroSlider({ slides }) {
         </div>
 
         {/* Copy */}
-        <div className="relative z-30 lg:pr-4">
-          <p className="hero-rise inline-flex items-center gap-3 rounded-full border border-accent-400/40 bg-gradient-to-r from-accent-500/25 to-brand-500/30 py-1.5 pl-1.5 pr-5 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur sm:text-xs" style={{ animationDelay: '0.1s' }}>
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg shadow-accent-600/40"><Sun size={15} className="hero-spin" aria-hidden="true" /></span>
-            Bethel Associates <span className="h-3 w-px bg-white/40" aria-hidden="true" /> Since 2005
+        <div className="relative z-30 lg:flex lg:flex-col lg:justify-between lg:pr-4">
+          <p className="hero-rise inline-flex w-fit items-center gap-3 self-start rounded-full border border-accent-400/40 bg-gradient-to-r from-accent-500/25 to-brand-500/30 py-1.5 pl-1.5 pr-6 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur sm:text-xs" style={{ animationDelay: '0.1s' }}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg shadow-accent-600/40"><Sun size={15} className="hero-spin" aria-hidden="true" /></span>
+            <span className="leading-none">Bethel Associates</span> <span className="h-3.5 w-px bg-white/40" aria-hidden="true" /> <span className="leading-none">Since 2005</span>
           </p>
 
-          <div className="relative mt-7 sm:mt-9 lg:mt-[2.4vh]">
+          <div className="relative mt-7 sm:mt-9 lg:mt-[3vh]">
             <h1 className="hero-title leading-[1.04] [filter:drop-shadow(0_10px_22px_rgb(0_0_0/0.5))] lg:leading-[1]">
-              <span className="block text-[1.7rem] font-[600] tracking-[0.01em] text-white sm:text-[2.3rem] lg:text-[min(2.1rem,4.8vh)] xl:text-[min(2.6rem,5.4vh)]">
+              <span className="block text-[1.7rem] font-[600] tracking-[0.01em] text-white sm:text-[2.3rem] lg:whitespace-nowrap lg:text-[min(2.9vw,2.8rem,6.4vh)]">
                 <Letters text="Open the door to your" />
               </span>
-              <span className="mt-1 block text-[3.2rem] font-[900] leading-[1] tracking-[-0.01em] sm:text-[5rem] lg:text-[min(3.6rem,8.4vh)] min-[1200px]:text-[min(4.2rem,9.4vh)] xl:text-[min(5.2rem,10.5vh)]"><Letters text="dream home" from={21} tone="hero-gold" /></span>
-              <span className="mt-2 flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-sm lg:text-[min(0.8rem,1.9vh)]">
+              <span className="mt-1 block text-[3.2rem] font-[900] leading-[1] tracking-[-0.01em] sm:text-[5rem] lg:whitespace-nowrap lg:text-[min(4.7vw,5rem,11.5vh)]"><Letters text="dream home" from={21} tone="hero-gold" /></span>
+              <span className="mt-2 flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-sm lg:text-[min(1.1rem,2.5vh)] lg:font-extrabold">
                 <span className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-accent-500 to-accent-300" aria-hidden="true" />Kammanahalli, Bengaluru
               </span>
             </h1>
           </div>
 
-          <p className="hero-rise mt-5 max-w-md border-l-4 border-accent-500 py-0.5 pl-3.5 text-[0.95rem] leading-[1.6] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[2.6vh] lg:max-w-[30rem] lg:text-[min(1.05rem,2.2vh)]" style={{ animationDelay: '1.5s' }}>
+          <p className="hero-rise mt-5 max-w-md border-l-4 border-accent-500 py-0.5 pl-3.5 text-[0.95rem] leading-[1.6] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[3.2vh] lg:max-w-[34rem] lg:text-[min(1.4rem,3vh)] lg:font-medium" style={{ animationDelay: '1.5s' }}>
             Plots, houses, apartments and the latest new launches, with <b className="font-bold text-accent-400">home loans, construction and interiors</b> under one roof.
           </p>
 
           <ul className="hero-rise mt-5 hidden flex-wrap gap-2 sm:flex lg:mt-[2vh]" style={{ animationDelay: '1.6s' }} aria-label="What we offer">
             {['Plots', 'Villas', 'Apartments', 'New Launches', 'Home Loans', 'Construction', 'Interiors'].map((t) => (
-              <li key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-white/90 backdrop-blur sm:text-xs lg:text-[min(0.75rem,1.8vh)]">{t}</li>
+              <li key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-white/90 backdrop-blur sm:text-xs lg:text-[min(0.95rem,2.3vh)] lg:font-bold">{t}</li>
             ))}
           </ul>
 
           <div className="hero-rise mt-5 flex flex-wrap gap-2.5 sm:mt-8 sm:flex-wrap sm:gap-4 lg:mt-[2.6vh] lg:flex-nowrap lg:gap-2.5 xl:gap-3" style={{ animationDelay: '1.7s' }}>
-            <Link to="/new-launch-properties" className="btn-accent hero-shine group justify-center whitespace-nowrap lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm">
+            <Link to="/new-launch-properties" className="btn-accent hero-shine group justify-center whitespace-nowrap lg:!px-5 lg:!py-3 lg:!text-sm xl:!px-7 xl:!py-3.5 xl:!text-base">
               <Sparkles size={16} aria-hidden="true" /> New Launches <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
             </Link>
-            <Link to="/property" className="btn-outline justify-center whitespace-nowrap lg:!px-4 lg:!py-2.5 lg:!text-xs xl:!px-6 xl:!py-3 xl:!text-sm"><Building2 size={16} aria-hidden="true" /> Properties</Link>
+            <Link to="/property" className="btn-outline justify-center whitespace-nowrap lg:!px-5 lg:!py-3 lg:!text-sm xl:!px-7 xl:!py-3.5 xl:!text-base"><Building2 size={16} aria-hidden="true" /> Properties</Link>
           </div>
 
           {stats.length > 0 && (
-            <ul className="mt-6 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[30rem] lg:py-[1.2vh]">
+            <ul className="mt-6 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[34rem] lg:py-[1.2vh]">
               {stats.map((s, k) => (
                 <li key={s.label} className="hero-pop min-w-0 flex-1 px-3 sm:px-4" style={{ animationDelay: `${1.9 + k * 0.15}s` }}>
                   <p className="font-display text-xl font-extrabold leading-none text-accent-400 sm:text-2xl"><CountUp value={s.value} /></p>

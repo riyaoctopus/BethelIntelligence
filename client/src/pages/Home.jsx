@@ -325,7 +325,7 @@ function UnderOneRoof({ d }) {
         <div className="door-leaf door-r sun-frame relative z-10 rounded-2xl"><span className="sun-halo" aria-hidden="true" />
           <Img src={d.image} alt="Interior design" className="relative aspect-[3/4] w-full rounded-2xl object-cover shadow-xl shadow-brand-900/25" />
           <span className="door-handle absolute left-2.5 top-1/2 h-14 w-1.5 -translate-y-1/2 rounded-full bg-accent-400 shadow" aria-hidden="true" />
-          <span className="absolute left-0 top-0 h-12 w-12 rounded-tl-2xl bg-brand-600 [clip-path:polygon(0_0,100%_0,0_100%)]" aria-hidden="true" />
+          <span className="absolute left-0 top-0 h-12 w-12 rounded-tl-2xl bg-brand-600 [clip-path:polygon(0_0,100%_0,0_100%)] max-sm:hidden" aria-hidden="true" />
         </div>
       </div>
     </section>

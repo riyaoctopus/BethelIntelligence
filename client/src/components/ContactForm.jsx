@@ -169,7 +169,7 @@ export default function ContactForm({ variant = 'general', subject = '', title, 
                   {g.options.map(([label, Icon]) => {
                     const on = picked[g.key] === label;
                     return (
-                      <label key={label} className={`cursor-pointer select-none rounded-full transition focus-within:ring-4 focus-within:ring-accent-500/30 ${on ? 'hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white'}`}>
+                      <label key={label} className={`cursor-pointer select-none rounded-full transition focus-within:ring-4 focus-within:ring-accent-500/30 ${on ? 'chip-pop hdr-grad text-white shadow-lg shadow-brand-600/25' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white'}`}>
                         <input type="radio" name={`cf-${g.key}`} value={label} checked={on} onChange={() => setPicked((s) => ({ ...s, [g.key]: label }))} onClick={() => on && setPicked((s) => ({ ...s, [g.key]: '' }))} className="sr-only" />
                         <span className="flex h-full w-full items-center justify-center gap-1.5 px-2 py-2.5 text-center text-[0.76rem] font-bold leading-tight sm:inline-flex sm:w-auto sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"><Icon size={14} className="shrink-0" aria-hidden="true" />{label}</span>
                       </label>

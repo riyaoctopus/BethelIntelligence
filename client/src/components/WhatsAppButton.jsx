@@ -18,7 +18,7 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp us"
-        className={`float-btn wa-fab group fixed right-3 z-40 flex flex-row-reverse items-center transition-all duration-300 bottom-4 sm:right-5`}
+        className={`float-btn wa-fab group fixed right-3 z-[48] flex flex-row-reverse items-center transition-all duration-300 bottom-4 sm:right-5`}
       >
         <span className="relative grid h-16 w-16 place-items-center">
           <span className="wa-ripple absolute inset-2 rounded-full bg-[#25d366]" aria-hidden="true" />
@@ -40,7 +40,7 @@ export default function WhatsAppButton() {
         type="button"
         aria-label="Back to top"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`float-btn fixed bottom-5 left-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-white shadow-xl transition duration-300 hover:bg-accent-500 sm:left-6 ${top ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
+        className={`float-btn fixed bottom-5 left-4 z-[48] grid h-12 w-12 place-items-center rounded-full bg-brand-600 text-white shadow-xl transition duration-300 hover:bg-accent-500 sm:left-6 ${top ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'}`}
       >
         <ArrowUp size={22} aria-hidden="true" />
       </button>

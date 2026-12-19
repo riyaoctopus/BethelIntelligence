@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Home, Map as MapIcon, Sparkles, Landmark, Wrench, Plus, Phone, MessageCircle, SearchX, HelpCircle } from 'lucide-react';
+import { Building2, Home, Map as MapIcon, Sparkles, Landmark, Wrench, Plus, Phone, MessageCircle, SearchX, HelpCircle, SlidersHorizontal } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { useContent } from '../context/ContentContext.jsx';
 import PageBanner from '../components/PageBanner.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Seo from '../components/Seo.jsx';
 import SearchBox from '../components/SearchBox.jsx';
+import FilterSheet from '../components/FilterSheet.jsx';
+import { ChevronDown, Check } from 'lucide-react';
 
 const ICONS = { building: Building2, home: Home, map: MapIcon, sparkles: Sparkles, landmark: Landmark, wrench: Wrench, help: HelpCircle };
 
@@ -32,6 +34,7 @@ export default function Faq() {
   const [cat, setCat] = useState('all');
   const [q, setQ] = useState('');
   const [open, setOpen] = useState('');
+  const [sheet, setSheet] = useState(false);
   const groups = data || [];
   const term = q.trim().toLowerCase();
 
@@ -70,7 +73,30 @@ export default function Faq() {
                 </div>
               </div>
             </div>
-            <div role="tablist" aria-label="Question topics" className="relative mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5">
+            <div className="relative mt-3 sm:hidden">
+              <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-expanded={sheet} className="flex w-full items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-bold text-white">
+                <SlidersHorizontal size={16} className="text-accent-400" aria-hidden="true" />
+                <span className="text-white/60">Topic:</span>
+                <span className="min-w-0 flex-1 truncate text-left">{cat === 'all' ? 'All topics' : (groups.find((g) => g.id === cat) || {}).title}</span>
+                <ChevronDown size={16} aria-hidden="true" />
+              </button>
+              <FilterSheet open={sheet} onClose={() => setSheet(false)} title="Choose a topic" resultsText="Show questions" hasActive={cat !== 'all'} onClear={() => setCat('all')}>
+                <div className="grid gap-2">
+                  {[{ id: 'all', title: 'All topics', icon: 'help' }, ...groups].map((g) => {
+                    const Icon = ICONS[g.icon] || HelpCircle;
+                    const on = cat === g.id;
+                    return (
+                      <button key={g.id} type="button" onClick={() => { setCat(g.id); setSheet(false); }} className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[0.95rem] font-bold transition ${on ? 'border-accent-400 bg-accent-500/20 text-white' : 'border-white/10 bg-white/5 text-white/85'}`}>
+                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl ${on ? 'hdr-grad text-white' : 'bg-white/10 text-accent-400'}`}><Icon size={17} aria-hidden="true" /></span>
+                        <span className="flex-1">{g.title}</span>
+                        {on && <Check size={18} className="text-accent-400" aria-hidden="true" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </FilterSheet>
+            </div>
+            <div role="tablist" aria-label="Question topics" className="relative mt-4 hidden flex-wrap justify-center gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-2.5">
               {[{ id: 'all', title: 'All topics', icon: 'help' }, ...groups].map((g) => {
                 const Icon = ICONS[g.icon] || HelpCircle;
                 const on = cat === g.id;

@@ -5,7 +5,7 @@ import { ChevronDown, Check, Search } from 'lucide-react';
 // tone: "dark" for the navy filter panel, "light" elsewhere.
 // variant: "field" (label above, full width) or "pill" (compact, label inside the button).
 // searchable: adds a search box at the top of the menu (for long lists). options: [{ value, label, count? }]
-export default function Select({ label, value, onChange, options, icon: Icon, tone = 'dark', variant = 'field', searchable = false, searchPlaceholder = 'Search…', menuClass = '', className = '' }) {
+export default function Select({ label, value, onChange, options, icon: Icon, tone = 'dark', variant = 'field', searchable = false, forceDown = false, searchPlaceholder = 'Search…', menuClass = '', className = '' }) {
   const uid = useId();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -30,7 +30,7 @@ export default function Select({ label, value, onChange, options, icon: Icon, to
 
   const openMenu = () => {
     const r = btn.current.getBoundingClientRect();
-    setUp(window.innerHeight - r.bottom < (pill ? 200 : 340) && r.top > (pill ? 200 : 340));
+    setUp(!(forceDown && window.innerWidth >= 1024) && window.innerHeight - r.bottom < (pill ? 200 : 340) && r.top > (pill ? 200 : 340));
     setFilter(''); setActive(Math.max(0, options.findIndex((o) => o.value === value))); setOpen(true);
   };
   const close = (refocus = true) => { setOpen(false); if (refocus) btn.current?.focus(); };

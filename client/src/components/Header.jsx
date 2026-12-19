@@ -271,80 +271,54 @@ export default function Header() {
 
       {/* Mobile menu */}
       <div id="mobile-menu" className={`min-[1100px]:hidden ${mobile ? 'block' : 'hidden'}`}>
-        <nav className="hdr-drop max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-brand-100 bg-[linear-gradient(180deg,#ffffff,#eef3fb)] px-4 pb-6 pt-4 shadow-2xl" aria-label="Mobile navigation">
-          <p className="mb-3 px-1 text-[0.68rem] font-extrabold uppercase tracking-[0.22em] text-slate-400">Menu</p>
-          <ul className="space-y-2">
+        <nav className="hdr-drop relative max-h-[calc(100dvh-4.6rem)] overflow-y-auto overflow-x-hidden bg-[#08122e] px-5 pb-6 pt-5 text-white shadow-2xl" aria-label="Mobile navigation">
+          <span className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
+          <span className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true" />
+          <ul className="relative divide-y divide-white/10">
             {[
-              { to: '/', label: 'Home', icon: Home, end: true },
-              { to: '/about-us', label: 'About Us', icon: Info },
+              { n: '01', to: '/', label: 'Home', end: true },
+              { n: '02', to: '/about-us', label: 'About Us' },
+              { n: '03', key: 'properties', label: 'Properties', to: '/property', items: propertyItems },
+              { n: '04', key: 'services', label: 'Services', to: '/clients', items: serviceItems },
+              { n: '05', to: '/insights', label: 'Insights' },
+              { n: '06', to: '/faq', label: 'FAQ' },
             ].map((l, i) => (
-              <li key={l.to} className="hdr-item" style={{ animationDelay: `${i * 45}ms` }}>
-                <NavLink to={l.to} end={l.end} className={mobileLink}>
-                  <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><l.icon size={18} aria-hidden="true" /></span>
-                  {l.label}
-                </NavLink>
-              </li>
-            ))}
-            {[
-              { key: 'properties', label: 'Properties', to: '/property', items: propertyItems, icon: Building2 },
-              { key: 'services', label: 'Services', to: '/clients', items: serviceItems, icon: Briefcase },
-            ].map((g, gi) => (
-              <li key={g.key} className="hdr-item" style={{ animationDelay: `${180 + gi * 45}ms` }}>
+              <li key={l.label} className="hdr-item" style={{ animationDelay: `${i * 50}ms` }}>
                 <div className="flex items-center">
-                  <NavLink to={g.to} className={(s) => `${mobileLink(s)} flex-1`}>
-                    <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><g.icon size={18} aria-hidden="true" /></span>
-                    {g.label}
+                  <NavLink to={l.to} end={l.end} className={({ isActive }) => `group flex flex-1 items-center gap-4 py-3.5 font-display text-[1.35rem] font-bold leading-none transition ${isActive ? 'text-accent-400' : 'text-white'}`}>
+                    {({ isActive }) => (<>
+                      <span className={`w-6 font-sans text-[0.7rem] font-extrabold tracking-widest ${isActive ? 'text-accent-400' : 'text-white/35'}`}>{l.n}</span>
+                      <span className="relative">{l.label}{isActive && <span className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-accent-500" aria-hidden="true" />}</span>
+                    </>)}
                   </NavLink>
-                  <button
-                    type="button"
-                    aria-label={`Show ${g.label} menu`}
-                    aria-expanded={sub === g.key}
-                    onClick={() => setSub(sub === g.key ? '' : g.key)}
-                    className="ml-1 grid h-11 w-11 place-items-center rounded-2xl bg-white text-brand-700 shadow-sm ring-1 ring-brand-100"
-                  >
-                    <ChevronDown size={20} className={`transition duration-300 ${sub === g.key ? 'rotate-180 text-accent-600' : ''}`} />
-                  </button>
+                  {l.items ? (
+                    <button type="button" aria-label={`Show ${l.label} menu`} aria-expanded={sub === l.key} onClick={() => setSub(sub === l.key ? '' : l.key)} className={`grid h-9 w-9 place-items-center rounded-full border transition ${sub === l.key ? 'border-accent-400 bg-accent-500 text-white' : 'border-white/20 text-white/80'}`}>
+                      <ChevronDown size={18} className={`transition duration-300 ${sub === l.key ? 'rotate-180' : ''}`} />
+                    </button>
+                  ) : <ArrowUpRight size={18} className="text-white/30" aria-hidden="true" />}
                 </div>
-                <div hidden={sub !== g.key} className="mb-3 mt-1 overflow-hidden rounded-2xl border border-brand-100 bg-brand-50/50">
-                  <ul className="space-y-1 p-2">
-                    {g.items.map((it) => (
-                      <li key={it.to}>
-                        <NavLink to={it.to} className={({ isActive }) => `group flex items-center gap-3 rounded-xl p-2 transition ${isActive ? 'bg-accent-50 ring-1 ring-accent-500/30' : 'bg-white shadow-sm shadow-brand-900/5 hover:bg-brand-50'}`}>
-                          <span className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg bg-brand-100">
-                            {it.img && <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover" />}
-                            <span className="absolute inset-0 bg-gradient-to-t from-brand-900/55 to-brand-900/10" aria-hidden="true" />
-                            {it.icon && <span className="absolute inset-0 grid place-items-center text-white"><it.icon size={19} aria-hidden="true" /></span>}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-bold text-brand-900">{it.label}</span>
-                            {it.place && <span className="mt-0.5 flex items-center gap-1 truncate text-xs text-brand-600"><MapPin size={11} className="shrink-0 text-accent-500" aria-hidden="true" />{it.place}</span>}
-                          </span>
-                          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700"><ArrowUpRight size={14} aria-hidden="true" /></span>
-                        </NavLink>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link to={g.to} className="flex items-center justify-between border-t border-brand-100 px-4 py-3 text-sm font-bold text-accent-600">
-                    {g.key === 'services' ? 'View all services' : 'View all properties'} <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
-                </div>
+                {l.items && (
+                  <div hidden={sub !== l.key} className="animate-[hdr-drop_0.35s_ease-out] pb-3">
+                    <ul className="ml-10 space-y-0.5 border-l border-white/15 px-5">
+                      {l.items.map((it) => (
+                        <li key={it.to}>
+                          <NavLink to={it.to} className={({ isActive }) => `flex items-center gap-2.5 py-2 text-[0.95rem] font-semibold transition ${isActive ? 'text-accent-400' : 'text-white/80'}`}>
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
+                            <span className="min-w-0 flex-1 truncate">{it.label}</span>
+                            {it.badge && <span className="rounded-full bg-accent-500 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-wider text-white">{it.badge}</span>}
+                          </NavLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </li>
             ))}
-            {[{ to: '/insights', label: 'Insights', icon: BookOpen }, { to: '/faq', label: 'FAQ', icon: HelpCircle }].map((l) => (
-              <li key={l.to} className="hdr-item">
-                <NavLink to={l.to} className={mobileLink}>
-                  <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md shadow-brand-600/25"><l.icon size={18} aria-hidden="true" /></span>
-                  {l.label}
-                </NavLink>
-              </li>
-            ))}
-            <li className="hdr-item pt-3" style={{ animationDelay: '300ms' }}>
-              <Link to="/contact-us" className="hdr-grad inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">
-                Contact Us <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#25d366]/60 bg-white px-6 py-2.5 text-xs font-extrabold uppercase tracking-wide text-[#16a34a]">WhatsApp us</a>
-            </li>
           </ul>
+          <div className="hdr-item relative mt-5 grid grid-cols-2 gap-3" style={{ animationDelay: '320ms' }}>
+            <Link to="/contact-us" className="hdr-grad inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">Contact Us <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#25d366] px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#4ade80]">WhatsApp</a>
+          </div>
         </nav>
       </div>
     </header>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowRight, SearchX, Building2, Quote, MapPin, TrendingUp, Compass, BedDouble, ArrowUpDown, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, SearchX, Building2, Quote, MapPin, TrendingUp, Compass, BedDouble, ArrowUpDown, SlidersHorizontal, X, RotateCcw } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
 import PageBanner from '../components/PageBanner.jsx';
@@ -15,7 +15,7 @@ import Seo from '../components/Seo.jsx';
 import FilterSheet, { FilterButton } from '../components/FilterSheet.jsx';
 import SearchBox from '../components/SearchBox.jsx';
 import Select from '../components/Select.jsx';
-import { ChipGroup, ResultsBar } from '../components/FilterBits.jsx';
+import { ChipGroup } from '../components/FilterBits.jsx';
 import { extractFacts } from '../lib/facts.js';
 import { ClientsSay } from './Home.jsx';
 
@@ -80,36 +80,78 @@ function Listing({ type, category, baseFor }) {
     <div>
       {!category && (
         <>
-          <div className="relative z-40 mb-8 rounded-[2rem] bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-5 shadow-2xl shadow-brand-900/30 sm:p-8">
+          {type === 'project' ? (
+          <div className="theme-rose relative z-[46] mb-10 rounded-[1.75rem] border border-brand-100 bg-[linear-gradient(135deg,#fff5f6,#ffffff_55%,#fff4ea)] p-4 shadow-xl shadow-brand-900/10 sm:p-6">
+            <span className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent-500/15 blur-3xl" aria-hidden="true" />
+            <div className="relative flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><Building2 size={22} aria-hidden="true" /></span>
+                <div>
+                  <p className="text-[0.7rem] font-extrabold uppercase tracking-[0.18em] text-brand-600">Find a project</p>
+                  <h2 className="font-display text-xl font-bold leading-tight text-brand-900 sm:text-2xl">Search our projects</h2>
+                </div>
+              </div>
+              <p className="shrink-0 rounded-full bg-brand-600 px-3.5 py-1.5 text-sm font-semibold text-white shadow-md shadow-brand-600/25" aria-live="polite"><span className="font-display text-base font-extrabold">{loading ? '…' : results.length}</span> {results.length === 1 ? 'project' : 'projects'}</p>
+            </div>
+            <div className="relative z-30 mt-5 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_auto] lg:items-center">
+              <SearchBox id="post-search" label="Search" value={q} onChange={(v) => update({ q: v })} placeholder="Search by name or location" options={suggest} popular={popular.map((c) => c.name)} className="relative z-30 w-full !max-w-none min-w-0 col-span-2 lg:col-span-1 [&_input]:!text-brand-900" />
+              <Select tone="light" label="Area" icon={MapPin} searchable searchPlaceholder="Search area" value={location} onChange={(v) => update({ location: v })} options={[{ value: '', label: 'All areas' }, ...[...(cats || [])].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ value: c.slug, label: c.name, count: c.count }))]} className="[&>span]:sr-only [&>button]:!rounded-full [&>button]:!py-3" />
+              <Select variant="pill" tone="light" label="Sort" icon={ArrowUpDown} value={sort} onChange={(v) => update({ sort: v })} options={SORTS} className="[&>button]:!py-3.5 [&>button]:!w-full sm:[&>button]:!w-auto" />
+            </div>
+            {chips.length > 0 && (
+              <ul className="relative mt-4 flex flex-wrap items-center gap-2">
+                {chips.map((c) => (
+                  <li key={c.key}>
+                    <button type="button" onClick={c.onRemove} aria-label={`Remove filter ${c.label}`} className="group inline-flex items-center gap-1.5 rounded-full bg-brand-50 py-1 pl-3 pr-1.5 text-xs font-bold text-brand-700 ring-1 ring-brand-200 transition hover:bg-brand-600 hover:text-white">
+                      {c.label}<span className="grid h-5 w-5 place-items-center rounded-full bg-white text-brand-500"><X size={11} aria-hidden="true" /></span>
+                    </button>
+                  </li>
+                ))}
+                <li><button type="button" onClick={() => setParams({}, { replace: true })} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-slate-500 transition hover:text-brand-600"><RotateCcw size={12} aria-hidden="true" />Clear all</button></li>
+              </ul>
+            )}
+          </div>
+          ) : (
+          <div className="theme-forest relative z-[46] mb-10 rounded-[2rem] bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-5 shadow-2xl shadow-brand-900/30 sm:p-8">
             <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden="true">
               <span className="deco-grid absolute inset-0 opacity-30" />
               <span className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-accent-500/30 blur-3xl" />
               <span className="absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-brand-400/30 blur-3xl" />
             </div>
-            <div className="relative">
-              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">{type === 'project' ? 'Find a project' : 'Find a property'}</p>
-              <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">{type === 'project' ? 'Search our projects' : 'Search our properties'}</h2>
+            <div className="relative flex items-end justify-between gap-4">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">{type === 'project' ? 'Find a project' : 'Find a property'}</p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">{type === 'project' ? 'Search our projects' : 'Search our properties'}</h2>
+              </div>
+              <p className="shrink-0 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white/85" aria-live="polite"><span className="font-display text-base font-extrabold text-accent-400">{loading ? '…' : results.length}</span> {type === 'project' ? (results.length === 1 ? 'project' : 'projects') : (results.length === 1 ? 'property' : 'properties')}</p>
             </div>
-            <SearchBox id="post-search" label="Search" value={q} onChange={(v) => update({ q: v })} placeholder="Search by name or location" options={suggest} popular={popular.map((c) => c.name)} className="relative z-30 mt-5" />
+            <div className="relative z-30 mt-5 flex flex-wrap items-center gap-3 sm:flex-nowrap">
+              <SearchBox id="post-search" label="Search" value={q} onChange={(v) => update({ q: v })} placeholder="Search by name or location" options={suggest} popular={popular.map((c) => c.name)} className="relative z-30 w-full !max-w-none min-w-0 sm:flex-1" />
+              <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={chips.length} className="!w-auto flex-1" />
+              <Select variant="pill" tone="dark" label="Sort" icon={ArrowUpDown} value={sort} onChange={(v) => update({ sort: v })} options={SORTS} className="shrink-0 [&>button]:!py-3 sm:[&>button]:!py-3.5" />
+            </div>
 
-            <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={chips.length} className="mt-4" />
+            {chips.length > 0 && (
+              <ul className="relative z-10 mt-4 flex flex-wrap items-center gap-2">
+                {chips.map((c) => (
+                  <li key={c.key}>
+                    <button type="button" onClick={c.onRemove} aria-label={`Remove filter ${c.label}`} className="group inline-flex items-center gap-1.5 rounded-full bg-white/15 py-1 pl-3 pr-1.5 text-xs font-bold text-white ring-1 ring-white/20 transition hover:bg-accent-500">
+                      {c.label}<span className="grid h-5 w-5 place-items-center rounded-full bg-white/20"><X size={11} aria-hidden="true" /></span>
+                    </button>
+                  </li>
+                ))}
+                <li><button type="button" onClick={() => setParams({}, { replace: true })} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-white/70 transition hover:text-accent-400"><RotateCcw size={12} aria-hidden="true" />Clear all</button></li>
+              </ul>
+            )}
 
-            <FilterSheet open={showFilters} onClose={() => setShowFilters(false)} title={type === 'project' ? 'Filter projects' : 'Filter properties'} hasActive={chips.length > 0} onClear={() => setParams({}, { replace: true })} resultsText={loading ? 'Show results' : `Show ${results.length} ${type === 'project' ? (results.length === 1 ? 'project' : 'projects') : (results.length === 1 ? 'property' : 'properties')}`} className="lg:grid-cols-[1fr_16rem]">
-
-              <ChipGroup label="Popular areas" icon={TrendingUp} value={location} onChange={(v) => update({ location: v })} options={popular.map((c) => ({ value: c.slug, label: c.name, count: c.count }))} />
-              <Select label="All areas" icon={MapPin} searchable searchPlaceholder="Search area" value={location} onChange={(v) => update({ location: v })} options={[{ value: '', label: 'All areas' }, ...[...(cats || [])].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ value: c.slug, label: c.name, count: c.count }))]} />
-              {(facingOpts.length > 0 || bhkOpts.length > 0) && type !== 'project' && (
-                <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:col-span-2">
-                  {facingOpts.length > 0 && <ChipGroup label="Facing" icon={Compass} value={facing} onChange={(v) => update({ facing: v })} options={facingOpts} />}
-                  {bhkOpts.length > 0 && <ChipGroup label="Home size" icon={BedDouble} value={bhk} onChange={(v) => update({ bhk: v })} options={bhkOpts} />}
-                </div>
-              )}
+            <FilterSheet className="lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-6 lg:items-start" open={showFilters} onClose={() => setShowFilters(false)} title={type === 'project' ? 'Filter projects' : 'Filter properties'} hasActive={chips.length > 0} onClear={() => setParams({}, { replace: true })} resultsText={loading ? 'Show results' : `Show ${results.length} ${type === 'project' ? (results.length === 1 ? 'project' : 'projects') : (results.length === 1 ? 'property' : 'properties')}`}>
+              <Select forceDown label="Area" icon={MapPin} searchable searchPlaceholder="Search area" value={location} onChange={(v) => update({ location: v })} options={[{ value: '', label: 'All areas' }, ...[...(cats || [])].sort((a, b) => a.name.localeCompare(b.name)).map((c) => ({ value: c.slug, label: c.name, count: c.count }))]} />
+              {type !== 'project' && facingOpts.length > 0 && <ChipGroup wrap label="Facing" icon={Compass} value={facing} onChange={(v) => update({ facing: v })} options={facingOpts} />}
+              {type !== 'project' && bhkOpts.length > 0 && <ChipGroup wrap label="Home size" icon={BedDouble} value={bhk} onChange={(v) => update({ bhk: v })} options={bhkOpts} />}
             </FilterSheet>
           </div>
+          )}
 
-          <ResultsBar count={loading ? '…' : results.length} noun={type === 'project' ? (results.length === 1 ? 'project' : 'projects') : (results.length === 1 ? 'property' : 'properties')} onClear={() => setParams({}, { replace: true })} chips={chips}>
-            <Select variant="pill" tone="light" label="Sort" icon={ArrowUpDown} value={sort} onChange={(v) => update({ sort: v })} options={[{ value: 'new', label: 'Newest first' }, { value: 'old', label: 'Oldest first' }, { value: 'az', label: 'Name A–Z' }]} />
-          </ResultsBar>
         </>
       )}
 
@@ -127,6 +169,8 @@ function Listing({ type, category, baseFor }) {
     </div>
   );
 }
+
+const SORTS = [{ value: 'new', label: 'Newest first' }, { value: 'old', label: 'Oldest first' }, { value: 'az', label: 'Name A–Z' }];
 
 export function PropertyPage() {
   const { propertyPage: d } = useContent();

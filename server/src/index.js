@@ -140,12 +140,30 @@ api.post('/newsletter', formLimiter, async (req, res) => {
 });
 
 api.use((_req, res) => res.status(404).json({ error: 'Not found' }));
-app.use('/api', api);
+// Content changes rarely: let browsers and CDNs reuse API answers for a few minutes (POST/forms are not cached)
+app.use('/api', (req, res, next) => {
+  if (req.method === 'GET') res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=86400');
+  next();
+}, api);
 
 // ---------------------------------------------------------------------------
 // Static files + single-page-app fallback (production)
 // ---------------------------------------------------------------------------
 // Photos and videos are served from client/public/uploads so they are never copied twice
+// Serve a pre-made .webp twin (file.jpg.webp, made by scripts/optimize-images.py) to browsers that accept WebP.
+// Same URL, so no content has to change; Vary keeps caches correct.
+const webpTwin = (base) => (req, res, next) => {
+  if (!/\.(jpe?g|png)$/i.test(req.path) || !/image\/webp/.test(req.headers.accept || '')) return next();
+  const file = path.join(base, decodeURIComponent(req.path));
+  if (!file.startsWith(base)) return next();
+  fs.access(file + '.webp', (err) => {
+    if (err) return next();
+    res.set({ 'Content-Type': 'image/webp', Vary: 'Accept', 'Cache-Control': 'public, max-age=2592000, immutable' });
+    res.sendFile(file + '.webp');
+  });
+};
+app.use('/uploads', webpTwin(path.join(publicDir, 'uploads')));
+app.use('/images', webpTwin(path.join(publicDir, 'images')));
 app.use('/uploads', express.static(path.join(publicDir, 'uploads'), { maxAge: '30d', immutable: true }));
 app.use('/images', express.static(path.join(publicDir, 'images'), { maxAge: '30d', immutable: true }));
 if (fs.existsSync(clientDist)) {

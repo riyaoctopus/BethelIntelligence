@@ -25,46 +25,48 @@ export default function Contact() {
         <span className="pointer-events-none absolute -left-24 top-40 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
-          {/* quick contact tiles */}
-          <ul className="grid gap-5 md:grid-cols-3">
-            {tiles.map((t, i) => (
-              <Reveal as="li" key={t.label} delay={i * 100}>
-                <a href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-white p-6 shadow-xl shadow-brand-900/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-brand-900/15">
-                  <span className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-accent-100 transition duration-500 group-hover:scale-[2.6]" aria-hidden="true" />
-                  <span className="hdr-grad relative grid h-14 w-14 place-items-center rounded-2xl text-white shadow-lg transition group-hover:rotate-6"><t.icon size={24} aria-hidden="true" /></span>
-                  <p className="relative mt-5 text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400">{t.label}</p>
-                  <p className="relative mt-1 break-words font-display text-lg font-bold leading-snug text-brand-800">{t.value}</p>
-                  <span className="relative mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-bold uppercase tracking-wide text-accent-600">{t.action}<ArrowUpRight size={16} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
-                </a>
-              </Reveal>
-            ))}
-          </ul>
+          <Reveal variant="zoom" className="grid overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-brand-900/20 ring-1 ring-brand-100 sm:rounded-[2.5rem] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
+            {/* left: photo, message and contact lines on navy */}
+            <div className="relative isolate flex flex-col overflow-hidden bg-[linear-gradient(165deg,#08122e,#12296b)] text-white">
+              <span className="pointer-events-none absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full border border-white/10" aria-hidden="true" />
+              <span className="pointer-events-none absolute -right-10 -top-10 -z-10 h-44 w-44 rounded-full border border-accent-500/30" aria-hidden="true" />
+              <span className="pointer-events-none absolute -bottom-20 -left-16 -z-10 h-64 w-64 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
+              <div className="relative h-52 shrink-0 sm:h-64 lg:h-60">
+                <Img src={c.image} alt="Contact Bethel Associates" className="h-full w-full object-cover" />
+                <span className="absolute inset-0 bg-gradient-to-b from-transparent via-[#08122e]/40 to-[#0a1a4a]" aria-hidden="true" />
+              </div>
+              <div className="relative flex flex-1 flex-col p-6 pt-2 sm:p-8 sm:pt-2">
+                <h2 className="font-display text-3xl font-bold text-accent-400 sm:text-4xl">{c.infoTitle}</h2>
+                <span className="mt-3 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-14 rounded-full bg-accent-500" /><span className="h-1.5 w-5 rounded-full bg-sky-400" /></span>
+                <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-base">{c.text}</p>
 
-          <div className="mt-12 grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
-            <Reveal variant="left" className="relative flex flex-col">
-              <div className="relative flex flex-1 flex-col"><div className="sun-frame relative rounded-[2rem] lg:flex-1">
-                <span className="sun-halo" aria-hidden="true" />
-                <Img src={c.image} alt="Contact Bethel Associates" className="relative h-72 w-full rounded-[2rem] object-cover shadow-2xl sm:h-96 lg:h-full lg:min-h-[30rem]" />
-                <span className="pointer-events-none absolute inset-0 hidden rounded-[2rem] bg-gradient-to-t from-brand-900/85 via-brand-900/25 to-transparent lg:block" aria-hidden="true" />
-                </div>
-                <div className="relative z-10 mx-3 -mt-10 rounded-3xl lg:absolute lg:inset-x-5 lg:bottom-5 lg:mx-0 lg:mt-0 lg:rounded-3xl border border-white/20 bg-brand-900/90 p-5 text-white shadow-2xl backdrop-blur-md sm:p-6 lg:bg-brand-900/60">
-                  <h2 className="font-display text-2xl font-bold text-accent-400">{c.infoTitle}</h2>
-                  <span className="mt-2 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-12 rounded-full bg-accent-500" /><span className="h-1.5 w-5 rounded-full bg-sky-400" /></span>
-                  <p className="mt-3 text-sm leading-relaxed text-white/90">{c.text}</p>
-                  <div className="mt-4 flex flex-wrap items-center gap-4">
-                    <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-[#25d366] text-white hover:bg-[#1ebe5b]"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>
-                    <SocialLinks />
-                  </div>
+                <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+                  {tiles.map((t) => (
+                    <li key={t.label}>
+                      <a href={t.href} {...(t.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex items-center gap-4 py-4 transition">
+                        <span className="hdr-grad grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-lg transition duration-300 group-hover:-rotate-6 group-hover:scale-105"><t.icon size={21} aria-hidden="true" /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-white/50">{t.label}</span>
+                          <span className="mt-0.5 block break-words font-display text-[0.95rem] font-bold leading-snug text-white sm:text-base">{t.value}</span>
+                        </span>
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-white/70 transition duration-300 group-hover:border-accent-500 group-hover:bg-accent-500 group-hover:text-white" aria-label={t.action}><ArrowUpRight size={16} aria-hidden="true" /></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-6 flex flex-wrap items-center gap-4">
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn bg-[#25d366] text-white hover:bg-[#1ebe5b]"><MessageCircle size={16} aria-hidden="true" />WhatsApp</a>
+                  <SocialLinks />
                 </div>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal variant="right">
-              <div className="hdr-grad h-full rounded-[2.25rem] p-[2px] shadow-2xl shadow-brand-900/15 [&>form]:h-full [&>form]:rounded-[2.2rem]">
-                <ContactForm variant="general" source="Contact page" />
-              </div>
-            </Reveal>
-          </div>
+            {/* right: the enquiry form on white, flush with the card */}
+            <div className="relative bg-white p-2 sm:p-4 lg:p-5 [&>form]:h-full [&>form]:rounded-[1.5rem] [&>form]:border-0 [&>form]:shadow-none sm:[&>form]:rounded-[2rem]">
+              <ContactForm variant="general" source="Contact page" />
+            </div>
+          </Reveal>
         </div>
       </section>
 
