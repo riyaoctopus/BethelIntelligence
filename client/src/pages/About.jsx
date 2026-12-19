@@ -6,6 +6,7 @@ import Reveal from '../components/Reveal.jsx';
 import CountUp from '../components/CountUp.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Img from '../components/Img.jsx';
+import MobileMarquee from '../components/MobileMarquee.jsx';
 import Seo from '../components/Seo.jsx';
 import { PhotosPolaroid } from '../components/PolaroidPhotos.jsx';
 
@@ -56,11 +57,11 @@ export default function About() {
       <section className="relative isolate overflow-hidden bg-[linear-gradient(160deg,#0b1a3d_0%,#16307a_100%)] py-14 sm:py-16">
         <span className="deco-grid pointer-events-none absolute inset-0 -z-10 opacity-50" aria-hidden="true" />
         <span className="hero-orb pointer-events-none absolute -right-20 -top-16 -z-10 h-72 w-72 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
-        <ul className="container-x grid gap-5 sm:grid-cols-3">
+        <ul className="container-x grid grid-cols-3 gap-2.5 sm:gap-5">
           {s2.stats.map((st, i) => (
-            <Reveal as="li" key={st.label} delay={i * 110} className="group flex items-center gap-5 rounded-3xl border border-white/15 bg-white/10 p-6 text-white shadow-xl backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:bg-white/15">
-              <span className="hdr-grad grid h-16 w-16 shrink-0 place-items-center rounded-2xl shadow-lg transition group-hover:rotate-6"><img src={st.icon} alt="" aria-hidden="true" className="h-9 w-9 object-contain brightness-0 invert" /></span>
-              <div><p className="font-display text-4xl font-extrabold text-accent-400"><CountUp value={st.value} /></p><p className="mt-0.5 text-sm font-medium text-white/80">{st.label}</p></div>
+            <Reveal as="li" key={st.label} delay={i * 110} className="group flex flex-col items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-1.5 py-4 text-center text-white shadow-xl backdrop-blur transition duration-500 hover:-translate-y-1.5 hover:bg-white/15 sm:flex-row sm:gap-5 sm:rounded-3xl sm:p-6 sm:text-left">
+              <span className="hdr-grad grid h-11 w-11 shrink-0 place-items-center rounded-xl shadow-lg transition group-hover:rotate-6 sm:h-16 sm:w-16 sm:rounded-2xl"><img src={st.icon} alt="" aria-hidden="true" className="h-6 w-6 object-contain brightness-0 invert sm:h-9 sm:w-9" /></span>
+              <div className="min-w-0"><p className="font-display text-2xl font-extrabold text-accent-400 sm:text-4xl"><CountUp value={st.value} /></p><p className="mt-0.5 text-[0.62rem] font-medium leading-tight text-white/80 sm:text-sm">{st.label}</p></div>
             </Reveal>
           ))}
         </ul>
@@ -89,14 +90,39 @@ export default function About() {
       </section>
 
       {/* 4 · aesthetic */}
-      <section className="relative isolate overflow-hidden py-20 sm:py-28">
-        <div className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: `url(${a.aesthetic.bg})` }} aria-hidden="true" />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(160deg,rgb(11_26_61/0.88),rgb(22_48_122/0.72))]" aria-hidden="true" />
-        <div className="container-x">
-          <Reveal className="mx-auto max-w-4xl rounded-[2rem] border border-white/20 bg-white/10 p-7 text-center text-white shadow-2xl backdrop-blur-md sm:p-12">
-            <h2 className="font-display text-3xl font-bold sm:text-5xl">{a.aesthetic.title}</h2>
-            <span className="mx-auto mt-5 flex w-fit gap-1.5" aria-hidden="true"><span className="h-1.5 w-16 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-sky-400" /></span>
-            {a.aesthetic.paras.map((p) => <p key={p} className="mt-6 leading-relaxed text-white/90 sm:text-lg">{p}</p>)}
+      <section className="relative isolate overflow-hidden bg-[linear-gradient(135deg,#07102b,#112766)] py-16 text-white sm:py-24">
+        <div className="absolute inset-0 -z-20 bg-cover bg-center opacity-[0.12] mix-blend-luminosity" style={{ backgroundImage: `url(${a.aesthetic.bg})` }} aria-hidden="true" />
+        <span className="pointer-events-none absolute -left-24 top-10 -z-10 h-80 w-80 rounded-full bg-accent-500/20 blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute -bottom-24 right-0 -z-10 h-96 w-96 rounded-full bg-sky-400/15 blur-3xl" aria-hidden="true" />
+        <span className="pointer-events-none absolute -right-32 top-1/2 -z-10 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border border-white/10" aria-hidden="true" />
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div>
+            <Reveal>
+              <h2 className="font-display text-[2.1rem] font-extrabold leading-[1.08] sm:text-5xl lg:text-6xl">
+                {a.aesthetic.title.split(' ').slice(0, -1).join(' ')} <span className="hero-gold">{a.aesthetic.title.split(' ').slice(-1)}</span>
+              </h2>
+              <span className="mt-6 flex w-fit gap-1.5" aria-hidden="true"><span className="h-1.5 w-20 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-sky-400" /></span>
+            </Reveal>
+            <ol className="mt-9 space-y-5">
+              {a.aesthetic.paras.map((p, i) => (
+                <Reveal as="li" key={p} delay={i * 120} className={`relative flex gap-4 rounded-3xl border border-white/10 p-5 sm:gap-6 sm:p-7 ${i === 0 ? 'bg-white/[0.09] backdrop-blur-sm' : 'bg-white/[0.04]'}`}>
+                  <span className="font-display text-4xl font-extrabold leading-none text-accent-500/80 sm:text-5xl" aria-hidden="true">0{i + 1}</span>
+                  <p className={`min-w-0 leading-relaxed ${i === 0 ? 'text-base font-medium text-white sm:text-lg' : 'text-sm text-white/80 sm:text-base'}`}>{p}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+
+          <Reveal variant="right" className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <span className="absolute -inset-3 rotate-3 rounded-t-[999px] rounded-b-[2rem] bg-gradient-to-br from-accent-500/70 to-sky-400/50 opacity-80 blur-[1px]" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border-[6px] border-white shadow-2xl shadow-black/40">
+              <Img src={a.aesthetic.bg} alt="Aesthetic interior by Bethel Associates" className="aspect-[4/5] w-full object-cover transition duration-1000 hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#07102b]/70 via-transparent to-transparent" aria-hidden="true" />
+            </div>
+            <div className="intro-float absolute -bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-2xl border border-white/30 bg-white/95 py-2.5 pl-2.5 pr-5 text-brand-800 shadow-2xl shadow-black/30 backdrop-blur-md lg:left-4 lg:translate-x-0">
+              <span className="hdr-grad grid h-11 w-11 place-items-center rounded-xl text-white shadow-lg"><Sparkles size={20} aria-hidden="true" /></span>
+              <span className="leading-tight"><span className="block font-display text-sm font-bold">Bethel Associates</span><span className="block text-[0.68rem] font-semibold uppercase tracking-wider text-slate-500">Since 2005</span></span>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -105,18 +131,26 @@ export default function About() {
       <section className="bg-surface py-16 sm:py-24">
         <div className="container-x">
           <SectionHeading as="h2" eyebrow="Why Bethel" title={a.unique.title} />
-          <ul className="mt-12 flex flex-wrap justify-center gap-6">
-            {a.unique.items.map((u, i) => (
-              <Reveal as="li" key={u.title} delay={(i % 3) * 100} className="card-lift group relative w-full overflow-hidden rounded-3xl border border-brand-100 bg-white p-7 shadow-lg sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
+          {(() => {
+            const card = (u, i) => (
+              <div className="card-lift group relative h-full overflow-hidden rounded-3xl border border-brand-100 bg-white p-7 shadow-lg">
                 <span className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-accent-100 transition duration-500 group-hover:scale-[2.4]" aria-hidden="true" />
                 <span className="absolute right-5 top-4 font-display text-5xl font-extrabold text-brand-100 transition group-hover:text-white/70" aria-hidden="true">{`0${i + 1}`}</span>
                 <span className="hdr-grad relative grid h-16 w-16 place-items-center rounded-2xl shadow-lg transition group-hover:rotate-6"><img src={u.icon} alt="" aria-hidden="true" className="h-9 w-9 object-contain brightness-0 invert" /></span>
                 <h3 className="relative mt-5 font-display text-xl font-bold text-brand-800">{u.title}</h3>
                 <p className="relative mt-2 text-sm leading-relaxed text-slate-600">{u.text}</p>
                 <span className="relative mt-5 block h-1 w-10 rounded-full bg-accent-500 transition-all duration-500 group-hover:w-24" aria-hidden="true" />
-              </Reveal>
-            ))}
-          </ul>
+              </div>
+            );
+            return (
+              <MobileMarquee className="mt-10 py-3" items={a.unique.items} duration={36} gap="gap-4 pr-4" itemClass="w-[16rem] [&>div]:h-full" renderItem={card}
+                desktop={(
+                  <ul className="mt-12 flex w-full flex-wrap justify-center gap-6">
+                    {a.unique.items.map((u, i) => <Reveal as="li" key={u.title} delay={(i % 3) * 100} className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] [&>div]:h-full">{card(u, i)}</Reveal>)}
+                  </ul>
+                )} />
+            );
+          })()}
         </div>
       </section>
 

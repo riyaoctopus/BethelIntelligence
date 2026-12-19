@@ -26,7 +26,7 @@ export default function InsightDetail() {
       <Seo title={a.title} description={a.excerpt} />
       <PageBanner title={a.title} subtitle={`${a.category} · ${a.readMins} min read`} crumbs={[{ label: 'Insights', to: '/insights' }, { label: a.category }]} slides={[a.image]} waveColor="#f6f8fc" />
 
-      <section className="relative isolate overflow-hidden bg-surface py-12 sm:py-16">
+      <section className="relative isolate overflow-clip bg-surface py-12 sm:py-16">
         <span className="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
           <article className="min-w-0 space-y-6">

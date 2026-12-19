@@ -64,19 +64,27 @@ export default function Faq() {
               <div className="relative text-center">
                 <p className="inline-flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400"><HelpCircle size={16} aria-hidden="true" />Ask us anything</p>
                 <h2 className="mx-auto mt-2 max-w-[16rem] font-display text-[1.45rem] font-bold leading-tight text-white sm:max-w-none sm:text-4xl">How can we help you today?</h2>
-                <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto mt-5 max-w-xl text-left" />
-                <div className="no-scrollbar -mx-4 mt-4 flex items-center gap-2 overflow-x-auto px-4 text-xs sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:text-sm">
-                  <span className="shrink-0 font-semibold text-white/55">Try:</span>
-                  {['Khata', 'RERA', 'Home loan', 'New launch'].map((t) => (
-                    <button key={t} type="button" onClick={() => setQ(t)} className="shrink-0 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-semibold text-white transition hover:border-accent-400 hover:bg-accent-500">{t}</button>
-                  ))}
+                <div className="relative mx-auto mt-5 max-w-2xl rounded-3xl bg-white p-3 text-left shadow-2xl shadow-black/30 sm:p-5">
+                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
+                    <span className="absolute inset-0 bg-[radial-gradient(90%_120%_at_0%_0%,var(--color-brand-200),transparent_62%),radial-gradient(80%_110%_at_100%_100%,var(--color-brand-300),transparent_60%)] opacity-70" />
+                    <span className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-brand-500/25 blur-2xl" />
+                  </span>
+                  <div className="relative">
+                  <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto max-w-xl text-left" />
+                <div className="no-scrollbar -mx-3 mt-4 flex items-center gap-2 overflow-x-auto px-3 text-xs sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:text-sm">
+                    <span className="shrink-0 font-semibold text-brand-500">Try:</span>
+                    {['Khata', 'RERA', 'Home loan', 'New launch'].map((t) => (
+                      <button key={t} type="button" onClick={() => setQ(t)} className="shrink-0 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-700 transition hover:border-accent-400 hover:bg-accent-500 hover:text-white">{t}</button>
+                    ))}
+                  </div>
+                  </div>
                 </div>
               </div>
             </div>
             <div className="relative mt-3 sm:hidden">
-              <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-expanded={sheet} className="flex w-full items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-bold text-white">
-                <SlidersHorizontal size={16} className="text-accent-400" aria-hidden="true" />
-                <span className="text-white/60">Topic:</span>
+              <button type="button" onClick={() => setSheet(true)} aria-haspopup="dialog" aria-expanded={sheet} className="flex w-full items-center gap-2.5 rounded-full border border-brand-200 bg-brand-50 px-4 py-2.5 text-sm font-bold text-brand-800">
+                <SlidersHorizontal size={16} className="text-accent-500" aria-hidden="true" />
+                <span className="text-brand-500">Topic:</span>
                 <span className="min-w-0 flex-1 truncate text-left">{cat === 'all' ? 'All topics' : (groups.find((g) => g.id === cat) || {}).title}</span>
                 <ChevronDown size={16} aria-hidden="true" />
               </button>

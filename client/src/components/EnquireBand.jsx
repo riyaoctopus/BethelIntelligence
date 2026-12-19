@@ -4,8 +4,8 @@ import Reveal from './Reveal.jsx';
 // Closing "talk to us" band for detail pages: a dark contact card next to the enquiry form.
 export default function EnquireBand({ title, text, tel, phone, wa, extra, points = [], children }) {
   return (
-    <Reveal as="section" id="enquire" className="grid scroll-mt-28 items-stretch gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
-      <div className="relative isolate flex flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-6 text-white shadow-2xl shadow-brand-900/25 sm:p-8">
+    <Reveal as="section" id="enquire" className="grid min-w-0 scroll-mt-28 grid-cols-[minmax(0,1fr)] items-stretch gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+      <div className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[linear-gradient(160deg,#0b1a3d,#16307a)] p-6 text-white shadow-2xl shadow-brand-900/25 sm:p-8">
         <span className="deco-grid pointer-events-none absolute inset-0 -z-10 opacity-30" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-12 -top-12 -z-10 h-48 w-48 rounded-full bg-accent-500/35 blur-3xl" aria-hidden="true" />
         <span className="hdr-grad grid h-12 w-12 place-items-center rounded-2xl text-white shadow-lg"><Sparkles size={22} aria-hidden="true" /></span>
@@ -22,7 +22,7 @@ export default function EnquireBand({ title, text, tel, phone, wa, extra, points
           {extra}
         </div>
       </div>
-      <div className="hdr-grad rounded-[2.25rem] p-[2px] shadow-2xl shadow-brand-900/15 [&>form]:h-full [&>form]:rounded-[2.2rem]">{children}</div>
+      <div className="hdr-grad min-w-0 rounded-[2.25rem] p-[2px] shadow-2xl shadow-brand-900/15 [&>form]:h-full [&>form]:rounded-[2.2rem]">{children}</div>
     </Reveal>
   );
 }

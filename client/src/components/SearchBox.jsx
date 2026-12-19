@@ -11,7 +11,7 @@ function Highlight({ text, term }) {
 
 // Search field with live recommendations.
 // options: [{ label, kind }]  popular: ['text', ...] shown when the field is empty and focused.
-export default function SearchBox({ id, label, value, onChange, placeholder, options = [], popular = [], className = '', onSubmit }) {
+export default function SearchBox({ id, label, value, onChange, placeholder, options = [], popular = [], className = '', onSubmit, variant = 'pill' }) {
   const uid = useId();
   const listId = `${uid}-list`;
   const [open, setOpen] = useState(false);
@@ -49,21 +49,22 @@ export default function SearchBox({ id, label, value, onChange, placeholder, opt
     else if (e.key === 'Escape') setOpen(false);
   };
   const show = open && items.length > 0;
+  const glass = variant === 'glass';
 
   return (
     <div ref={wrap} className={`relative w-full max-w-2xl ${className}`}>
       <label htmlFor={id} className="sr-only">{label}</label>
-      <div className="group flex items-center gap-2 rounded-full bg-white p-1 pl-1.5 shadow-[0_10px_30px_-10px_rgb(11_26_61/0.45)] ring-1 ring-brand-100 transition focus-within:ring-4 focus-within:ring-accent-500/40">
-        <span className="hdr-grad grid h-8 w-8 shrink-0 place-items-center rounded-full text-white shadow-md" aria-hidden="true"><Search size={15} /></span>
+      <div className={glass ? 'group flex items-center gap-1 rounded-2xl border border-white/25 border-b-2 border-b-accent-500 bg-white/10 p-1.5 pl-4 backdrop-blur-md transition focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-accent-400/60' : 'group flex items-center gap-2 rounded-full bg-white p-1 pl-1.5 shadow-[0_10px_30px_-10px_rgb(11_26_61/0.45)] ring-1 ring-brand-100 transition focus-within:ring-4 focus-within:ring-accent-500/40'}>
+        {glass ? <Search size={20} className="mr-2 shrink-0 text-accent-400" aria-hidden="true" /> : <span className="hdr-grad grid h-8 w-8 shrink-0 place-items-center rounded-full text-white shadow-md" aria-hidden="true"><Search size={15} /></span>}
         <input
           id={id} type="text" role="combobox" aria-expanded={show} aria-controls={listId} aria-autocomplete="list" aria-activedescendant={active >= 0 ? `${listId}-${active}` : undefined}
           autoComplete="off" spellCheck="false" value={value} placeholder={placeholder}
           onChange={(e) => { onChange(e.target.value); setOpen(true); }}
           onFocus={() => setOpen(true)} onKeyDown={onKey}
-          className="min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] font-medium text-brand-900 sm:py-1 sm:text-sm placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+          className={`min-w-0 flex-1 bg-transparent py-2 text-[0.95rem] font-medium sm:py-1 sm:text-sm placeholder:font-normal focus:outline-none ${glass ? 'text-white placeholder:text-white/50 sm:text-base' : 'text-brand-900 placeholder:text-slate-400'}`}
         />
-        {value && <button type="button" aria-label="Clear search" onClick={() => { onChange(''); setOpen(true); document.getElementById(id)?.focus(); }} className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-brand-700"><X size={16} /></button>}
-        <button type="button" onClick={() => { setOpen(false); onSubmit?.(value); }} className="hdr-grad hidden shrink-0 rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-md transition hover:brightness-110 sm:block">Search</button>
+        {value && <button type="button" aria-label="Clear search" onClick={() => { onChange(''); setOpen(true); document.getElementById(id)?.focus(); }} className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition ${glass ? 'text-white/60 hover:bg-white/15 hover:text-white' : 'text-slate-400 hover:bg-slate-100 hover:text-brand-700'}`}><X size={16} /></button>}
+        <button type="button" onClick={() => { setOpen(false); onSubmit?.(value); }} className={glass ? 'shrink-0 rounded-xl bg-accent-500 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg transition hover:bg-accent-400 sm:px-6' : 'hdr-grad hidden shrink-0 rounded-full px-5 py-2 text-xs font-extrabold uppercase tracking-wide text-white shadow-md transition hover:brightness-110 sm:block'}>{glass ? 'Find guides' : 'Search'}</button>
       </div>
 
       {show && (

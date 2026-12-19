@@ -9,9 +9,10 @@ import RevealText from '../components/RevealText.jsx';
 import CountUp from '../components/CountUp.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import LoanBand from '../components/LoanBand.jsx';
-import FlipCards from '../components/FlipCards.jsx';
+import PolaroidPair from '../components/PolaroidPair.jsx';
 import GableMosaic from '../components/GableMosaic.jsx';
 import Img from '../components/Img.jsx';
+import MobileMarquee from '../components/MobileMarquee.jsx';
 import NewLaunchCard from '../components/NewLaunchCard.jsx';
 import GableCard from '../components/GableCard.jsx';
 import HomeGuides from '../components/HomeGuides.jsx';
@@ -166,16 +167,16 @@ function Dream({ d }) {
             <Link to={d.cta.to} className="btn-accent mt-8">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
 
-          <FlipCards d={d} />
+          <PolaroidPair d={d} />
         </div>
 
         {/* stats band */}
-        <ul className="relative mt-16 grid overflow-hidden rounded-3xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 shadow-2xl shadow-brand-900/30 sm:grid-cols-3">
+        <ul className="relative mt-16 grid grid-cols-3 overflow-hidden rounded-3xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 shadow-2xl shadow-brand-900/30">
           <span className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-accent-500/25 blur-2xl" aria-hidden="true" />
           {d.stats.map((s, i) => (
-            <Reveal as="li" key={s.label} delay={i * 120} className="relative flex items-center gap-4 px-6 py-6 sm:justify-center sm:border-l sm:border-white/10 sm:first:border-l-0">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white shadow-lg"><img src={s.icon} alt="" aria-hidden="true" className="h-9 w-9 object-contain" /></span>
-              <div><p className="font-display text-3xl font-extrabold text-white sm:text-4xl"><CountUp value={s.value} /></p><p className="text-xs font-semibold uppercase tracking-wider text-accent-400">{s.label}</p></div>
+            <Reveal as="li" key={s.label} delay={i * 120} className="relative flex flex-col items-center gap-2 border-l border-white/10 px-1.5 py-5 text-center first:border-l-0 sm:flex-row sm:justify-center sm:gap-4 sm:px-6 sm:py-6 sm:text-left">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white shadow-lg sm:h-14 sm:w-14 sm:rounded-2xl"><img src={s.icon} alt="" aria-hidden="true" className="h-7 w-7 object-contain sm:h-9 sm:w-9" /></span>
+              <div className="min-w-0"><p className="font-display text-2xl font-extrabold text-white sm:text-4xl"><CountUp value={s.value} /></p><p className="text-[0.58rem] font-semibold uppercase leading-tight tracking-wider text-accent-400 sm:text-xs">{s.label}</p></div>
             </Reveal>
           ))}
         </ul>
@@ -344,32 +345,38 @@ function Services({ main, loans, services, details = [], title, loanLine }) {
         <SectionHeading eyebrow="What we do" title={title} text="Our main services, each with its own page. Pick one to see the details." />
 
         {/* main services: side-by-side panels, the hovered one widens */}
-        <ul className="svc-row mt-12 space-y-4 lg:space-y-0">
-          {main.map((m, i) => {
+        {(() => {
+          const card = (m, i) => {
             const Icon = serviceIcons[m.icon] || Building2;
             return (
-              <Reveal as="li" key={m.slug} delay={i * 90}>
-                <Link to={m.to} className="group relative block min-h-[12rem] overflow-hidden rounded-3xl shadow-xl shadow-brand-900/20 lg:h-full lg:min-h-0">
-                  <Img src={m.image} alt={m.title} className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
-                  <span className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/55 lg:bg-gradient-to-t lg:from-brand-900/95 lg:via-brand-900/45 lg:to-brand-900/5" aria-hidden="true" />
-                  <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-50 bg-accent-500 transition duration-500 group-hover:scale-x-100 max-lg:inset-y-0 max-lg:left-0 max-lg:h-auto max-lg:w-1.5" aria-hidden="true" />
-                  <span className="relative flex h-full flex-col p-5 text-white sm:px-8 sm:py-6 lg:justify-end lg:p-6">
-                    <span className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
-                      <span className="font-display text-3xl font-extrabold text-white/30 transition group-hover:text-accent-400 lg:absolute lg:left-6 lg:top-5">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-brand-700 shadow-lg transition duration-500 group-hover:rotate-6 group-hover:bg-accent-500 group-hover:text-white"><Icon size={22} aria-hidden="true" /></span>
-                      <span className="flex-1 font-display text-xl font-bold sm:text-2xl lg:flex-none lg:text-xl">{m.title}</span>
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/40 transition duration-500 group-hover:rotate-[-45deg] group-hover:border-accent-500 group-hover:bg-accent-500 lg:absolute lg:right-5 lg:top-5"><ArrowRight size={18} aria-hidden="true" /></span>
-                    </span>
-                    <span className="svc-detail mt-5 block max-w-xl lg:mt-3">
-                      <span className="line-clamp-3 block text-sm leading-relaxed text-white/90 sm:text-base lg:text-sm">{m.text}</span>
-                      <span className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-accent-400">View details <ArrowRight size={14} className="transition group-hover:translate-x-1.5" aria-hidden="true" /></span>
-                    </span>
+              <Link to={m.to} className="group relative block min-h-[12rem] overflow-hidden rounded-3xl shadow-xl shadow-brand-900/20 max-md:h-full lg:h-full lg:min-h-0">
+                <Img src={m.image} alt={m.title} className="absolute inset-0 h-full w-full object-cover transition duration-1000 group-hover:scale-105" />
+                <span className="absolute inset-0 bg-gradient-to-r from-brand-900/95 via-brand-900/80 to-brand-900/55 lg:bg-gradient-to-t lg:from-brand-900/95 lg:via-brand-900/45 lg:to-brand-900/5" aria-hidden="true" />
+                <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-50 bg-accent-500 transition duration-500 group-hover:scale-x-100 max-lg:inset-y-0 max-lg:left-0 max-lg:h-auto max-lg:w-1.5" aria-hidden="true" />
+                <span className="relative flex h-full flex-col p-5 text-white sm:px-8 sm:py-6 lg:justify-end lg:p-6">
+                  <span className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
+                    <span className="font-display text-3xl font-extrabold text-white/30 transition group-hover:text-accent-400 lg:absolute lg:left-6 lg:top-5">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-brand-700 shadow-lg transition duration-500 group-hover:rotate-6 group-hover:bg-accent-500 group-hover:text-white"><Icon size={22} aria-hidden="true" /></span>
+                    <span className="flex-1 font-display text-xl font-bold sm:text-2xl lg:flex-none lg:text-xl">{m.title}</span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/40 transition duration-500 group-hover:rotate-[-45deg] group-hover:border-accent-500 group-hover:bg-accent-500 lg:absolute lg:right-5 lg:top-5"><ArrowRight size={18} aria-hidden="true" /></span>
                   </span>
-                </Link>
-              </Reveal>
+                  <span className="svc-detail mt-5 block max-w-xl lg:mt-3">
+                    <span className="line-clamp-3 block text-sm leading-relaxed text-white/90 sm:text-base lg:text-sm">{m.text}</span>
+                    <span className="mt-4 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-accent-400">View details <ArrowRight size={14} className="transition group-hover:translate-x-1.5" aria-hidden="true" /></span>
+                  </span>
+                </span>
+              </Link>
             );
-          })}
-        </ul>
+          };
+          return (
+            <MobileMarquee manual className="mt-10" items={main} duration={34} gap="gap-4 pr-4" itemClass="w-[17.5rem]" renderItem={card}
+              desktop={(
+                <ul className="svc-row mt-12 w-full space-y-4 lg:space-y-0">
+                  {main.map((m, i) => <Reveal as="li" key={m.slug} delay={i * 90}>{card(m, i)}</Reveal>)}
+                </ul>
+              )} />
+          );
+        })()}
 
         {/* home loans & partners */}
         <Reveal className="mt-8"><LoanBand loans={loans} loanLine={loanLine} /></Reveal>
@@ -379,29 +386,35 @@ function Services({ main, loans, services, details = [], title, loanLine }) {
           <p className="eyebrow justify-center after:h-0.5 after:w-8 after:bg-accent-500">More services</p>
           <h3 className="mt-3 font-display text-2xl font-bold text-brand-800 sm:text-3xl">Everything else we offer</h3>
         </Reveal>
-        <ul className="mt-10 flex flex-wrap justify-center gap-5">
-          {more.map((s, i) => {
+        {(() => {
+          const card = (s) => {
             const Icon = serviceIcons[s.icon] || Building2;
             const img = details.find((d) => d.title === s.title)?.images?.[0];
             return (
-              <Reveal as="li" key={s.title} delay={(i % 3) * 90} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)]">
-                <Link to="/clients" className="card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-lg">
-                  <span className="relative block aspect-[16/9] overflow-hidden bg-brand-50">
-                    {img && <Img src={img} alt={s.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />}
-                    <span className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-brand-900/10 to-transparent" aria-hidden="true" />
-                    <span className="absolute bottom-3 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-accent-500 text-white shadow-lg transition duration-500 group-hover:rotate-6"><Icon size={22} aria-hidden="true" /></span>
-                  </span>
-                  <span className="flex flex-1 flex-col p-6">
-                    <span className="font-display text-xl font-bold text-brand-800 transition group-hover:text-accent-600">{s.title}</span>
-                    <span className="mt-2 block h-0.5 w-10 rounded bg-accent-500 transition-all duration-500 group-hover:w-20" aria-hidden="true" />
-                    <span className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{s.text}</span>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold uppercase tracking-wide text-brand-600 transition group-hover:text-accent-600">Know more <ArrowRight size={15} className="transition group-hover:translate-x-1.5" aria-hidden="true" /></span>
-                  </span>
-                </Link>
-              </Reveal>
+              <Link to="/clients" className="card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border border-brand-100 bg-white shadow-lg">
+                <span className="relative block aspect-[16/9] overflow-hidden bg-brand-50">
+                  {img && <Img src={img} alt={s.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />}
+                  <span className="absolute inset-0 bg-gradient-to-t from-brand-900/70 via-brand-900/10 to-transparent" aria-hidden="true" />
+                  <span className="absolute bottom-3 left-4 grid h-12 w-12 place-items-center rounded-2xl bg-accent-500 text-white shadow-lg transition duration-500 group-hover:rotate-6"><Icon size={22} aria-hidden="true" /></span>
+                </span>
+                <span className="flex flex-1 flex-col p-6">
+                  <span className="font-display text-xl font-bold text-brand-800 transition group-hover:text-accent-600">{s.title}</span>
+                  <span className="mt-2 block h-0.5 w-10 rounded bg-accent-500 transition-all duration-500 group-hover:w-20" aria-hidden="true" />
+                  <span className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">{s.text}</span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold uppercase tracking-wide text-brand-600 transition group-hover:text-accent-600">Know more <ArrowRight size={15} className="transition group-hover:translate-x-1.5" aria-hidden="true" /></span>
+                </span>
+              </Link>
             );
-          })}
-        </ul>
+          };
+          return (
+            <MobileMarquee manual className="mt-8 py-3" items={more} duration={40} gap="gap-4 pr-4" itemClass="w-[16.5rem]" renderItem={card}
+              desktop={(
+                <ul className="mt-10 flex w-full flex-wrap justify-center gap-5">
+                  {more.map((s, i) => <Reveal as="li" key={s.title} delay={(i % 3) * 90} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)]">{card(s)}</Reveal>)}
+                </ul>
+              )} />
+          );
+        })()}
         <Reveal className="mt-10 text-center"><Link to="/clients" className="btn-outline-dark">View all services <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>

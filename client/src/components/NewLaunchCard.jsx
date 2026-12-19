@@ -47,7 +47,7 @@ export default function NewLaunchCard({ property: p, index = 0 }) {
                 <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/55">{p.price ? p.priceLabel || 'Starting from' : 'Price'}</p>
                 <p className="truncate font-display text-xl font-extrabold text-accent-400 sm:text-2xl">{p.price ? formatPrice(p.price) : 'On request'}</p>
               </div>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br sm:h-11 sm:w-11 from-accent-500 to-accent-600 shadow-lg shadow-accent-600/40 transition duration-500 group-hover:scale-110 group-hover:-rotate-45" aria-hidden="true"><ArrowRight size={18} /></span>
+              <Link to={to} aria-label={`View ${p.name}`} className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-br sm:h-11 sm:w-11 from-accent-500 to-accent-600 shadow-lg shadow-accent-600/40 transition duration-500 group-hover:scale-110 group-hover:-rotate-45"><ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
           </div>
         </div>

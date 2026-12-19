@@ -10,6 +10,7 @@ import PostCard from '../components/PostCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Img from '../components/Img.jsx';
 import Seo from '../components/Seo.jsx';
+import PostBody from '../components/PostBody.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import Lightbox from '../components/Lightbox.jsx';
 import { ICONS } from '../components/GableCard.jsx';
@@ -57,10 +58,10 @@ function PostSlider({ slides }) {
 
 function Panel({ icon: Icon, title, count, children, className = '' }) {
   return (
-    <Reveal className={`rounded-[1.75rem] border border-brand-100 bg-white p-5 shadow-xl shadow-brand-900/5 sm:p-8 ${className}`}>
-      <div className="mb-5 flex items-center gap-3">
-        <span className="hdr-grad grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-white shadow-md"><Icon size={20} aria-hidden="true" /></span>
-        <h2 className="font-display text-xl font-bold text-brand-800 sm:text-2xl">{title}</h2>
+    <Reveal className={`rounded-3xl border border-brand-100 bg-white p-4 shadow-lg shadow-brand-900/5 sm:p-6 ${className}`}>
+      <div className="mb-4 flex items-center gap-3">
+        <span className="hdr-grad grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-md"><Icon size={18} aria-hidden="true" /></span>
+        <h2 className="font-display text-lg font-bold text-brand-800 sm:text-xl">{title}</h2>
         {count != null && <span className="rounded-full bg-accent-50 px-3 py-1 text-xs font-extrabold text-accent-700 ring-1 ring-accent-500/30">{count}</span>}
         <span className="ml-1 hidden h-px flex-1 bg-gradient-to-r from-brand-100 to-transparent sm:block" aria-hidden="true" />
       </div>
@@ -101,23 +102,22 @@ export default function PostDetail({ section }) {
     { icon: 'date', label: 'Listed on', value: formatDate(post.date) },
   ].filter(Boolean).slice(0, 6);
   const IconFor = (k) => (k === 'place' ? MapPin : ICONS[k] || Home);
-  const thumbs = photos.slice(1, 5);
 
   return (
     <>
       <Seo title={post.title} description={post.summary} />
       <PageBanner title={post.title} crumbs={[{ label: sectionLabel, to: base }, { label: post.title }]} slides={[post.image]} waveColor="#f6f8fc" />
-      <section className="relative isolate overflow-clip bg-surface py-12 sm:py-16">
+      <section className="relative isolate overflow-clip bg-surface py-8 sm:py-12">
         <span className="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-24 top-[40rem] -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
-        <div className="container-x min-w-0 space-y-8 lg:space-y-10">
-          <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="container-x min-w-0 space-y-6 lg:space-y-8">
+          <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-8">
             {/* showcase */}
             <Reveal className="min-w-0 lg:flex lg:flex-col">
               {post.slides ? <PostSlider slides={post.slides} /> : (
-                <div className="relative lg:flex-1">
-                  <span className="pointer-events-none absolute -inset-2 -rotate-1 rounded-[2rem] bg-gradient-to-br from-accent-500 to-brand-600 opacity-90 sm:-inset-3" aria-hidden="true" />
-                  <button type="button" onClick={() => setOpen(0)} aria-label="Open photo viewer" className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[1.75rem] bg-brand-900 shadow-2xl lg:aspect-auto lg:h-full lg:min-h-[20rem]">
+                <div className="relative">
+                  <span className="pointer-events-none absolute -inset-1.5 -rotate-1 rounded-[1.9rem] bg-gradient-to-br from-accent-500 to-brand-600 opacity-90" aria-hidden="true" />
+                  <button type="button" onClick={() => setOpen(0)} aria-label="Open photo viewer" className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[1.6rem] bg-brand-900 shadow-2xl sm:aspect-[16/10] lg:aspect-[5/4]">
                     <Img src={post.image} alt={post.title} eager className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute inset-0 bg-gradient-to-t from-brand-900/55 via-transparent to-transparent" aria-hidden="true" />
                     {post.categories[0] && <span className="hdr-grad absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-lg"><MapPin size={13} aria-hidden="true" />{post.categories[0].name}</span>}
@@ -125,46 +125,30 @@ export default function PostDetail({ section }) {
                   </button>
                 </div>
               )}
-              {!post.slides && thumbs.length > 0 && (
-                <ul className="mt-5 grid grid-cols-4 gap-3 sm:mt-6 sm:gap-4">
-                  {thumbs.map((p, k) => {
-                    const last = k === thumbs.length - 1 && photos.length > 5;
-                    return (
-                      <li key={p.src}>
-                        <button type="button" onClick={() => setOpen(k + 1)} aria-label={`Open photo ${k + 2}`} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-50 shadow-md ring-2 ring-white transition hover:-translate-y-1 hover:ring-accent-400">
-                          <Img src={p.src} alt={p.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                          {last && <span className="absolute inset-0 grid place-items-center bg-brand-900/65 text-lg font-extrabold text-white">+{photos.length - 5}</span>}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
             </Reveal>
 
             {/* title + key details */}
-            <Reveal className="flex min-w-0 flex-col rounded-[1.75rem] border border-brand-100 bg-white p-5 shadow-xl shadow-brand-900/5 sm:p-8">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <Reveal className="flex min-w-0 flex-col rounded-3xl border border-brand-100 bg-white p-4 shadow-lg shadow-brand-900/5 sm:p-6 lg:self-stretch">
+              <div className="flex flex-wrap items-center gap-2">
                 {post.categories.map((c) => (
                   <Link key={c.slug} to={`/category/${c.slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-accent-700 ring-1 ring-accent-500/30 transition hover:bg-accent-500 hover:text-white"><MapPin size={12} aria-hidden="true" />{c.name}</Link>
                 ))}
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-700"><Calendar size={12} aria-hidden="true" />{formatDate(post.date)}</span>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"><ShieldCheck size={14} className="text-accent-500" aria-hidden="true" />By Bethel Associates</span>
+                <span className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500"><ShieldCheck size={14} className="text-accent-500" aria-hidden="true" />By Bethel Associates</span>
               </div>
-              <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-brand-800 sm:text-4xl">{post.title}</h2>
-              <span className="mt-4 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-16 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-brand-600" /></span>
-              <dl className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <h2 className="mt-4 font-display text-xl font-bold leading-snug text-brand-800 sm:text-2xl">{post.title}</h2>
+              <span className="mt-3 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-12 rounded-full bg-accent-500" /><span className="h-1.5 w-5 rounded-full bg-brand-600" /></span>
+              <dl className="mt-5 grid grid-cols-2 gap-2.5">
                 {details.map((f) => {
                   const Icon = IconFor(f.icon);
                   return (
-                    <div key={f.label} className="flex min-w-0 items-center gap-3 rounded-2xl border border-brand-100 border-l-4 border-l-accent-500 bg-brand-50/60 p-3.5">
-                      <span className="hdr-grad grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white shadow-md"><Icon size={19} aria-hidden="true" /></span>
-                      <span className="min-w-0 leading-tight"><dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt><dd className="mt-0.5 break-words text-sm font-bold text-brand-800 sm:text-base">{f.value}</dd></span>
+                    <div key={f.label} className="flex min-w-0 items-center gap-3 rounded-2xl border border-brand-100 border-l-4 border-l-accent-500 bg-brand-50/60 p-2.5 sm:p-3">
+                      <span className="hdr-grad grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white shadow-md sm:h-10 sm:w-10"><Icon size={17} aria-hidden="true" /></span>
+                      <span className="min-w-0 leading-tight"><dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt><dd className="mt-0.5 break-words text-[0.82rem] font-bold text-brand-800 sm:text-sm">{f.value}</dd></span>
                     </div>
                   );
                 })}
               </dl>
-              <div className="mt-auto grid gap-3 pt-7 sm:grid-cols-2">
+              <div className="mt-auto grid gap-2.5 pt-5 sm:grid-cols-2">
                 <a href={`tel:${site.tel}`} className="btn-accent"><Phone size={16} aria-hidden="true" />Call {site.phone}</a>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#25d366] text-white hover:bg-[#1ebe5b]"><MessageCircle size={16} aria-hidden="true" />WhatsApp us</a>
               </div>
@@ -174,7 +158,7 @@ export default function PostDetail({ section }) {
             {/* description */}
             {parts.body.trim() && (
               <Panel icon={FileText} title={isProject ? 'Project overview' : 'About this property'}>
-                <div className="prose-post" dangerouslySetInnerHTML={{ __html: parts.body }} />
+                <PostBody html={parts.body} label="Contact us for a site visit" />
                 {post.cta && (
                   <a href={post.cta.href} target="_blank" rel="noopener noreferrer" className="btn-accent mt-4">
                     {isPdf ? <FileDown size={18} aria-hidden="true" /> : <ExternalLink size={18} aria-hidden="true" />}
@@ -187,7 +171,7 @@ export default function PostDetail({ section }) {
             {/* videos */}
             {parts.videos.length > 0 && (
               <Panel icon={Play} title="Videos" count={parts.videos.length}>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
                   {parts.videos.map((v) => <video key={v} src={v} controls preload="metadata" playsInline className="aspect-video w-full rounded-2xl bg-black shadow-lg" />)}
                 </div>
               </Panel>
@@ -196,10 +180,10 @@ export default function PostDetail({ section }) {
             {/* all photos */}
             {photos.length > 1 && (
               <Panel icon={Images} title="Photo gallery" count={photos.length}>
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+                <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
                   {photos.map((p, k) => (
-                    <li key={p.src} className={k === 0 ? 'col-span-2 sm:row-span-2' : ''}>
-                      <button type="button" onClick={() => setOpen(k)} aria-label={`Open photo ${k + 1}`} className={`group relative block w-full overflow-hidden rounded-2xl bg-brand-50 shadow-md ${k === 0 ? 'aspect-[4/3] sm:aspect-auto sm:h-full' : 'aspect-[4/3]'}`}>
+                    <li key={p.src}>
+                      <button type="button" onClick={() => setOpen(k)} aria-label={`Open photo ${k + 1}`} className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-brand-50 shadow-md">
                         <Img src={p.src} alt={p.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                         <span className="absolute inset-0 grid place-items-center bg-brand-900/0 text-white opacity-0 transition duration-300 group-hover:bg-brand-900/45 group-hover:opacity-100"><ZoomIn size={28} aria-hidden="true" /></span>
                       </button>
@@ -209,7 +193,7 @@ export default function PostDetail({ section }) {
               </Panel>
             )}
 
-            <Link to={base} className="inline-flex items-center gap-2 font-bold text-brand-600 hover:text-accent-600"><ArrowLeft size={18} aria-hidden="true" />Back to {sectionLabel}</Link>
+            <Link to={base} className="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-4 py-2 text-sm font-bold text-brand-700 shadow-sm transition hover:border-accent-500 hover:text-accent-600"><ArrowLeft size={16} aria-hidden="true" />Back to {sectionLabel}</Link>
 
           <EnquireBand title={`Interested in this ${noun}?`} text="Talk to our team for site visits, pricing and documentation support." tel={site.tel} phone={site.phone} wa={wa} points={['Site visit assistance', 'Pricing and documentation support', 'Home loan guidance']}>
             <ContactForm variant="property" subject={post.title} source={post.title} />

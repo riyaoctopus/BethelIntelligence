@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, Landmark, ShieldCheck } from 'lucide-react';
 import Img from './Img.jsx';
+import MobileMarquee from './MobileMarquee.jsx';
 
 const FALLBACK = { 'LIFE INSURANCE': ShieldCheck, 'LIC FINANCIAL ADVISOR': BadgeCheck };
 const rateOf = (loans) => {
@@ -41,14 +42,20 @@ export default function LoanBand({ loans, loanLine }) {
         <div>
           <Eyebrow>{loans.title}</Eyebrow>
           <h3 className="mt-3 font-display text-2xl font-bold leading-snug sm:text-3xl">{loanLine}</h3>
-          <ul className="mt-6 grid grid-cols-2 gap-2.5">
-            {loans.items.map((l) => (
-              <li key={l.title}><Link to="/home-loans" className="grid h-12 place-items-center overflow-hidden rounded-xl bg-white px-4 py-2 shadow-md transition hover:-translate-y-0.5 sm:h-14">{l.logo ? <Img src={l.logo} alt={l.title} className="max-h-7 max-w-[68%] object-contain sm:max-h-8" /> : <Mark l={l} size={16} />}</Link></li>
-            ))}
-          </ul>
+          <div className="mt-6">
+            <MobileMarquee items={loans.items} duration={22} gap="gap-2.5 pr-2.5" itemClass="w-36"
+              renderItem={(l) => <Link to="/home-loans" aria-label={l.title} className="grid h-12 place-items-center overflow-hidden rounded-xl bg-white px-4 py-2 shadow-md">{l.logo ? <Img src={l.logo} alt={l.title} className="max-h-7 max-w-[75%] object-contain" /> : <Mark l={l} size={16} />}</Link>}
+              desktop={(
+                <ul className="grid w-full grid-cols-2 gap-2.5">
+                  {loans.items.map((l) => (
+                    <li key={l.title}><Link to="/home-loans" className="grid h-12 place-items-center overflow-hidden rounded-xl bg-white px-4 py-2 shadow-md transition hover:-translate-y-0.5 sm:h-14">{l.logo ? <Img src={l.logo} alt={l.title} className="max-h-7 max-w-[68%] object-contain sm:max-h-8" /> : <Mark l={l} size={16} />}</Link></li>
+                  ))}
+                </ul>
+              )} />
+          </div>
           <Cta className="mt-6" />
         </div>
-        <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md sm:p-6">
+        <div className="hidden rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md md:block sm:p-6">
           <p className="font-display text-lg font-bold">Estimate your monthly EMI</p>
           <div className="mt-4 grid items-center gap-5 sm:grid-cols-[auto_1fr]">
             <div className="relative mx-auto h-36 w-36">

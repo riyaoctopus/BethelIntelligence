@@ -54,7 +54,7 @@ export default function Insights() {
             <div className="relative grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400">Search the guides</p>
-                <SearchBox id="insight-search" label="Search guides" value={q} onChange={setQ} placeholder="e.g. khata, home loan, payment plan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Payment plan', 'UPS']} className="relative mt-3 max-w-none" />
+                <SearchBox variant="glass" id="insight-search" label="Search guides" value={q} onChange={setQ} placeholder="e.g. khata, home loan, payment plan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Payment plan', 'UPS']} className="relative mt-3 max-w-none" />
               </div>
               <div className="lg:border-l lg:border-white/15 lg:pl-10">
                 <p className="text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-white/55">Popular searches</p>

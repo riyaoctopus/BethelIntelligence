@@ -13,7 +13,7 @@ export default function PageBanner({ title, subtitle, crumbs = [], slides = [], 
   }, [slides.length]);
 
   return (
-    <section className="relative isolate overflow-hidden bg-brand-900">
+    <section className="relative isolate -mb-px overflow-hidden bg-brand-900">
       {slides.map((src, n) => (
         <img
           key={src}
@@ -50,7 +50,7 @@ export default function PageBanner({ title, subtitle, crumbs = [], slides = [], 
         <span className="mt-6 flex animate-fade-up items-center gap-1.5 [animation-delay:320ms]"><span className="h-1.5 w-20 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-sky-400" /><span className="h-1.5 w-2 rounded-full bg-white/60" /></span>
       </div>
 
-      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[-1px] h-8 w-full sm:h-12" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-[-2px] h-8 w-full sm:h-12" aria-hidden="true">
         <path d="M0 38 C 220 4 460 62 720 32 S 1180 4 1440 34 L1440 60 L0 60 Z" fill={waveColor} />
       </svg>
     </section>
