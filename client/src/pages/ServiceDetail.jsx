@@ -7,6 +7,8 @@ import SectionHeading from '../components/SectionHeading.jsx';
 import Img from '../components/Img.jsx';
 import Seo from '../components/Seo.jsx';
 import ContactForm from '../components/ContactForm.jsx';
+import ConstructionGuide from '../components/ConstructionGuide.jsx';
+import RccStructure from '../components/RccStructure.jsx';
 import { serviceIcons } from './Home.jsx';
 
 // One page per main service (Constructions, Interior Designing). Content comes from servicesPage.details.
@@ -47,6 +49,7 @@ export default function ServiceDetail({ title }) {
         </div>
       </section>
 
+      {title === 'Constructions' ? <RccStructure title={d.box.title} name={d.box.lines[0]} /> : (
       <section className="relative isolate overflow-hidden bg-[linear-gradient(160deg,#f6f8fc,#e8eefb)] py-16 sm:py-24">
         <div className="container-x">
           <SectionHeading eyebrow="Specifications" title={d.box.title} />
@@ -60,6 +63,9 @@ export default function ServiceDetail({ title }) {
           </ul>
         </div>
       </section>
+      )}
+
+      {title === 'Constructions' && <ConstructionGuide />}
 
       <section className="py-16 sm:py-20">
         <div className="container-x">

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { content, projects, newLaunches, properties, faq, insights } from './data.js';
+import { content, projects, newLaunches, properties, faq, insights, resale } from './data.js';
 
 // Public address of the site. Set SITE_URL in the server environment when the domain is known.
 export const SITE_URL = (process.env.SITE_URL || 'https://bethelhomes.in').replace(/\/+$/, '');
@@ -18,6 +18,7 @@ const STATIC = {
   '/property': { title: `Property for Sale in Bangalore | ${NAME}`, description: 'Browse plots, houses, villas and apartments for sale in Bangalore with Bethel Associates, Kammanahalli.' },
   '/our-projects': { title: `Our Projects | ${NAME}`, description: 'Explore the projects we represent in Bangalore, including Lodha, Godrej, Arvind and Brigade developments.' },
   '/new-launch-properties': { title: `New Launch Properties in Bangalore | ${NAME}`, description: 'Latest new launch apartments, villas and plots across Bengaluru, with prices, configurations, possession dates and RERA details.' },
+  '/resale-properties': { title: `Resale Properties in Bangalore | ${NAME}`, description: 'Resale apartments, villas and plots in Bangalore with photos, price and size. Search by locality, budget and BHK.' },
   '/faq': { title: `FAQ – Property, Home Loan & Service Questions | ${NAME}`, description: 'Answers to common questions about buying plots, apartments and villas in Bangalore, khata, RERA, home loans, new launches and our services.' },
   '/insights': { title: `Insights – Real Estate Guides for Bangalore Buyers | ${NAME}`, description: 'Practical guides on khata, RERA, documents to verify, home loans, plots versus apartments, new launches and power backup from Bethel Associates.' },
   '/clients': { title: `Our Services | ${NAME}`, description: 'Home loans, UPS and batteries, constructions, interior designing and more real estate services under one roof from Bethel Associates.' },
@@ -39,6 +40,10 @@ export function metaFor(pathname) {
   if ((m = p.match(/^\/property\/([^/]+)$/)) || (m = p.match(/^\/our-projects\/([^/]+)$/))) {
     const post = properties.find((x) => x.slug === m[1]);
     if (post) return { title: `${post.title} | ${NAME}`, description: clip(post.summary || post.title), image: post.image, path: p };
+  }
+  if ((m = p.match(/^\/resale-properties\/([^/]+)$/))) {
+    const r = resale.items.find((x) => x.slug === m[1]);
+    if (r) return { title: `${r.title} – Resale in ${r.locality} | ${NAME}`, description: clip(`${r.title} for sale in ${r.locality}, ${r.priceLabel}.`), image: r.photos[0] ? `${resale.imageBase}${r.id}?attachment_id=${r.photos[0]}` : undefined, path: p };
   }
   if ((m = p.match(/^\/insights\/([^/]+)$/))) {
     const a = insights.find((x) => x.slug === m[1]);
@@ -110,7 +115,7 @@ export function renderPage(meta) {
     `<script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`,
     m.path === '/faq' ? `<script type="application/ld+json">${JSON.stringify(faqLd()).replace(/</g, '\\u003c')}</script>` : '',
   ].filter(Boolean).join('\n    ');
-  const nav = [['/', 'Home'], ['/about-us', 'About Us'], ['/property', 'Property'], ['/new-launch-properties', 'New Launch Properties'], ['/our-projects', 'Our Projects'], ['/clients', 'Services'], ['/insights', 'Insights'], ['/faq', 'FAQ'], ['/contact-us', 'Contact Us']]
+  const nav = [['/', 'Home'], ['/about-us', 'About Us'], ['/property', 'Property'], ['/new-launch-properties', 'New Launch Properties'], ['/resale-properties', 'Resale Properties'], ['/our-projects', 'Our Projects'], ['/clients', 'Services'], ['/insights', 'Insights'], ['/faq', 'FAQ'], ['/contact-us', 'Contact Us']]
     .map(([h, t]) => `<a href="${h}">${t}</a>`).join(' ');
   const noscript = `<noscript><h1>${esc(NAME)} – A Home Changes Everything</h1><p>${esc(DEFAULT_DESC)}</p><nav>${nav}</nav></noscript>`;
   return template
@@ -131,6 +136,7 @@ export function sitemapXml() {
   for (const a of insights) add('/insights/' + a.slug, undefined, '0.6');
   for (const p of projectList) add('/' + p.slug, undefined, '0.7');
   for (const n of newLaunches) add('/new-launch-properties/' + n.slug, undefined, '0.7');
+  for (const r of resale.items) if (!r.sold) add('/resale-properties/' + r.slug, r.updatedAt || undefined, '0.6');
   for (const p of properties) add((p.types || [p.type]).includes('project') && !(p.types || []).includes('property') ? '/our-projects/' + p.slug : '/property/' + p.slug, p.date ? String(p.date).slice(0, 10) : undefined, '0.6');
   const body = [...urls].map(([loc, v]) => `  <url><loc>${esc(SITE_URL + loc)}</loc>${v.lastmod ? `<lastmod>${v.lastmod}</lastmod>` : ''}<priority>${v.priority}</priority></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;

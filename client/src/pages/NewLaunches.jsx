@@ -97,8 +97,8 @@ export default function NewLaunches() {
         <span className="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
         <span className="pointer-events-none absolute -right-24 top-96 -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
-          <div className="relative z-40 mb-8 rounded-[1rem] rounded-br-[4rem] rounded-tl-[4rem] bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-5 shadow-2xl shadow-brand-900/30 sm:p-8">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden="true">
+          <div className="relative z-40 mb-8 rounded-3xl bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] p-4 shadow-2xl shadow-brand-900/30 sm:rounded-[1rem] sm:rounded-br-[4rem] sm:rounded-tl-[4rem] sm:p-8">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl sm:rounded-[2rem]" aria-hidden="true">
               <span className="deco-grid absolute inset-0 opacity-30" />
               <span className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-accent-500/30 blur-3xl" />
               <span className="absolute -bottom-24 -left-10 h-56 w-56 rounded-full bg-brand-400/30 blur-3xl" />
@@ -111,16 +111,16 @@ export default function NewLaunches() {
 
             <SearchBox id="nl-search" label="Search new launches" value={f.q} onChange={(v) => set({ q: v })} placeholder="Project, developer or location" options={suggest} popular={popular} className="relative z-30 mt-5" />
 
-            <div role="tablist" aria-label="Property type" className="no-scrollbar relative z-10 -mx-5 mt-5 flex snap-x gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+            <div role="tablist" aria-label="Property type" className="relative z-10 mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:flex sm:flex-wrap sm:gap-2.5">
               {tabs.map((t) => {
                 const on = f.category === t.value;
                 const n = t.value === 'all' ? all.length : all.filter((p) => p.category === t.value).length;
                 return (
-                  <button key={t.value} type="button" role="tab" aria-selected={on} onClick={() => set({ category: t.value })} className={`inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition sm:px-5 ${on ? 'hdr-grad text-white shadow-lg shadow-black/30' : 'border border-white/15 bg-white/10 text-white/90 hover:-translate-y-0.5 hover:bg-white/20'}`}><t.icon size={16} aria-hidden="true" />{t.label}{!loading && <span className={`rounded-full px-1.5 text-xs font-extrabold ${on ? 'bg-white/25' : 'bg-white/15 text-white/80'}`}>{n}</span>}</button>
+                  <button key={t.value} type="button" role="tab" aria-selected={on} onClick={() => set({ category: t.value })} className={`inline-flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2.5 text-xs font-bold transition sm:shrink-0 sm:gap-2 sm:px-5 sm:text-sm ${on ? 'hdr-grad text-white shadow-lg shadow-black/30' : 'border border-white/15 bg-white/10 text-white/90 hover:-translate-y-0.5 hover:bg-white/20'}`}><t.icon size={15} className="hidden shrink-0 min-[400px]:block" aria-hidden="true" />{t.label}{!loading && <span className={`rounded-full px-1.5 text-xs font-extrabold ${on ? 'bg-white/25' : 'bg-white/15 text-white/80'}`}>{n}</span>}</button>
                 );
               })}
             </div>
-            <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={[f.zone, f.location, f.budget].filter(Boolean).length} className="mt-4" />
+            <FilterButton onClick={() => setShowFilters(true)} open={showFilters} count={[f.zone, f.location, f.budget].filter(Boolean).length} className="mt-2" />
 
             <FilterSheet open={showFilters} onClose={() => setShowFilters(false)} title="Filter new launches" hasActive={chips.length > 0} onClear={() => setParams({}, { replace: true })} resultsText={loading ? 'Show results' : `Show ${results.length} ${results.length === 1 ? 'new launch' : 'new launches'}`} className="lg:grid-cols-[1fr_1fr_16rem]">
               <ChipGroup label="Area" icon={Compass} value={f.zone} onChange={(v) => set({ zone: v })} options={zones.map((z) => ({ value: z, label: zoneLabel(z), count: all.filter((p) => p.zone === z).length }))} />

@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import 'dotenv/config';
 
-import { content, properties, projects, newLaunches, faq, insights } from './data.js';
+import { content, properties, projects, newLaunches, resale, faq, insights } from './data.js';
 import { sendMail } from './mailer.js';
 import { loadTemplate, metaFor, renderPage, robotsTxt, sitemapXml } from './seo.js';
 
@@ -93,6 +93,18 @@ api.get('/new-launches/:slug', (req, res) => {
   const found = newLaunches.find((p) => p.slug === req.params.slug || p.id === req.params.slug);
   if (!found) return res.status(404).json({ error: 'Not found' });
   res.json(found);
+});
+
+// Resale homes
+api.get('/resale', (_req, res) => res.json(resale));
+api.get('/resale/:slug', (req, res) => {
+  const found = resale.items.find((p) => p.slug === req.params.slug);
+  if (!found) return res.status(404).json({ error: 'Not found' });
+  const related = resale.items
+    .filter((p) => p.id !== found.id && !p.sold && p.kind === found.kind && p.photos.length)
+    .sort((a, b) => Math.abs(a.price - found.price) - Math.abs(b.price - found.price))
+    .slice(0, 3);
+  res.json({ ...found, imageBase: resale.imageBase, related });
 });
 
 api.get('/faq', (_req, res) => res.json(faq));

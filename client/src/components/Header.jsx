@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  ArrowRight, ArrowUpRight, BatteryCharging, Briefcase, Building2, ChevronDown, Hammer, Home, Info, Landmark, MapPin, Menu, Sofa, Sparkles, X, BookOpen, HelpCircle,
+  ArrowRight, ArrowUpRight, BatteryCharging, Briefcase, Building2, ChevronDown, Hammer, Home, Info, KeyRound, Landmark, MapPin, Menu, Sofa, Sparkles, X, BookOpen, HelpCircle,
 } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
@@ -13,7 +13,7 @@ function activeKeyFor(pathname, projectSlugs) {
   const p = pathname.replace(/\/+$/, '') || '/';
   if (p === '/') return 'home';
   if (p === '/about-us') return 'about';
-  if (p.startsWith('/property') || p.startsWith('/new-launch-properties') || p === '/our-projects' || projectSlugs.includes(p.slice(1))) return 'properties';
+  if (p.startsWith('/property') || p.startsWith('/new-launch-properties') || p.startsWith('/resale-properties') || p === '/our-projects' || projectSlugs.includes(p.slice(1))) return 'properties';
   if (p === '/clients' || ['/ups-batteries', '/home-loans', '/constructions', '/interior-designing'].includes(p)) return 'services';
   if (p.startsWith('/insights')) return 'insights';
   if (p === '/faq') return 'faq';
@@ -40,12 +40,14 @@ export default function Header() {
   const navRef = useRef(null);
   const closeTimer = useRef(null);
   const barRef = useRef(null);
+  const menuRef = useRef(null);
 
   const projectList = projects || [];
   const projectItems = projectList.map((p) => ({ label: p.navLabel || p.title, to: `/${p.slug}`, img: (p.heroImgs && (p.heroImgs[1] || p.heroImgs[0])) || '', place: p.location, tag: p.tag }));
   const propertyItems = [
-    { key: 'property', label: 'Property', to: '/property', place: 'Plots, houses & apartments', img: '/uploads/2023/10/g3-1.jpg', icon: Building2 },
+    { key: 'property', label: 'Our Property', to: '/property', place: 'Plots, houses & apartments', img: '/uploads/2023/10/g3-1.jpg', icon: Building2 },
     { key: 'launch', label: 'New Launch Properties', to: '/new-launch-properties', place: 'Latest launches across Bengaluru', img: '/uploads/2023/11/b3-1400w.webp', icon: Sparkles, badge: 'New' },
+    { key: 'resale', label: 'Resale Properties', to: '/resale-properties', place: 'Ready homes with real photos', img: '/uploads/2023/10/g1-1.jpg', icon: KeyRound, chip: 'Resale' },
     { key: 'projects', label: 'Our Projects', to: '/our-projects', place: 'Lodha, Godrej, Arvind & more', img: projectItems[0]?.img || '/uploads/2023/10/g1-1.jpg', icon: Landmark },
   ];
   const serviceItems = mainServices.map((m) => ({ label: m.title, to: m.to, img: m.image, icon: SERVICE_ICONS[m.icon] || Briefcase }));
@@ -57,6 +59,22 @@ export default function Header() {
   const textCls = (key) => (activeKey === key ? 'nav-grad-text' : 'text-brand-800');
   const ico = () => null;
 
+  // centre the wide Properties panel under its link, but never past the screen edges
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = menuRef.current;
+      if (!el?.parentElement) return;
+      const li = el.parentElement.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const w = Math.min(720, vw - 32);
+      const left = Math.min(Math.max(li.left + li.width / 2 - w / 2, 16), vw - 16 - w);
+      el.style.width = `${w}px`;
+      el.style.left = `${left - li.left}px`;
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [openKey]);
   useEffect(() => { setMobile(false); setSub(''); setOpenKey(null); setHoverKey(null); }, [pathname]);
   useEffect(() => {
     const on = () => {
@@ -144,44 +162,35 @@ export default function Header() {
                     <ChevronDown size={15} className={`transition duration-300 ${openKey === 'properties' ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                 </div>
-                <div className={`absolute left-1/2 top-full z-50 w-[46rem] -translate-x-[42%] pt-5 transition duration-300 ${openKey === 'properties' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
-                  <div className="overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
-                    <div className="relative flex items-center justify-between overflow-hidden bg-[linear-gradient(160deg,#0b1a3d,#16307a)] px-6 py-4 text-white">
-                      <span className="deco-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-                      <span className="pointer-events-none absolute -right-8 -top-12 h-32 w-32 rounded-full bg-accent-500/40 blur-2xl" aria-hidden="true" />
-                      <div className="relative">
-                        <p className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-accent-400">Find your place</p>
-                        <p className="mt-0.5 font-display text-lg font-bold leading-tight">Properties, launches &amp; projects</p>
+                <div ref={menuRef} className={`absolute top-full z-50 pt-5 transition duration-300 ${openKey === 'properties' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
+                  <div className="overflow-hidden rounded-[1.75rem] border border-brand-100 bg-[linear-gradient(145deg,#cfdfff_0%,#e9eeff_45%,#ffdcba_100%)] shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
+                    <div className="flex items-center justify-between gap-4 px-5 pt-4">
+                      <div className="min-w-0">
+                        <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-accent-600">Find your place</p>
+                        <p className="mt-0.5 font-display text-lg font-bold leading-tight text-brand-900">Properties, launches, resale &amp; projects</p>
                       </div>
-                      <span className="relative hidden h-1 w-12 rounded bg-accent-500 sm:block" />
+                      <span className="h-1 w-14 shrink-0 rounded-full bg-gradient-to-r from-brand-700 to-accent-500" aria-hidden="true" />
                     </div>
-                    <ul className="grid grid-cols-3 gap-3 p-3">
-                      {propertyItems.map((it, i) => {
-                        const Icon = it.icon;
+                    <ul className="grid grid-cols-4 gap-2.5 p-3">
+                      {['property', 'launch', 'resale', 'projects'].map((key, i) => {
+                        const it = propertyItems.find((x) => x.key === key);
+                        const chip = it.badge || it.chip;
                         return (
-                          <li key={it.to} style={{ transitionDelay: openKey === 'properties' ? `${70 + i * 70}ms` : '0ms' }} className={`transition duration-300 ${openKey === 'properties' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
-                            <Link to={it.to} className="group relative block h-full overflow-hidden rounded-2xl bg-brand-900 shadow-md ring-1 ring-brand-100 transition duration-500 hover:-translate-y-1 hover:shadow-xl">
-                              <img src={it.img} alt="" loading="lazy" className="h-28 w-full object-cover opacity-90 transition duration-700 group-hover:scale-110" />
-                              <span className="absolute inset-x-0 top-0 h-28 bg-gradient-to-t from-brand-900 via-brand-900/30 to-transparent" aria-hidden="true" />
-                              <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl bg-white/90 text-brand-700 shadow"><Icon size={18} aria-hidden="true" /></span>
-                              {it.badge && <span className="absolute right-3 top-3 rounded-full bg-gradient-to-r from-accent-500 to-amber-400 px-2 py-0.5 text-[0.6rem] font-extrabold uppercase tracking-wider text-white shadow">{it.badge}</span>}
-                              <span className="relative block p-3.5 pt-3 text-white">
-                                <span className="flex items-center justify-between gap-2 font-display text-[0.95rem] font-bold leading-tight">{it.label}<ArrowUpRight size={16} className="shrink-0 text-accent-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" /></span>
-                                <span className="mt-1 block text-xs leading-snug text-white/70">{it.place}</span>
+                          <li key={it.to} style={{ transitionDelay: openKey === 'properties' ? `${60 + i * 60}ms` : '0ms' }} className={`min-w-0 transition duration-300 ${openKey === 'properties' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
+                            <Link to={it.to} className="group flex h-full flex-col rounded-2xl border border-white bg-white/85 p-1.5 shadow-sm transition hover:border-accent-500 hover:shadow-lg">
+                              <span className="relative block aspect-[3/2] overflow-hidden rounded-xl bg-brand-100">
+                                <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                                {chip && <span className={`absolute right-1.5 top-1.5 rounded-full px-2 py-0.5 text-[0.55rem] font-extrabold uppercase tracking-wider shadow ${it.badge ? 'bg-gradient-to-r from-accent-500 to-amber-400 text-white' : 'bg-white text-brand-800'}`}>{chip}</span>}
+                              </span>
+                              <span className="block px-1 pb-1 pt-2">
+                                <span className="block min-h-[2.1rem] font-display text-[0.82rem] font-bold leading-tight text-brand-900 transition group-hover:text-accent-600">{it.label}</span>
+                                <span className="mt-1 block text-[0.68rem] leading-snug text-slate-500">{it.place}</span>
                               </span>
                             </Link>
                           </li>
                         );
                       })}
                     </ul>
-                    {projectItems.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-brand-100 bg-brand-50/60 px-5 py-3">
-                        <span className="mr-1 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-brand-600">Projects</span>
-                        {projectItems.map((it) => (
-                          <Link key={it.to} to={it.to} className="rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-semibold text-brand-800 transition hover:border-accent-500 hover:bg-accent-500 hover:text-white">{it.label}</Link>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </div>
               </li>
@@ -200,35 +209,32 @@ export default function Header() {
                     <ChevronDown size={15} className={`transition duration-300 ${openKey === 'services' ? 'rotate-180' : ''}`} aria-hidden="true" />
                   </button>
                 </div>
-                <div className={`absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-5 transition duration-300 ${openKey === 'services' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
-                  <div className="overflow-hidden rounded-[1.75rem] border border-brand-100 bg-white shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
-                    <div className="relative overflow-hidden bg-[linear-gradient(160deg,#0b1a3d,#16307a)] px-5 py-4 text-white">
-                      <span className="deco-grid pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-                      <span className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-accent-500/40 blur-2xl" aria-hidden="true" />
-                      <p className="relative text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-accent-400">What we do</p>
-                      <p className="relative mt-0.5 font-display text-lg font-bold leading-tight">Services under one roof</p>
-                      <span className="relative mt-2 block h-1 w-10 rounded bg-accent-500" />
+                <div className={`absolute left-1/2 top-full z-50 w-[27rem] -translate-x-1/2 pt-5 transition duration-300 ${openKey === 'services' ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-3 scale-95 opacity-0'}`} style={{ transformOrigin: 'top center' }}>
+                  <div className="overflow-hidden rounded-[1.75rem] border border-brand-100 bg-[linear-gradient(145deg,#cfdfff_0%,#e9eeff_45%,#ffdcba_100%)] shadow-[0_30px_70px_-15px_rgb(11_26_61/0.45)]">
+                    <div className="px-5 pt-4">
+                      <p className="text-[0.62rem] font-extrabold uppercase tracking-[0.2em] text-accent-600">What we do</p>
+                      <p className="mt-0.5 font-display text-lg font-bold leading-tight text-brand-900">Services under one roof</p>
                     </div>
-                    <ul className="p-2">
+                    <ul className="grid grid-cols-2 gap-2.5 p-3">
                       {serviceItems.map((it, i) => {
                         const Icon = it.icon;
                         return (
-                          <li key={it.to} style={{ transitionDelay: openKey === 'services' ? `${60 + i * 60}ms` : '0ms' }} className={`transition duration-300 ${openKey === 'services' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
-                            <Link to={it.to} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-brand-50">
-                              <span className="relative h-12 w-14 shrink-0 overflow-hidden rounded-xl bg-brand-100 ring-1 ring-brand-100">
-                                {it.img && <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />}
-                                <span className="absolute inset-0 bg-gradient-to-t from-brand-900/60 to-brand-900/10" aria-hidden="true" />
-                                <span className="absolute inset-0 grid place-items-center text-white"><Icon size={20} aria-hidden="true" /></span>
+                          <li key={it.to} style={{ transitionDelay: openKey === 'services' ? `${60 + i * 50}ms` : '0ms' }} className={`min-w-0 transition duration-300 ${openKey === 'services' ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
+                            <Link to={it.to} className="group flex h-full flex-col rounded-2xl border border-white bg-white/85 p-1.5 shadow-sm transition hover:border-accent-500 hover:shadow-lg">
+                              <span className="block aspect-[3/2] overflow-hidden rounded-xl bg-brand-100">
+                                {it.img && <img src={it.img} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}
                               </span>
-                              <span className="flex-1 text-sm font-bold text-brand-900 transition group-hover:text-accent-600">{it.label}</span>
-                              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700 transition group-hover:bg-accent-500 group-hover:text-white"><ArrowUpRight size={15} aria-hidden="true" /></span>
+                              <span className="flex items-center gap-2 px-1 pb-0.5 pt-2">
+                                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700 transition group-hover:bg-accent-500 group-hover:text-white"><Icon size={14} aria-hidden="true" /></span>
+                                <span className="min-w-0 text-[0.8rem] font-bold leading-tight text-brand-900 transition group-hover:text-accent-600">{it.label}</span>
+                              </span>
                             </Link>
                           </li>
                         );
                       })}
                     </ul>
-                    <Link to="/clients" className="group flex items-center justify-between border-t border-brand-100 bg-brand-50/60 px-5 py-3.5 text-sm font-bold text-accent-600 transition hover:bg-accent-50">
-                      View all services <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
+                    <Link to="/clients" className="group flex items-center justify-between border-t border-white bg-white/50 px-5 py-3 text-sm font-bold text-accent-600 transition hover:bg-accent-50">
+                      View all services <ArrowRight size={15} className="transition group-hover:translate-x-1" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

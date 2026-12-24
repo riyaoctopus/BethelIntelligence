@@ -553,11 +553,28 @@ header nav a:focus-visible, header nav button:focus-visible, header nav a:focus,
 .sun-frame:hover .sun-halo { inset: -13px; opacity: 1; }
 .sun-frame:hover::after { box-shadow: 0 0 26px rgb(255 170 60 / 0.65); }
 /* orbit portrait for the intro image */
-.orbit-ring { background: conic-gradient(from var(--hdr-a), #f28c28, #2b4c9b 22%, #60a5fa 38%, #f28c28 55%, #2b4c9b 78%, #f28c28); animation: hdr-ring 6s linear infinite; filter: drop-shadow(0 0 10px rgb(242 140 40 / 0.45)); }
-.orbit-spin { animation: orbit-spin 28s linear infinite; }
-.orbit-counter { animation: orbit-spin 28s linear infinite reverse; }
-@keyframes orbit-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .sun-halo, .orbit-ring, .orbit-spin, .orbit-counter { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sun-halo { animation: none; } }
+
+/* home intro: drawing -> built from the ground up -> hold -> back to drawing */
+.reveal.is-in .build-drawing { animation: build-drawing 9s ease-in-out infinite; }
+.reveal.is-in .build-line { animation: build-line 9s ease-in-out infinite; }
+@keyframes build-drawing {
+  0%, 14% { clip-path: inset(0 0 0 0); opacity: 1; }
+  52%, 84% { clip-path: inset(0 0 100% 0); opacity: 1; }
+  85% { clip-path: inset(0 0 100% 0); opacity: 0; }
+  86% { clip-path: inset(0 0 0 0); opacity: 0; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+@keyframes build-line {
+  0%, 13% { top: 100%; opacity: 0; }
+  14% { top: 100%; opacity: 1; }
+  52% { top: 0; opacity: 1; }
+  54%, 100% { top: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal.is-in .build-drawing { animation: none; opacity: 0; }
+  .reveal.is-in .build-line { animation: none; }
+}
 
 /* "doors" opening: the two photos start closed over the middle, part to the sides, and the text appears between them */
 .door-leaf, .door-content { transition: transform 1.3s cubic-bezier(0.65, 0, 0.25, 1) 0.25s, opacity 0.9s ease 0.25s; }
@@ -749,3 +766,16 @@ html[data-locked="sheet"] header { z-index: 0; }
 .est-zoom { animation: est-zoom 14s ease-out both; }
 .est-grain { background-image: radial-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px); background-size: 3px 3px; }
 @media (prefers-reduced-motion: reduce) { .est-zoom { animation: none; } }
+
+/* Resale properties: plum ink, clay accent, warm paper, Sora headings */
+.theme-resale {
+  --color-brand-50: #f8f3f2; --color-brand-100: #efe4e2; --color-brand-200: #ddc9c8; --color-brand-300: #bd9c9f; --color-brand-400: #95707a;
+  --color-brand-500: #744f5c; --color-brand-600: #593746; --color-brand-700: #452a37; --color-brand-800: #341d29; --color-brand-900: #24121c;
+  --color-accent-50: #fdf1ea; --color-accent-100: #fadfd0; --color-accent-400: #f29a6c; --color-accent-500: #d9602f; --color-accent-600: #b4481c; --color-accent-700: #8f3715;
+  --color-surface: #fbf7f3;
+}
+.font-resale { font-family: 'Sora', 'Roboto', system-ui, sans-serif; }
+.theme-resale .hdr-grad { background-image: linear-gradient(110deg, #e8743f, #b4481c); }
+.resale-grad { background: linear-gradient(100deg, #d9602f, #b4481c 55%, #e8743f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.resale-lines { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 14px); }
+.resale-dots { background-image: radial-gradient(rgb(116 79 92 / 0.18) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }

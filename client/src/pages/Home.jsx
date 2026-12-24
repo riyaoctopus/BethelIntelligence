@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Building2, Home as HomeIcon, Sun, KeyRound, Sparkles, Landmark, Phone, BatteryCharging, Hammer, Sofa, Paintbrush, Zap, Droplets, Ruler, Axe, Quote, Star, ShieldCheck, BadgeCheck, Trees } from 'lucide-react';
+import { ArrowRight, Check, Building2, Home as HomeIcon, Sun, KeyRound, Sparkles, Landmark, Phone, BatteryCharging, Hammer, Sofa, Paintbrush, Zap, Droplets, Ruler, Axe, Quote, Star, ShieldCheck, BadgeCheck, Trees, MapPin, Users } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
 import HeroSlider from '../components/HeroSlider.jsx';
@@ -46,46 +46,34 @@ function QuickLinks() {
   );
 }
 
+// drawing-to-reality: the line drawing is built into the real view from the ground up, on a loop
 function IntroArt({ src }) {
   const { site } = useContent();
-  const orbit = [
-    { Icon: HomeIcon, a: 0, tone: 'from-accent-500 to-accent-600' },
-    { Icon: Sun, a: 120, tone: 'from-amber-400 to-accent-500' },
-    { Icon: KeyRound, a: 240, tone: 'from-brand-600 to-brand-800' },
-  ];
+
   return (
-    <Reveal variant="right" className="relative mx-auto w-full max-w-md px-7 pb-12 pt-7 sm:px-9 lg:ml-auto lg:mr-0">
-      <div className="relative mx-auto aspect-square w-full">
-        <span className="absolute -inset-5 rounded-full bg-accent-500/20 blur-3xl" aria-hidden="true" />
-
-        {/* orbit: dashed track with three badges travelling round the photo */}
-        <div className="orbit-spin absolute -inset-7 sm:-inset-8" aria-hidden="true">
-          <span className="absolute inset-0 rounded-full border-2 border-dashed border-brand-300/70" />
-          {orbit.map(({ Icon, a, tone }) => (
-            <span key={a} className="absolute inset-0" style={{ transform: 'rotate(' + a + 'deg)' }}>
-              <span className="absolute left-1/2 top-0 block -translate-x-1/2 -translate-y-1/2" style={{ transform: 'translate(-50%,-50%) rotate(' + (-a) + 'deg)' }}>
-                <span className={`orbit-counter grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-gradient-to-br text-white shadow-lg ${tone}`}>
-                  <Icon size={19} />
-                </span>
-              </span>
-            </span>
-          ))}
+    <Reveal variant="right" className="relative mx-auto w-full max-w-xl lg:ml-auto lg:mr-0 lg:self-stretch">
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="intro-drawing" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="saturate" values="0" />
+          <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" />
+          <feColorMatrix values="1.7 0 0 0 0.07  1.8 0 0 0 0.14  1.9 0 0 0 0.34  0 0 0 0 1" />
+        </filter>
+      </svg>
+      <div className="rounded-[1.25rem] bg-white p-2 shadow-2xl shadow-brand-900/30 sm:p-3 lg:flex lg:h-full lg:flex-col">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-brand-900 lg:aspect-auto lg:min-h-72 lg:flex-1">
+          <Img src={src} alt="Bethel Associates project" className="absolute inset-0 h-full w-full object-cover" />
+          {/* the drawing lies over the photo until the build line passes */}
+          <div className="build-drawing absolute inset-0" aria-hidden="true">
+            <Img src={src} alt="" className="h-full w-full object-cover [filter:url(#intro-drawing)]" />
+            <span className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.12)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.12)_1px,transparent_1px)] [background-size:28px_28px]" />
+          </div>
+          <span className="build-line pointer-events-none absolute inset-x-0 h-0.5 bg-accent-500 opacity-0 shadow-[0_0_18px_4px_rgb(242_140_40/0.75)]" aria-hidden="true" />
         </div>
-
-        {/* rotating gradient border */}
-        <span className="orbit-ring absolute inset-0 rounded-full" aria-hidden="true" />
-        <div className="absolute inset-[9px] overflow-hidden rounded-full bg-brand-900 shadow-2xl shadow-brand-900/40">
-          <Img src={src} alt="Bethel Associates project" className="intro-zoom h-full w-full object-cover" />
-          <span className="absolute inset-0 bg-gradient-to-t from-brand-900/50 via-transparent to-brand-900/10" aria-hidden="true" />
-        </div>
-
-        {/* floating glass card */}
-        <div className="intro-float absolute -bottom-5 left-1/2 z-20 flex w-max -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/70 bg-white/90 py-2.5 pl-2.5 pr-5 shadow-2xl shadow-brand-900/25 backdrop-blur-md">
-          <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent-500 to-brand-600 text-white shadow-lg">
-            <Building2 size={22} aria-hidden="true" />
-            <span className="absolute -right-1 -top-1 flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" /></span>
-          </span>
-          <span className="leading-tight"><span className="block font-display text-sm font-bold text-brand-800">{site.name}</span><span className="block text-[0.68rem] font-semibold uppercase tracking-wider text-slate-500">Estate agents since 2005</span></span>
+        {/* title block, as on a drawing sheet */}
+        <div className="mt-2 grid grid-cols-[auto_1fr_auto] items-stretch overflow-hidden rounded-xl border-2 border-brand-900/80 sm:mt-3">
+          <span className="grid w-12 place-items-center bg-brand-900 text-accent-400"><Building2 size={21} aria-hidden="true" /></span>
+          <span className="min-w-0 px-3 py-2 leading-tight"><span className="block font-display text-sm font-bold text-brand-800">{site.name}</span><span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-slate-500">Estate agents since 2005</span></span>
+          <span className="flex flex-col justify-center border-l-2 border-brand-900/80 px-3 text-right leading-tight"><span className="text-[0.6rem] font-semibold uppercase tracking-wider text-slate-500">From plan</span><span className="font-display text-xs font-bold text-accent-600">To home</span></span>
         </div>
       </div>
     </Reveal>
@@ -93,16 +81,31 @@ function IntroArt({ src }) {
 }
 
 function Intro({ d }) {
+  // the agency's own points from the About page (the rating one is left to that page)
+  const { about } = useContent();
+  const points = about.unique.items.slice(1, 5);
+  const icons = [MapPin, Users, ShieldCheck, Ruler];
   return (
     <section className="relative overflow-hidden bg-surface py-20">
       <div className="pointer-events-none absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${d.bg})` }} aria-hidden="true" />
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
-        <Reveal variant="stagger">
-          <p className="eyebrow">{d.title}</p>
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:max-xl:gap-8">
+        <Reveal variant="stagger" className="lg:flex lg:flex-col lg:justify-between lg:self-stretch">
+          <p className="eyebrow self-start">{d.title}</p>
           <RevealText as="h2" className="section-title mt-3" text={d.title} />
           <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-wide text-brand-700 sm:text-base">{d.kicker}</h3>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">{d.text}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3">
+            {points.map((u, i) => {
+              const Icon = icons[i];
+              return (
+                <li key={u.title} className="flex flex-col gap-2 lg:max-xl:items-center rounded-2xl border border-white bg-white/80 p-3 shadow-md shadow-brand-900/5 transition duration-300 hover:-translate-y-1 hover:border-accent-300 sm:flex-row sm:gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-500 to-brand-600 text-white"><Icon size={17} aria-hidden="true" /></span>
+                  <span className="min-w-0"><span className="block font-display text-[0.82rem] font-bold leading-tight text-brand-800">{u.title}</span><span className="mt-1 block text-xs leading-snug text-slate-500 lg:max-xl:hidden">{u.text}</span></span>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
             <Link to={d.cta.to} className="btn-accent">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
             <div className="flex items-center gap-3">
               <span className="font-display text-5xl font-extrabold text-brand-600"><CountUp value="18+" /></span>
@@ -122,16 +125,25 @@ function Who({ d }) {
       <span className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-50" aria-hidden="true" />
       <span className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-accent-500/10 blur-2xl" aria-hidden="true" />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal variant="left" className="relative mx-auto w-full max-w-lg pb-16 pl-4 pt-4 max-lg:order-last sm:pl-6 lg:mx-0">
-          {/* offset brand frame + dot grid */}
-          <span className="absolute left-0 top-0 h-[88%] w-[64%] rounded-[1.75rem] border-2 border-accent-500/70" aria-hidden="true" />
-          <span className="absolute -right-2 top-10 hidden h-24 w-24 bg-[radial-gradient(#2b4c9b_1.6px,transparent_1.6px)] [background-size:12px_12px] opacity-40 sm:block" aria-hidden="true" />
-          <Img src={d.images[0]} alt="Bethel Associates tower" className="img-reveal relative aspect-[4/5] w-[68%] rounded-[1.5rem] object-cover shadow-2xl shadow-brand-900/30" />
-          <Img src={d.images[1]} alt="Bethel Associates building" className="img-reveal absolute bottom-0 right-0 aspect-[4/3] w-[54%] rounded-[1.25rem] border-[6px] border-white object-cover shadow-2xl shadow-brand-900/30" />
-          <div className="absolute bottom-24 left-0 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-brand-900 to-brand-600 py-3 pl-4 pr-6 text-white shadow-xl shadow-brand-900/40 sm:-left-2">
-            <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent-500 font-display text-xl font-extrabold shadow-lg shadow-accent-500/40"><CountUp value={d.badge.value} /></span>
-            <span className="max-w-[6.5rem] text-sm font-semibold leading-tight">{d.badge.label}</span>
+        <Reveal variant="left" className="relative mx-auto aspect-square w-full max-w-lg [container-type:inline-size] max-lg:order-last lg:mx-0">
+          <svg width="0" height="0" className="absolute" aria-hidden="true">
+            <clipPath id="who-notch" clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.0015625 0.001)" d="M48 0H592Q640 0 640 48V488Q640 536 592 536H404Q356 536 356 584V952Q356 1000 308 1000H48Q0 1000 0 952V48Q0 0 48 0Z" />
+            </clipPath>
+          </svg>
+          {/* tall photo with a corner cut out */}
+          <div className="group absolute left-0 top-0 h-full w-[64%] overflow-hidden [clip-path:url(#who-notch)]">
+            <Img src={d.images[0]} alt="Bethel Associates tower" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
           </div>
+          {/* second photo sits in the cut-out */}
+          <div className="group absolute bottom-0 right-0 h-[44%] w-[62%] overflow-hidden rounded-[4.8cqw] shadow-2xl shadow-brand-900/25">
+            <Img src={d.images[1]} alt="Bethel Associates building" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          </div>
+          <div className="absolute right-0 top-[12%] flex h-[41.6%] w-[33.6%] flex-col justify-end rounded-[4.8cqw] bg-gradient-to-br from-brand-900 to-brand-600 p-[4cqw] text-white shadow-xl shadow-brand-900/30">
+            <span className="font-display text-[11cqw] font-extrabold leading-none text-accent-400"><CountUp value={d.badge.value} /></span>
+            <span className="mt-[2cqw] text-[max(0.75rem,3.6cqw)] font-semibold leading-tight">{d.badge.label}</span>
+          </div>
+          <span className="absolute right-0 top-0 h-[9%] w-[33.6%] bg-[radial-gradient(#2b4c9b_1.6px,transparent_1.6px)] [background-size:12px_12px] opacity-40" aria-hidden="true" />
         </Reveal>
         <Reveal variant="stagger">
           <p className="eyebrow">{d.kicker}</p>

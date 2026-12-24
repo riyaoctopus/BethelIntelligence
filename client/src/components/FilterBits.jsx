@@ -12,7 +12,7 @@ export function ChipGroup({ label, options, value, onChange, tone = 'dark', icon
           const on = value === o.value;
           return (
             <button key={o.value} type="button" aria-pressed={on} onClick={() => onChange(on ? '' : o.value)}
-              className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition ${on ? 'hdr-grad text-white shadow-lg shadow-black/25' : dark ? 'border border-white/15 bg-white/10 text-white/90 hover:-translate-y-0.5 hover:bg-white/20' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white'}`}>
+              className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full text-sm gap-2 px-4 py-2 font-bold transition ${on ? 'hdr-grad text-white shadow-lg shadow-black/25' : dark ? 'border border-white/15 bg-white/10 text-white/90 hover:-translate-y-0.5 hover:bg-white/20' : 'border border-brand-100 bg-brand-50/60 text-brand-700 hover:-translate-y-0.5 hover:border-accent-400 hover:bg-white'}`}>
               {o.label}
               {o.count != null && <span className={`rounded-full px-1.5 text-xs font-extrabold ${on ? 'bg-white/25' : dark ? 'bg-white/15 text-white/80' : 'bg-white text-slate-500'}`}>{o.count}</span>}
             </button>

@@ -17,6 +17,8 @@ const UpsBatteries = lazy(() => import('./pages/UpsBatteries.jsx'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail.jsx'));
 const NewLaunches = lazy(() => import('./pages/NewLaunches.jsx'));
 const NewLaunchDetail = lazy(() => import('./pages/NewLaunchDetail.jsx'));
+const Resale = lazy(() => import('./pages/Resale.jsx'));
+const ResaleDetail = lazy(() => import('./pages/ResaleDetail.jsx'));
 const PostDetail = lazy(() => import('./pages/PostDetail.jsx'));
 const Faq = lazy(() => import('./pages/Faq.jsx'));
 const Insights = lazy(() => import('./pages/Insights.jsx'));
@@ -60,6 +62,8 @@ export default function App() {
             <Route path="/interior-designing" element={<ServiceDetail title="Interior Designing" />} />
             <Route path="/new-launch-properties" element={<NewLaunches />} />
             <Route path="/new-launch-properties/:slug" element={<NewLaunchDetail />} />
+            <Route path="/resale-properties" element={<Resale />} />
+            <Route path="/resale-properties/:slug" element={<ResaleDetail />} />
             <Route path="/faq" element={<Faq />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<InsightDetail />} />

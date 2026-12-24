@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Home, Map as MapIcon, Sparkles, Landmark, Wrench, Plus, Phone, MessageCircle, SearchX, HelpCircle, SlidersHorizontal } from 'lucide-react';
+import { Building2, Home, Map as MapIcon, Sparkles, Landmark, Wrench, Plus, Phone, MessageCircle, SearchX, HelpCircle, SlidersHorizontal, FileText, ShieldCheck } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { useContent } from '../context/ContentContext.jsx';
 import PageBanner from '../components/PageBanner.jsx';
@@ -56,28 +56,32 @@ export default function Faq() {
         <span className="pointer-events-none absolute -right-24 top-[34rem] -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
         <div className="container-x">
           <div className="relative mb-10 rounded-[1.75rem] border border-brand-100 bg-white p-3 shadow-2xl shadow-brand-900/10 sm:rounded-[2rem] sm:p-7">
-            <div className="relative z-30 rounded-3xl bg-[linear-gradient(160deg,var(--color-brand-900),var(--color-brand-700))] px-4 py-6 sm:p-10">
+            <div className="relative z-30 rounded-3xl bg-[linear-gradient(150deg,var(--color-brand-900)_15%,var(--color-brand-700))] px-4 py-8 sm:px-10 sm:py-12">
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
-                <span className="deco-grid absolute inset-0 opacity-30" />
-                <span className="absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent-500/30 blur-3xl" />
+                <span className="deco-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(70%_90%_at_50%_0%,#000,transparent)]" />
+                {[22, 34, 46].map((r) => <span key={r} className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" style={{ width: `${r}rem`, height: `${r}rem` }} />)}
+                <span className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-accent-500/30 blur-3xl" />
+                <span className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-400/40 blur-3xl" />
+                <HelpCircle className="absolute -left-8 top-1/2 hidden h-52 w-52 -translate-y-1/2 -rotate-12 text-white/[0.06] md:block" strokeWidth={1.25} />
+                <MessageCircle className="absolute -right-8 top-1/2 hidden h-52 w-52 -translate-y-1/2 rotate-12 text-white/[0.06] md:block" strokeWidth={1.25} />
               </div>
-              <div className="relative text-center">
-                <p className="inline-flex items-center justify-center gap-2 text-xs font-extrabold uppercase tracking-[0.18em] text-accent-400"><HelpCircle size={16} aria-hidden="true" />Ask us anything</p>
-                <h2 className="mx-auto mt-2 max-w-[16rem] font-display text-[1.45rem] font-bold leading-tight text-white sm:max-w-none sm:text-4xl">How can we help you today?</h2>
-                <div className="relative mx-auto mt-5 max-w-2xl rounded-3xl bg-white p-3 text-left shadow-2xl shadow-black/30 sm:p-5">
-                  <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl" aria-hidden="true">
-                    <span className="absolute inset-0 bg-[radial-gradient(90%_120%_at_0%_0%,var(--color-brand-200),transparent_62%),radial-gradient(80%_110%_at_100%_100%,var(--color-brand-300),transparent_60%)] opacity-70" />
-                    <span className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-brand-500/25 blur-2xl" />
-                  </span>
-                  <div className="relative">
-                  <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="relative mx-auto max-w-xl text-left" />
-                <div className="no-scrollbar -mx-3 mt-4 flex items-center gap-2 overflow-x-auto px-3 text-xs sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:text-sm">
-                    <span className="shrink-0 font-semibold text-brand-500">Try:</span>
-                    {['Khata', 'RERA', 'Home loan', 'New launch'].map((t) => (
-                      <button key={t} type="button" onClick={() => setQ(t)} className="shrink-0 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-700 transition hover:border-accent-400 hover:bg-accent-500 hover:text-white">{t}</button>
-                    ))}
-                  </div>
-                  </div>
+              <div className="relative mx-auto max-w-2xl text-center">
+                <p className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-accent-400 backdrop-blur-sm"><HelpCircle size={15} aria-hidden="true" />Ask us anything</p>
+                <h2 className="mx-auto mt-4 max-w-[16rem] font-display text-[1.6rem] font-bold leading-tight text-white sm:max-w-none sm:text-[2.5rem]">How can we <span className="whitespace-nowrap bg-gradient-to-r from-accent-400 to-amber-200 bg-clip-text text-transparent">help you</span> today?</h2>
+                <div className="relative z-30 mt-6 rounded-full bg-gradient-to-r from-accent-500 via-brand-300 to-accent-500 p-[3px] shadow-[0_18px_50px_-12px_rgb(0_0_0/0.55)]">
+                  <SearchBox id="faq-search" label="Search the FAQ" value={q} onChange={setQ} placeholder="e.g. khata, RERA, home loan" options={suggest} popular={['Khata', 'RERA', 'Home loan', 'Encumbrance certificate', 'New launch']} className="text-left max-[399px]:[&_input]:text-[0.8rem] sm:[&>div:first-of-type]:p-1.5 sm:[&>div:first-of-type]:pl-2" />
+                </div>
+                <p className="mt-6 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-white/60"><span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/25" aria-hidden="true" />Try<span className="h-px flex-1 bg-gradient-to-l from-transparent to-white/25" aria-hidden="true" /></p>
+                <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  {[['Khata', FileText], ['RERA', ShieldCheck], ['Home loan', Landmark], ['New launch', Sparkles]].map(([t, Icon]) => {
+                    const on = q.toLowerCase() === t.toLowerCase();
+                    return (
+                      <button key={t} type="button" aria-pressed={on} onClick={() => setQ(t)} className={`group flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 py-2.5 text-center text-xs font-bold leading-tight sm:flex-row sm:justify-start sm:gap-2.5 sm:p-2 sm:text-left sm:text-sm text-white backdrop-blur-sm transition hover:-translate-y-0.5 ${on ? 'border-accent-400 bg-white/20' : 'border-white/15 bg-white/10 hover:border-accent-400 hover:bg-white/15'}`}>
+                        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition ${on ? 'bg-accent-500 text-white' : 'bg-white/10 text-accent-400 group-hover:bg-accent-500 group-hover:text-white'}`}><Icon size={17} aria-hidden="true" /></span>
+                        <span className="min-w-0">{t}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

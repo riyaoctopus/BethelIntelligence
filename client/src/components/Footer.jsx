@@ -70,6 +70,7 @@ export default function Footer() {
     ['About Us', '/about-us'],
     ['Property', '/property'],
     ['New Launch Properties', '/new-launch-properties'],
+    ['Resale Properties', '/resale-properties'],
     ['Our Projects', '/our-projects'],
     ['Services', '/clients'],
     ['Insights', '/insights'],
