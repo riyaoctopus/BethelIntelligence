@@ -136,6 +136,12 @@ export default function Footer() {
       </div>
 
       <div className="relative border-t border-white/10 bg-black/20">
+        {site.rera && (
+          <p className="container-x flex flex-col items-center justify-center gap-1 pt-4 text-center text-xs text-white/75 sm:flex-row sm:gap-5">
+            <Link to="/about-us#registrations" className="break-all transition hover:text-accent-400">K-RERA: <span className="font-semibold text-white">{site.rera}</span></Link>
+            <Link to="/about-us#registrations" className="transition hover:text-accent-400">GSTIN: <span className="font-semibold text-white">{site.gstin}</span></Link>
+          </p>
+        )}
         <p className="container-x px-[4.75rem] py-4 text-center text-xs leading-relaxed text-white/65 sm:px-6 sm:py-5 sm:text-sm">
           Copyright© 2023 Bethel Associates. Powered by:{' '}
           <a href={site.poweredBy.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-400 hover:underline">{site.poweredBy.label}</a>

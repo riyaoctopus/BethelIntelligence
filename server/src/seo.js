@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { snapshot, pageLd } from './aeo.js';
 import { content, projects, newLaunches, properties, faq, insights, resale } from './data.js';
 
 // Public address of the site. Set SITE_URL in the server environment when the domain is known.
@@ -39,7 +40,11 @@ export function metaFor(pathname) {
   let m;
   if ((m = p.match(/^\/property\/([^/]+)$/)) || (m = p.match(/^\/our-projects\/([^/]+)$/))) {
     const post = properties.find((x) => x.slug === m[1]);
-    if (post) return { title: `${post.title} | ${NAME}`, description: clip(post.summary || post.title), image: post.image, path: p };
+    if (post) {
+      // a post listed in both sections has one preferred address
+      const canonical = post.types.includes('property') ? `/property/${post.slug}` : p;
+      return { title: `${post.title} | ${NAME}`, description: clip(post.summary || post.title), image: post.image, path: p, canonical };
+    }
   }
   if ((m = p.match(/^\/resale-properties\/([^/]+)$/))) {
     const r = resale.items.find((x) => x.slug === m[1]);
@@ -68,6 +73,12 @@ function jsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
+    '@id': SITE_URL + '/#business',
+    founder: content.about?.founder ? { '@type': 'Person', name: content.about.founder.name, jobTitle: content.about.founder.role } : undefined,
+    taxID: content.site?.gstin,
+    identifier: content.site?.rera ? { '@type': 'PropertyValue', name: 'Karnataka RERA agent registration', value: content.site.rera } : undefined,
+    knowsAbout: (content.services || []).map((s) => s.title),
+    hasMap: content.site?.map,
     name: NAME,
     url: SITE_URL + '/',
     logo: SITE_URL + DEFAULT_IMAGE,
@@ -88,13 +99,16 @@ const faqLd = () => ({
   mainEntity: faq.flatMap((g) => g.items).map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
 });
 
+const safeJson = (d) => JSON.stringify(d).replace(/</g, '\\u003c');
+const HERO = ['/uploads/2023/10/805e692de06d600492bbb078b76cd158-scaled.jpg', '/uploads/2023/11/real-estate-banner-1920-x-750-px-1920-x-1080-px.png'];
+
 let template = null;
 export function loadTemplate(file) { template = fs.readFileSync(file, 'utf8'); }
 
 // Fill the page's <head> so crawlers and link previews that do not run JavaScript still get the right tags.
 export function renderPage(meta) {
   const m = meta || { title: `Page not found | ${NAME}`, description: DEFAULT_DESC, path: '/', noindex: true };
-  const url = SITE_URL + (m.path === '/' ? '/' : m.path);
+  const url = SITE_URL + (m.canonical || m.path);
   const img = abs(m.image);
   const tags = [
     `<title>${esc(m.title)}</title>`,
@@ -113,16 +127,19 @@ export function renderPage(meta) {
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
     `<meta name="twitter:image" content="${esc(img)}" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd()).replace(/</g, '\\u003c')}</script>`,
-    m.path === '/faq' ? `<script type="application/ld+json">${JSON.stringify(faqLd()).replace(/</g, '\\u003c')}</script>` : '',
+    ...[...(m.path === '/faq' ? [faqLd()] : []), ...(m.noindex ? [] : pageLd(m, SITE_URL, img))].map((d) => `<script type="application/ld+json">${safeJson(d)}</script>`),
+    // page content the app would otherwise fetch after loading
+    `<script>window.__DATA__={"/api/content":${safeJson(content)}}</script>`,
+    // start the first hero pictures early
+    ...(m.path === '/' && meta ? HERO.map((h) => `<link rel="preload" as="image" href="${h}" />`) : []),
   ].filter(Boolean).join('\n    ');
   const nav = [['/', 'Home'], ['/about-us', 'About Us'], ['/property', 'Property'], ['/new-launch-properties', 'New Launch Properties'], ['/resale-properties', 'Resale Properties'], ['/our-projects', 'Our Projects'], ['/clients', 'Services'], ['/insights', 'Insights'], ['/faq', 'FAQ'], ['/contact-us', 'Contact Us']]
     .map(([h, t]) => `<a href="${h}">${t}</a>`).join(' ');
-  const noscript = `<noscript><h1>${esc(NAME)} – A Home Changes Everything</h1><p>${esc(DEFAULT_DESC)}</p><nav>${nav}</nav></noscript>`;
   return template
     .replace(/<title>[\s\S]*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
-    .replace('</head>', `    ${tags}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscript}`);
+    .replace('</head>', () => `    ${tags}\n  </head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${snapshot(m, nav)}</div>`);
 }
 
 export function robotsTxt() {

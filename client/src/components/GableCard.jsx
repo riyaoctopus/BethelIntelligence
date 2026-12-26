@@ -58,15 +58,15 @@ export default function GableCard({ to, image, chip, title, date, place, text, f
               </p>
             )}
             {facts.length > 0 && (
-              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-100 pt-3">
+              <dl className="mt-3 grid grid-flow-row-dense grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-100 pt-3">
                 {facts.map((f) => {
                   const Icon = ICONS[f.icon] || Home;
                   return (
-                    <div key={f.label} className="flex min-w-0 items-center gap-2">
+                    <div key={f.label} className={`flex min-w-0 items-center gap-2 ${String(f.value).length > 12 ? 'col-span-2' : ''}`}>
                       <Icon size={16} strokeWidth={1.7} className="shrink-0 text-brand-500" aria-hidden="true" />
                       <span className="min-w-0 leading-tight">
                         <dt className="sr-only">{f.label}</dt>
-                        <dd className="line-clamp-2 break-words text-[0.8rem] font-bold leading-snug text-brand-800">{f.value}</dd>
+                        <dd className="truncate text-[0.8rem] font-bold leading-snug text-brand-800">{f.value}</dd>
                       </span>
                     </div>
                   );

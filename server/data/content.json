@@ -5,6 +5,10 @@
     "logo": "/uploads/2023/08/Bethel-Associates-logo.png",
     "intro": "Bethel Associates was built in 2005. Real Estate is the foundation of our business. Bethel Associates’ is a mainland for Real Estate and Property Management Services, an organization adjusting the Bangalore metropolitan city.",
     "address": "218, 1st cross, Arogyappa layout, kammanahalli Bangalore 560084",
+    "rera": "PRM/KA/RERA/1251/309/AG/240628/004900",
+    "reraHolder": "Chinnappa A",
+    "gstin": "29AKUPA8880G2ZH",
+    "gstHolder": "Chinnappa Anthony · Bethel Associates",
     "email": "bethel.realestate@gmail.com",
     "phone": "9845608007",
     "tel": "+919845608007",
@@ -40,6 +44,7 @@
     "footerBg": "/uploads/2023/10/g2-3.jpg"
   },
   "home": {
+    "event": {"date": "2027-01-09", "title": "CREA (I) One 2027 Convention", "venue": "JW Marriott, Vittal Mallya Road, Bengaluru", "video": "kNEueGpSu1A", "videoTitle": "Samir Arora, Chairman, CREA (I) One", "text": "A full day of panel discussions, fireside chats and networking for realtors, developers, finance professionals and PropTech companies, followed by the Awards Night and a cocktail dinner. In the video, Samir Arora, Chairman of CREA (I) One, talks about why unity matters for realtors.", "register": "https://one.creaindia.in"},
     "heroSlides": [
       {
         "src": "/uploads/2023/11/Banner-1920-x-750-px.png",
@@ -426,6 +431,44 @@
     }
   },
   "about": {
+    "compliance": {"eyebrow": "Registrations", "title": "Registered, so you can deal with confidence", "intro": "Property is a big decision. Bethel Associates is a registered real estate agent in Karnataka and is registered for GST. Both numbers are here for you to check before you go ahead.", "promises": [{"icon": "documents", "title": "Papers first", "text": "We help you look at the title, khata and other documents before you commit."}, {"icon": "loan", "title": "Home loan help", "text": "Guidance with home loans through banks and housing finance partners."}, {"icon": "keys", "title": "Buy, sell or rent", "text": "Plots, houses, villas, apartments and commercial space, plus property management."}, {"icon": "deal", "title": "Clear dealing", "text": "You know where things stand, from the first site visit to the handover."}]},
+    "founder": {
+      "name": "Chinnappa Anthony",
+      "role": "Founder & Real Estate Consultant",
+      "photo": "/images/founder/chinnappa-anthony.png",
+      "intro": "Chinnappa Anthony leads Bethel Associates and has been a real estate consultant since 2005. When you come to us, you deal with the founder himself.",
+      "stats": [
+        {
+          "value": "4",
+          "label": "States",
+          "text": "Karnataka · Tamil Nadu · Andhra Pradesh · Telangana"
+        },
+        {
+          "value": "7",
+          "label": "Service lines",
+          "text": "Land, JD, residential, commercial, industrial, advisory, marketing"
+        },
+        {
+          "value": "Direct",
+          "label": "Founder-led",
+          "text": "You deal with the founder himself"
+        }
+      ],
+      "strengths": [
+        {
+          "title": "Commercial & industrial",
+          "text": "Office buildings, warehouses, industrial land and leased assets for owners and investors."
+        },
+        {
+          "title": "Owner & investor network",
+          "text": "Direct access to property owners, developers, builders and investors across South India."
+        },
+        {
+          "title": "Transparent dealing",
+          "text": "A relationship-driven practice built on clear documents and ethical transactions."
+        }
+      ]
+    },
     "banner": [
       "/uploads/2023/10/805e692de06d600492bbb078b76cd158-scaled.jpg",
       "/uploads/2023/10/SNN-Clermont-1.webp",

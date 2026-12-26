@@ -24,9 +24,7 @@ function activeKeyFor(pathname, projectSlugs) {
 // transparent-background logo, so it blends into the bar whether it is white or frosted
 const LOGO = '/uploads/2023/08/Bethel-Associates-logo.png';
 import { lockScroll } from '../lib/scrollLock.js';
-const MASK_URL = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0%20-1%20H1440%20V20%20C%201200%202,%20960%204,%20720%2020%20S%20240%2038,%200%2020%20Z\' fill=\'black\'/%3E%3C/svg%3E")';
 
-const MASK_STACK = `linear-gradient(#000,#000), ${MASK_URL}`;
 
 export default function Header() {
   const { site, mainServices = [] } = useContent();
@@ -54,8 +52,8 @@ export default function Header() {
   const activeKey = activeKeyFor(pathname, projectList.map((p) => p.slug));
   // each item is filled in place (no moving highlight): orange fill = current page, white fill = hovered
   const state = (key) => (activeKey === key ? 'active' : hoverKey === key ? 'hover' : 'idle');
-  // text-only menu: while the menu is hovered the other links dim; the current page is gradient text with an underline
-  const liCls = (key) => `nav-item relative ${activeKey === key ? 'nav-on' : ''}`;
+  // text-only menu: serif links; the current page is gradient text, and it and hover get a gradient dot; other links fade on hover on the bar's edge
+  const liCls = (key) => `nav-item relative flex items-center ${activeKey === key ? 'nav-on' : ''}`;
   const textCls = (key) => (activeKey === key ? 'nav-grad-text' : 'text-brand-800');
   const ico = () => null;
 
@@ -100,6 +98,12 @@ export default function Header() {
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, [openKey]);
   useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => {
+    if (!mobile) return undefined;
+    const key = (e) => e.key === 'Escape' && setMobile(false);
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  }, [mobile]);
 
   const enter = useCallback((key, hasMenu) => {
     clearTimeout(closeTimer.current);
@@ -114,33 +118,29 @@ export default function Header() {
   const itemCls = (key) =>
     `relative z-10 inline-flex items-center gap-2 whitespace-nowrap px-1.5 py-2 xl:px-2.5 2xl:px-3.5 font-display text-[0.8rem] xl:text-[0.9rem] 2xl:text-[0.98rem] font-semibold leading-none tracking-tight transition-colors duration-200 ${textCls(key)}`;
 
-  const mobileLink = ({ isActive }) =>
-    `relative flex items-center gap-3 overflow-hidden rounded-2xl py-2 pl-2 pr-3 text-[0.95rem] font-bold shadow-sm shadow-brand-900/5 ring-1 transition ${isActive ? 'bg-gradient-to-r from-accent-50 to-white text-brand-900 ring-accent-300 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-r before:bg-accent-500' : 'bg-white text-brand-800 ring-brand-100 hover:bg-brand-50'}`;
-
   return (
     <header className="sticky top-0 z-50">
-      {/* animated brand strip */}
+      {/* brand strip */}
       <div className="hdr-strip h-[3px] w-full" aria-hidden="true" />
 
       <div className="relative">
-        {/* one frosted layer behind the bar and its wavy edge, so there is no seam between them */}
+        {/* one frosted layer behind the bar */}
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 [--wh:0.875rem] sm:[--wh:1.25rem] transition-colors duration-300 ${scrolled ? 'bg-white/65 backdrop-blur-xl backdrop-saturate-150' : 'bg-white'}`}
-          style={{ bottom: mobile ? 0 : 'calc(var(--wh) * -1)', WebkitMaskImage: mobile ? 'none' : MASK_STACK, maskImage: mobile ? 'none' : MASK_STACK, WebkitMaskSize: '100% calc(100% - var(--wh) + 1px), 100% var(--wh)', maskSize: '100% calc(100% - var(--wh) + 1px), 100% var(--wh)', WebkitMaskPosition: 'top, bottom', maskPosition: 'top, bottom', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' }}
+          className={`pointer-events-none absolute inset-0 -z-10 transition-colors duration-300 ${scrolled ? 'bg-white/65 backdrop-blur-xl backdrop-saturate-150' : 'bg-white'}`}
           aria-hidden="true"
         />
-        <div className={`container-x flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? 'h-[3.5rem]' : 'h-[4.1rem]'}`}>
-          <Link to="/" aria-label={`${site.name} home`} className="group flex shrink-0 items-center">
-            <img src={LOGO} alt={site.name} className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? 'h-10' : 'h-14'}`} />
+        <div className={`container-x flex items-stretch justify-between gap-4 transition-all duration-300 ${scrolled ? 'h-[3.75rem]' : 'h-[4.5rem]'}`}>
+          <Link to="/" aria-label={`${site.name} home`} className="group flex shrink-0 items-center self-center">
+            <img src={LOGO} alt={site.name} className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${scrolled ? 'h-11' : 'h-14'}`} />
           </Link>
 
-          {/* Desktop navigation: a floating pill with a sliding highlight */}
-          <nav className="hidden items-center gap-3 xl:gap-4 2xl:gap-6 min-[1100px]:flex" aria-label="Main navigation">
-            <div>
+          {/* Desktop navigation: centred menu with a dot marker, Contact button at the end */}
+          <nav className="hidden flex-1 items-stretch gap-3 min-[1100px]:flex" aria-label="Main navigation">
+            <div className="mx-auto flex items-stretch">
             <ul
               ref={navRef}
               onMouseLeave={leaveNav}
-              className="nav-list relative flex items-center gap-0.5 xl:gap-1"
+              className="nav-list relative flex items-stretch gap-0.5 xl:gap-1"
             >
               <li className={liCls('home')} onMouseEnter={() => enter('home', false)}>
                 <NavLink to="/" end className={itemCls('home')}>{ico('home', Home)}Home</NavLink>
@@ -248,15 +248,15 @@ export default function Header() {
             </ul>
             </div>
 
-            <Link to="/contact-us" className="hdr-cta hdr-grad group relative inline-flex shrink-0 whitespace-nowrap items-center gap-2 overflow-hidden rounded-full py-1.5 px-3.5 text-[0.7rem] xl:py-1.5 xl:pl-4 xl:pr-1.5 xl:text-xs font-extrabold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgb(43_76_155/0.7)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-8px_rgb(43_76_155/0.85)]">
-              <span className="relative z-10">Contact Us</span>
-              <span className="relative z-10 hidden xl:grid h-6 w-6 place-items-center rounded-full bg-white/25 ring-1 ring-white/40 transition group-hover:bg-white group-hover:text-brand-700"><ArrowUpRight size={13} aria-hidden="true" /></span>
+            <Link to="/contact-us" className="group inline-flex shrink-0 items-center gap-2 self-center whitespace-nowrap rounded-lg hdr-grad px-4 py-3 text-xs font-extrabold uppercase tracking-[0.06em] text-white xl:px-7">
+              Contact Us
+              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </Link>
           </nav>
 
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-800 ring-1 ring-brand-100 transition hover:bg-accent-500 hover:text-white min-[1100px]:hidden"
+            className="grid h-11 w-11 place-items-center self-center rounded-xl bg-brand-50 text-brand-800 ring-1 ring-brand-100 transition hover:bg-accent-500 hover:text-white min-[1100px]:hidden"
             aria-expanded={mobile}
             aria-controls="mobile-menu"
             aria-label={mobile ? 'Close menu' : 'Open menu'}
@@ -266,64 +266,72 @@ export default function Header() {
           </button>
         </div>
 
-        {/* gradient line along the wavy bottom edge */}
-        <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-3.5 w-full overflow-visible sm:h-5 ${mobile ? 'hidden' : ''}`} aria-hidden="true">
-          <defs>
-            <linearGradient id="hdr-wave" x1="0" x2="1"><stop offset="0" stopColor="#2b4c9b" /><stop offset="0.5" stopColor="#f28c28" /><stop offset="1" stopColor="#2b4c9b" /></linearGradient>
-          </defs>
-          <path d="M1440 20 C 1200 2, 960 4, 720 20 S 240 38, 0 20" fill="none" stroke="url(#hdr-wave)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
+        {/* straight gradient line along the bottom edge */}
+        <div className={`pointer-events-none absolute inset-x-0 top-full z-10 h-[2.5px] bg-[linear-gradient(90deg,#2b4c9b,#f28c28,#2b4c9b)]`} aria-hidden="true" />
       </div>
 
-      {/* Mobile menu */}
-      <div id="mobile-menu" className={`min-[1100px]:hidden ${mobile ? 'block' : 'hidden'}`}>
-        <nav className="hdr-drop relative max-h-[calc(100dvh-4.6rem)] overflow-y-auto overflow-x-hidden bg-[#08122e] px-5 pb-6 pt-5 text-white shadow-2xl" aria-label="Mobile navigation">
-          <span className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true" />
-          <span className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true" />
-          <ul className="relative divide-y divide-white/10">
+      {/* Mobile menu: a drawer that slides in from the right */}
+      <div
+        id="mobile-menu"
+        className={`absolute inset-x-0 top-full overflow-hidden transition-[visibility] duration-300 min-[1100px]:hidden ${scrolled ? 'h-[calc(100dvh-3.95rem)]' : 'h-[calc(100dvh-4.7rem)]'} ${mobile ? 'visible' : 'invisible'}`}
+      >
+        <div onClick={() => setMobile(false)} className={`absolute inset-0 bg-[#0b1a3d]/55 transition-opacity duration-300 ${mobile ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
+        <nav
+          aria-label="Mobile navigation"
+          onClick={(e) => e.target.closest('a') && setMobile(false)}
+          className={`absolute inset-y-0 right-0 flex w-[min(22rem,calc(100%-3.25rem))] flex-col overflow-y-auto overscroll-contain bg-white shadow-[-20px_0_40px_rgb(11_26_61/0.3)] transition-transform duration-300 ease-out motion-reduce:transition-none ${mobile ? 'translate-x-0' : 'translate-x-full'}`}
+        >
+          <ul className="fade-list py-2">
             {[
-              { n: '01', to: '/', label: 'Home', end: true },
-              { n: '02', to: '/about-us', label: 'About Us' },
-              { n: '03', key: 'properties', label: 'Properties', to: '/property', items: propertyItems },
-              { n: '04', key: 'services', label: 'Services', to: '/clients', items: serviceItems },
-              { n: '05', to: '/insights', label: 'Insights' },
-              { n: '06', to: '/faq', label: 'FAQ' },
-            ].map((l, i) => (
-              <li key={l.label} className="hdr-item" style={{ animationDelay: `${i * 50}ms` }}>
-                <div className="flex items-center">
-                  <NavLink to={l.to} end={l.end} className={({ isActive }) => `group flex flex-1 items-center gap-4 py-3.5 font-display text-[1.35rem] font-bold leading-none transition ${isActive ? 'text-accent-400' : 'text-white'}`}>
-                    {({ isActive }) => (<>
-                      <span className={`w-6 font-sans text-[0.7rem] font-extrabold tracking-widest ${isActive ? 'text-accent-400' : 'text-white/35'}`}>{l.n}</span>
-                      <span className="relative">{l.label}{isActive && <span className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-accent-500" aria-hidden="true" />}</span>
-                    </>)}
-                  </NavLink>
+              { key: 'home', to: '/', label: 'Home', icon: Home },
+              { key: 'about', to: '/about-us', label: 'About Us', icon: Info },
+              { key: 'properties', label: 'Properties', icon: Building2, items: propertyItems },
+              { key: 'services', label: 'Services', icon: Briefcase, items: serviceItems },
+              { key: 'insights', to: '/insights', label: 'Insights', icon: BookOpen },
+              { key: 'faq', to: '/faq', label: 'FAQ', icon: HelpCircle },
+            ].map((l) => {
+              const on = activeKey === l.key;
+              const Icon = l.icon;
+              const rowCls = 'flex w-full items-center gap-3 px-4 py-2.5 text-left font-[Fraunces,Georgia,serif] text-lg font-semibold text-brand-800';
+              const inner = (
+                <>
+                  <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] ${on ? 'bg-[linear-gradient(100deg,#f28c28,#e8692c_40%,#2b4c9b)] text-white' : 'bg-[#eef2fc] text-[#2b4c9b]'}`}><Icon size={18} aria-hidden="true" /></span>
+                  <span className={on ? 'nav-grad-text' : ''}>{l.label}</span>
+                  {on && <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#f28c28] to-[#2b4c9b]" aria-hidden="true" />}
+                </>
+              );
+              return (
+                <li key={l.key}>
                   {l.items ? (
-                    <button type="button" aria-label={`Show ${l.label} menu`} aria-expanded={sub === l.key} onClick={() => setSub(sub === l.key ? '' : l.key)} className={`grid h-9 w-9 place-items-center rounded-full border transition ${sub === l.key ? 'border-accent-400 bg-accent-500 text-white' : 'border-white/20 text-white/80'}`}>
-                      <ChevronDown size={18} className={`transition duration-300 ${sub === l.key ? 'rotate-180' : ''}`} />
+                    <button type="button" aria-expanded={sub === l.key} onClick={() => setSub(sub === l.key ? '' : l.key)} className={rowCls}>
+                      {inner}
+                      <ChevronDown size={18} className={`ml-auto shrink-0 text-[#2b4c9b] transition-transform duration-300 ${sub === l.key ? 'rotate-180' : ''}`} aria-hidden="true" />
                     </button>
-                  ) : <ArrowUpRight size={18} className="text-white/30" aria-hidden="true" />}
-                </div>
-                {l.items && (
-                  <div hidden={sub !== l.key} className="animate-[hdr-drop_0.35s_ease-out] pb-3">
-                    <ul className="ml-10 space-y-0.5 border-l border-white/15 px-5">
-                      {l.items.map((it) => (
-                        <li key={it.to}>
-                          <NavLink to={it.to} className={({ isActive }) => `flex items-center gap-2.5 py-2 text-[0.95rem] font-semibold transition ${isActive ? 'text-accent-400' : 'text-white/80'}`}>
-                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
-                            <span className="min-w-0 flex-1 truncate">{it.label}</span>
-                            {it.badge && <span className="rounded-full bg-accent-500 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-wider text-white">{it.badge}</span>}
-                          </NavLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </li>
-            ))}
+                  ) : (
+                    <Link to={l.to} aria-current={on ? 'page' : undefined} className={rowCls}>{inner}</Link>
+                  )}
+                  {l.items && (
+                    <div className={`grid transition-[grid-template-rows,visibility] duration-300 ${sub === l.key ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}>
+                      <ul className="overflow-hidden">
+                        {l.items.map((it) => (
+                          <li key={it.to}>
+                            <NavLink to={it.to} className={({ isActive }) => `flex items-center gap-2.5 py-2 pl-16 pr-4 text-[0.9rem] font-medium ${isActive ? 'text-[#e8692c]' : 'text-brand-800'}`}>
+                              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#f28c28] to-[#2b4c9b]" aria-hidden="true" />
+                              <span className="min-w-0 flex-1">{it.label}</span>
+                              {it.badge && <span className="rounded-full bg-accent-500 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-wider text-white">{it.badge}</span>}
+                            </NavLink>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
-          <div className="hdr-item relative mt-5 grid grid-cols-2 gap-3" style={{ animationDelay: '320ms' }}>
-            <Link to="/contact-us" className="hdr-grad inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">Contact Us <ArrowUpRight size={15} aria-hidden="true" /></Link>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-[#25d366] px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#4ade80]">WhatsApp</a>
+          <div className="mt-auto grid gap-2.5 p-4">
+            <Link to="/contact-us" className="hdr-grad inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-xs font-extrabold uppercase tracking-[0.06em] text-white">Contact Us <ArrowRight size={14} aria-hidden="true" /></Link>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-lg border-[1.5px] border-[#1f9d55] px-4 py-3 text-xs font-extrabold uppercase tracking-[0.06em] text-[#15803d]">WhatsApp</a>
           </div>
         </nav>
       </div>

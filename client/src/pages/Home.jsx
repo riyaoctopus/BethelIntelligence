@@ -4,6 +4,7 @@ import { ArrowRight, Check, Building2, Sparkles, Landmark, Phone, BatteryChargin
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
 import HeroSlider from '../components/HeroSlider.jsx';
+import { FounderTeaser } from '../components/Founder.jsx';
 import Reveal from '../components/Reveal.jsx';
 import CountUp from '../components/CountUp.jsx';
 import LoanBand from '../components/LoanBand.jsx';
@@ -569,6 +570,7 @@ export default function Home() {
       <Who d={h.who} />
       <Dream d={h.dream} />
       <AboutBethel a={c.about} />
+      {c.about.founder && <FounderTeaser founder={c.about.founder} />}
       <BestPlace d={h.bestPlace} />
       <NewLaunches />
       <RealService d={h.realService} />

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const RUN_MS = 3600; // main sequence
-const OUT_MS = 1100; // zoom-through + curtain exit
+const SPEED = 1.7; // plays every animation this much faster than written in index.css
+const RUN_MS = 1850; // main sequence
+const OUT_MS = 650; // zoom-through + curtain exit (about 2.5 seconds in all)
 
 function shouldShow() {
   try {
@@ -36,6 +37,15 @@ const DIRT = Array.from({ length: 22 }, (_, i) => ({ dx: (rnd(i, 6) - 0.5) * 720
 export default function Splash() {
   const [phase, setPhase] = useState(() => (shouldShow() ? 'in' : 'done'));
 
+  const box = useRef(null);
+  // speed up the animations of this phase, including the exit transitions that start on the next frame
+  useEffect(() => {
+    const hurry = () => box.current?.getAnimations?.({ subtree: true }).forEach((a) => { a.playbackRate = SPEED; });
+    hurry();
+    const frame = requestAnimationFrame(hurry);
+    return () => cancelAnimationFrame(frame);
+  }, [phase]);
+
   // remember that this visit has seen the opening (set in an effect so React's double-invoked initialiser can't skip it)
   useEffect(() => { try { if (phase !== 'done') sessionStorage.setItem('bethel-splash-seen', '1'); } catch { /* storage blocked */ } }, [phase]);
 
@@ -57,7 +67,7 @@ export default function Splash() {
 
   useEffect(() => {
     if (phase !== 'done') return;
-    window.scrollTo(0, 0);
+    if (!window.location.hash) window.scrollTo(0, 0); // a link to a section keeps its place
     document.documentElement.classList.remove('splash-active');
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
@@ -69,7 +79,7 @@ export default function Splash() {
   ));
 
   return (
-    <div className={`splash fixed inset-0 z-[300] overflow-hidden ${phase === 'out' ? 'splash-out' : ''}`} role="presentation" aria-hidden="true">
+    <div ref={box} className={`splash fixed inset-0 z-[300] overflow-hidden ${phase === 'out' ? 'splash-out' : ''}`} role="presentation" aria-hidden="true">
       <div className="splash-half splash-top" aria-hidden="true" />
       <div className="splash-half splash-bottom" aria-hidden="true" />
 

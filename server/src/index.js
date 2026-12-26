@@ -10,7 +10,8 @@ import 'dotenv/config';
 
 import { content, properties, projects, newLaunches, resale, faq, insights } from './data.js';
 import { sendMail } from './mailer.js';
-import { loadTemplate, metaFor, renderPage, robotsTxt, sitemapXml } from './seo.js';
+import { loadTemplate, metaFor, renderPage, robotsTxt, sitemapXml, SITE_URL } from './seo.js';
+import { llmsTxt } from './aeo.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..', '..');
@@ -183,11 +184,12 @@ if (fs.existsSync(clientDist)) {
   app.use(express.static(clientDist, { maxAge: '1h', index: false }));
   loadTemplate(path.join(clientDist, 'index.html'));
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(robotsTxt()));
+  app.get('/llms.txt', (_req, res) => res.type('text/plain').send(llmsTxt(SITE_URL)));
   app.get('/sitemap.xml', (_req, res) => res.type('application/xml').send(sitemapXml()));
   // Every page gets its own title, description, canonical, social tags and structured data in the raw HTML
   app.get('*', (req, res) => {
     const meta = metaFor(req.path);
-    res.status(meta ? 200 : 404).type('html').send(renderPage(meta));
+    res.status(meta ? 200 : 404).set('Cache-Control', 'no-cache').type('html').send(renderPage(meta));
   });
 } else {
   app.get('/', (_req, res) => res.type('text').send('Bethel Associates API is running. Build the client (npm run build) or run npm run dev.'));

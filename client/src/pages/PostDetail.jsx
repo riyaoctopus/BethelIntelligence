@@ -105,7 +105,7 @@ export default function PostDetail({ section }) {
 
   return (
     <>
-      <Seo title={post.title} description={post.summary} />
+      <Seo title={post.title} description={post.summary} path={post.types.includes('property') ? `/property/${post.slug}` : undefined} />
       <PageBanner title={post.title} crumbs={[{ label: sectionLabel, to: base }, { label: post.title }]} slides={[post.image]} waveColor="#f6f8fc" />
       <section className="relative isolate overflow-clip bg-surface py-8 sm:py-12">
         <span className="pointer-events-none absolute -left-24 top-20 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
@@ -137,13 +137,13 @@ export default function PostDetail({ section }) {
               </div>
               <h2 className="mt-4 font-display text-xl font-bold leading-snug text-brand-800 sm:text-2xl">{post.title}</h2>
               <span className="mt-3 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-12 rounded-full bg-accent-500" /><span className="h-1.5 w-5 rounded-full bg-brand-600" /></span>
-              <dl className="mt-5 grid grid-cols-2 gap-2.5">
+              <dl className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {details.map((f) => {
                   const Icon = IconFor(f.icon);
                   return (
                     <div key={f.label} className="flex min-w-0 items-center gap-3 rounded-2xl border border-brand-100 border-l-4 border-l-accent-500 bg-brand-50/60 p-2.5 sm:p-3">
                       <span className="hdr-grad grid h-9 w-9 shrink-0 place-items-center rounded-lg text-white shadow-md sm:h-10 sm:w-10"><Icon size={17} aria-hidden="true" /></span>
-                      <span className="min-w-0 leading-tight"><dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt><dd className="mt-0.5 break-words text-[0.82rem] font-bold text-brand-800 sm:text-sm">{f.value}</dd></span>
+                      <span className="min-w-0 flex-1 leading-tight"><dt className="text-[0.65rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt><dd className="mt-0.5 text-[0.82rem] font-bold text-brand-800 sm:text-sm">{f.value}</dd></span>
                     </div>
                   );
                 })}

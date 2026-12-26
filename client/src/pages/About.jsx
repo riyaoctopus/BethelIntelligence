@@ -7,6 +7,8 @@ import CountUp from '../components/CountUp.jsx';
 import Img from '../components/Img.jsx';
 import MobileMarquee from '../components/MobileMarquee.jsx';
 import Seo from '../components/Seo.jsx';
+import { Founder } from '../components/Founder.jsx';
+import Credentials from '../components/Credentials.jsx';
 
 const NAVY = 'bg-[linear-gradient(150deg,#0b1a3d,#16307a)]';
 
@@ -76,6 +78,10 @@ export default function About() {
           </div>
         </div>
       </section>
+
+      {a.founder && <Founder founder={a.founder} site={site} />}
+
+      {a.compliance && <Credentials data={a.compliance} site={site} />}
 
       {/* 2 · 18 years: photo and story in one card */}
       <section className="relative isolate overflow-hidden py-14 sm:py-20">

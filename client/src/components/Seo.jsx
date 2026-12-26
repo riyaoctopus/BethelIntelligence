@@ -10,7 +10,7 @@ const setMeta = (attr, key, value) => {
 };
 // Keeps the tab title, description, canonical URL and share tags in step with the current page (the server
 // already sends the right ones in the first HTML for crawlers; this covers in-app navigation).
-export default function Seo({ title, description }) {
+export default function Seo({ title, description, path }) {
   useEffect(() => {
     const full = title ? `${title} | ${BASE}` : `${BASE} – A Home Changes Everything`;
     document.title = full;
@@ -25,8 +25,8 @@ export default function Seo({ title, description }) {
     let l = document.querySelector('link[rel="canonical"]');
     if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
     const origin = (document.querySelector('meta[property="og:url"]')?.content || '').match(/^https?:\/\/[^/]+/)?.[0] || SITE;
-    l.href = origin + window.location.pathname.replace(/(.)\/+$/, '$1');
+    l.href = origin + (path || window.location.pathname.replace(/(.)\/+$/, '$1'));
     setMeta('property', 'og:url', l.href);
-  }, [title, description]);
+  }, [title, description, path]);
   return null;
 }

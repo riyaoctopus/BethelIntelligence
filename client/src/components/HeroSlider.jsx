@@ -21,7 +21,7 @@ const BANNERS = [
   { src: '/uploads/2023/11/Banner-1920-x-750-px-1920-x-1080-px.png', alt: 'Bethel Associates. The simplest way to manage your real estate assets. Contact us.', dwell: 5500 },
 ];
 
-// Home hero: the company's banners on a waving cloth, with photographs playing full-bleed behind.
+// Home hero: the company's banners on a billowing flag, with photographs playing full-bleed behind.
 export default function HeroSlider() {
   const { home } = useContent();
   const stats = home?.dream?.stats || [];
@@ -69,7 +69,7 @@ export default function HeroSlider() {
         </div>
 
         {/* the waving banner: each time it changes, the photo behind moves on too */}
-        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:w-[47%] lg:max-w-none lg:shrink-0 lg:self-center xl:w-[50%]">
+        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:-mt-8 lg:w-[47%] lg:max-w-[calc((100dvh-10rem)*1.34)] lg:shrink-0 lg:self-start xl:w-[50%]">
           <Link to="/contact-us" aria-label="Contact Bethel Associates" className="block">
             <ClothBanner images={BANNERS} onImage={() => setI((n) => (n + 1) % SCENES.length)} />
           </Link>

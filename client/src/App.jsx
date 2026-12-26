@@ -7,6 +7,7 @@ import WhatsAppButton from './components/WhatsAppButton.jsx';
 import ScrollManager from './components/ScrollManager.jsx';
 import Home from './pages/Home.jsx';
 import Splash from './components/Splash.jsx';
+import EventPopup from './components/EventPopup.jsx';
 
 const About = lazy(() => import('./pages/About.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
@@ -76,6 +77,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <EventPopup />
     </ContentProvider>
     </>
   );
