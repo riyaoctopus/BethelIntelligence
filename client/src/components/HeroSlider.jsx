@@ -1,129 +1,82 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Sun, Building2 } from 'lucide-react';
+import { ArrowRight, Building2, Sparkles } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import CountUp from './CountUp.jsx';
+import ClothScene from './ClothScene.jsx';
 import ClothBanner from './ClothBanner.jsx';
-import HeroDeco from './HeroDeco.jsx';
+import Breeze from './Breeze.jsx';
+import { WaveEdge } from './Wave.jsx';
 
-const pick = (s) => s.mobile || s.src;
-const ARCHES = [
-  { src: '/images/new-launch/prestige-greenbrook/hero.webp', label: 'Apartments', to: '/new-launch-properties' },
-  { src: '/images/new-launch/sumadhura-panorama/hero.webp', label: 'Villas', to: '/property' },
-  { src: '/images/new-launch/arvind-the-park/hero.webp', label: 'Plots', to: '/property' },
+const OFFERS = ['Plots', 'Villas', 'Apartments', 'New Launches', 'Home Loans', 'Construction', 'Interiors'];
+// photographs that play behind the whole hero
+const SCENES = [
+  { src: '/uploads/2023/10/805e692de06d600492bbb078b76cd158-scaled.jpg', label: 'Apartments', to: '/new-launch-properties' },
+  { src: '/uploads/2023/10/luxury-real-estate.jpg', label: 'Villas', to: '/property' },
+  { src: '/uploads/2023/10/g1-1.jpg', label: 'Projects', to: '/our-projects' },
 ];
-// Letters rise one by one from behind a mask (words never break across lines).
-function Letters({ text, from = 0, tone = '' }) {
-  let n = 0;
-  return (
-    <span className="inline-block">
-      {text.split(' ').map((w, wi) => (
-        <span key={wi} className="inline-block whitespace-nowrap">
-          {[...w].map((ch, k) => (
-            <span key={k} className="inline-block overflow-hidden align-bottom -mb-[0.2em]">
-              <span className={'hero-word inline-block pb-[0.2em] ' + tone} style={{ animationDelay: (0.3 + (from + n++) * 0.05) + 's' }}>{ch}</span>
-            </span>
-          ))}
-          {'\u00A0'}
-        </span>
-      ))}
-    </span>
-  );
-}
+// the company's two banners, shown on the waving cloth
+const BANNERS = [
+  { src: '/uploads/2023/11/real-estate-banner-1920-x-750-px-1920-x-1080-px.png', alt: 'Bethel Associates, real estate. Book your plot.', dwell: 5500 },
+  { src: '/uploads/2023/11/Banner-1920-x-750-px-1920-x-1080-px.png', alt: 'Bethel Associates. The simplest way to manage your real estate assets. Contact us.', dwell: 5500 },
+];
 
-// Home hero: headline, copy and stats are layered over / around the main "Bethel Associates" banner, which
-// stays fully visible in a tilting frame. The other banners swap inside floating cards and the backdrop.
-export default function HeroSlider({ slides }) {
+// Home hero: the company's banners on a waving cloth, with photographs playing full-bleed behind.
+export default function HeroSlider() {
   const { home } = useContent();
   const stats = home?.dream?.stats || [];
-  const main = slides.find((x) => /real-estate-banner/.test(x.src)) || slides[0];
-  const others = slides.filter((x) => x !== main);
-  const all = [main, ...others];
   const [i, setI] = useState(0);
 
   return (
-    <section className="hero relative isolate overflow-hidden bg-[#05070d] text-white lg:flex lg:min-h-[calc(100dvh-5.7rem)] lg:items-center" aria-label="Featured banner">
-      {/* Backdrop: near-black with a blue glow; photos fade in step with the cloth's image changes */}
-      <div className="absolute inset-0 -z-30 bg-[#05070d]" aria-hidden="true">
-        {all.map((s, k) => (
-          <img
-            key={s.src}
-            src={pick(s)}
-            alt=""
-            loading={k === 0 ? 'eager' : 'lazy'}
-            className={`absolute inset-0 h-full w-full object-cover blur-[3px] transition-opacity duration-[1800ms] ${k === i ? 'opacity-65 ' + (k % 2 ? 'hero-kb-b' : 'hero-kb-a') : 'opacity-0'}`}
-          />
-        ))}
-      </div>
-      <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_90%_60%_at_50%_108%,rgb(37_99_235/0.75),rgb(29_58_138/0.35)_45%,transparent_75%),linear-gradient(180deg,rgb(5_7_13/0.9)_0%,rgb(5_7_13/0.55)_55%,rgb(5_7_13/0.25)_100%)]" aria-hidden="true" />
-      <span className="hero-orb absolute -left-24 top-10 -z-10 h-72 w-72 rounded-full bg-accent-500/20 blur-3xl" aria-hidden="true" />
-      <span className="hero-orb hero-orb-2 absolute -right-20 bottom-0 -z-10 h-80 w-80 rounded-full bg-blue-500/30 blur-3xl" aria-hidden="true" />
-      <span className="hero-bokeh absolute inset-0 -z-10" aria-hidden="true" />
+    <section className="relative isolate flex overflow-hidden bg-brand-900 text-white lg:min-h-[max(38rem,calc(100dvh-5.7rem))]" aria-label="Featured banner">
+      <ClothScene photos={SCENES} index={i} className="absolute inset-0 -z-20" />
+      {/* shade behind the words only, so the photograph stays bright */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_26_61/0.78),rgb(11_26_61/0.56)_60%,rgb(11_26_61/0.74))] lg:bg-[linear-gradient(90deg,rgb(11_26_61/0.94)_0%,rgb(11_26_61/0.82)_34%,rgb(11_26_61/0.25)_60%,transparent_78%),linear-gradient(0deg,rgb(11_26_61/0.6),transparent_38%)]" aria-hidden="true" />
+      <Breeze className="absolute inset-0 -z-10" />
 
-      <div className="container-x relative grid w-full items-center gap-6 pb-14 pt-8 sm:gap-8 sm:pb-24 sm:pt-16 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-stretch lg:gap-0 lg:pb-[calc(3.5rem+1.5vh)] lg:pt-[calc(2.5rem+3vh)]">
-        {/* Waving cloth showing all three banners (main one first and longest) */}
-        <div className="relative order-last lg:-my-[3vh] lg:-ml-[3%] lg:-mr-5">
-          <HeroDeco />
-          <ClothBanner onImage={setI} images={[{ ...main, src: main.mobile || main.src, fit: 'contain', dwell: 8000 }, ...others.map((o) => ({ ...o, src: o.mobile || o.src, fit: o.overlay ? 'cover' : 'contain', dwell: 4000 }))]} className="hero-frame-in relative z-10 mx-auto w-full max-w-md sm:max-w-xl lg:ml-auto lg:mr-0 lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))]" />
-          {/* three arch "doorways" sit in the empty space under the hanging cloth */}
-          <div className="relative z-20 mx-auto -mt-2 hidden w-full max-w-md grid-cols-3 sm:grid items-end gap-3 sm:max-w-xl lg:ml-auto lg:mr-0 lg:-mt-[8%] lg:max-w-[min(54rem,calc((100dvh-8rem)*1.45))] lg:gap-4 lg:px-[10%]">
-            {ARCHES.map((a, k) => (
-              <Link key={a.label} to={a.to} className={'hero-pop group relative aspect-[3/3.5] overflow-hidden rounded-t-[999px] rounded-b-xl border-[3px] border-white/35 shadow-2xl shadow-black/50 ' + (k === 1 ? '-translate-y-3' : '')} style={{ animationDelay: `${1.6 + k * 0.15}s` }}>
-                <img src={a.src} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2 pt-8 text-center text-[0.6rem] font-bold uppercase tracking-widest sm:text-[0.68rem]">{a.label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        {/* Copy */}
-        <div className="relative z-30 lg:flex lg:flex-col lg:justify-between lg:pr-4">
-          <p className="hero-rise inline-flex w-fit items-center gap-3 self-start rounded-full border border-accent-400/40 bg-gradient-to-r from-accent-500/25 to-brand-500/30 py-1.5 pl-1.5 pr-6 text-[0.7rem] font-bold uppercase tracking-[0.2em] text-white backdrop-blur sm:text-xs" style={{ animationDelay: '0.1s' }}>
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 shadow-lg shadow-accent-600/40"><Sun size={15} className="hero-spin" aria-hidden="true" /></span>
-            <span className="leading-none">Bethel Associates</span> <span className="h-3.5 w-px bg-white/40" aria-hidden="true" /> <span className="leading-none">Since 2005</span>
-          </p>
-
-          <div className="relative mt-7 sm:mt-9 lg:mt-[3vh]">
-            <h1 className="hero-title leading-[1.04] [filter:drop-shadow(0_10px_22px_rgb(0_0_0/0.5))] lg:leading-[1]">
-              <span className="block text-[1.7rem] font-[600] tracking-[0.01em] text-white sm:text-[2.3rem] lg:whitespace-nowrap lg:text-[min(2.9vw,2.8rem,6.4vh)]">
-                <Letters text="Open the door to your" />
-              </span>
-              <span className="mt-1 block text-[3.2rem] font-[900] leading-[1] tracking-[-0.01em] sm:text-[5rem] lg:whitespace-nowrap lg:text-[min(4.7vw,5rem,11.5vh)]"><Letters text="dream home" from={21} tone="hero-gold" /></span>
-              <span className="mt-2 flex items-center gap-3 text-[0.8rem] font-semibold uppercase tracking-[0.18em] text-white/80 sm:text-sm lg:text-[min(1.1rem,2.5vh)] lg:font-extrabold">
-                <span className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-accent-500 to-accent-300" aria-hidden="true" />Kammanahalli, Bengaluru
-              </span>
-            </h1>
-          </div>
-
-          <p className="hero-rise mt-5 max-w-md border-l-4 border-accent-500 py-0.5 pl-3.5 text-[0.95rem] leading-[1.6] text-white/90 sm:mt-9 sm:max-w-lg sm:text-lg lg:mt-[3.2vh] lg:max-w-[34rem] lg:text-[min(1.4rem,3vh)] lg:font-medium" style={{ animationDelay: '1.5s' }}>
+      <div className="container-x flex w-full flex-col justify-center pb-24 pt-10 sm:pb-28 sm:pt-14 lg:pb-24 lg:pt-16">
+      <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-accent-400 sm:text-[0.8rem]">Real Estate · Since 2005</p>
+          <p className="mt-2 font-display text-xl font-bold uppercase tracking-wide text-white sm:text-2xl">Bethel Associates</p>
+          <h1 className="hero-title mt-4 leading-[1.04] [filter:drop-shadow(0_10px_22px_rgb(0_0_0/0.5))]">
+            <span className="block text-[1.7rem] font-semibold text-white sm:text-[2.6rem] lg:text-[min(3.1rem,3.7vw,6.4vh)]">Open the door to your</span>
+            <span className="mt-1 block"><span className="hero-gold text-[3.1rem] leading-[1.1] sm:text-[5rem] lg:text-[min(5.4rem,6.4vw,11vh)]">dream home</span></span>
+            <span className="mt-3 flex items-center gap-3 text-[0.8rem] font-extrabold uppercase tracking-[0.2em] text-white/80 sm:text-[0.95rem]">
+              <span className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-accent-500 to-transparent sm:w-14" aria-hidden="true" />Kammanahalli, Bengaluru
+            </span>
+          </h1>
+          <p className="mt-5 max-w-[36rem] border-l-4 border-accent-500 py-0.5 pl-4 leading-relaxed text-white/90 sm:pl-5 sm:text-[1.05rem] lg:font-medium">
             Plots, houses, apartments and the latest new launches, with <b className="font-bold text-accent-400">home loans, construction and interiors</b> under one roof.
           </p>
-
-          <ul className="hero-rise mt-5 hidden flex-wrap gap-2 sm:flex lg:mt-[2vh]" style={{ animationDelay: '1.6s' }} aria-label="What we offer">
-            {['Plots', 'Villas', 'Apartments', 'New Launches', 'Home Loans', 'Construction', 'Interiors'].map((t) => (
-              <li key={t} className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-white/90 backdrop-blur sm:text-xs lg:text-[min(0.95rem,2.3vh)] lg:font-bold">{t}</li>
-            ))}
+          <ul className="mt-5 flex max-w-[36rem] flex-wrap gap-x-3 gap-y-1.5 text-[0.82rem] text-white/85" aria-label="What we offer">
+            {OFFERS.map((t) => <li key={t} className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />{t}</li>)}
           </ul>
-
-          <div className="hero-rise mt-5 flex flex-wrap gap-2.5 sm:mt-8 sm:flex-wrap sm:gap-4 lg:mt-[2.6vh] lg:flex-nowrap lg:gap-2.5 xl:gap-3" style={{ animationDelay: '1.7s' }}>
-            <Link to="/new-launch-properties" className="btn-accent hero-shine group justify-center whitespace-nowrap lg:!px-5 lg:!py-3 lg:!text-sm xl:!px-7 xl:!py-3.5 xl:!text-base">
-              <Sparkles size={16} aria-hidden="true" /> New Launches <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-            <Link to="/property" className="btn-outline justify-center whitespace-nowrap lg:!px-5 lg:!py-3 lg:!text-sm xl:!px-7 xl:!py-3.5 xl:!text-base"><Building2 size={16} aria-hidden="true" /> Properties</Link>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/new-launch-properties" className="btn-accent hero-shine group"><Sparkles size={16} aria-hidden="true" /> New Launches <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" /></Link>
+            <Link to="/property" className="btn-outline"><Building2 size={16} aria-hidden="true" /> Properties</Link>
           </div>
-
           {stats.length > 0 && (
-            <ul className="mt-6 flex max-w-lg items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md sm:mt-10 lg:mt-[2.8vh] lg:max-w-[34rem] lg:py-[1.2vh]">
-              {stats.map((s, k) => (
-                <li key={s.label} className="hero-pop min-w-0 flex-1 px-3 sm:px-4" style={{ animationDelay: `${1.9 + k * 0.15}s` }}>
-                  <p className="font-display text-xl font-extrabold leading-none text-accent-400 sm:text-2xl"><CountUp value={s.value} /></p>
-                  <p className="mt-1 text-[0.66rem] font-medium leading-tight text-white/80 sm:text-xs">{s.label}</p>
+            <ul className="mt-6 flex max-w-[36rem] items-stretch divide-x divide-white/15 rounded-2xl border border-white/15 bg-white/[0.07] py-3 backdrop-blur-md">
+              {stats.map((s) => (
+                <li key={s.label} className="min-w-0 flex-1 px-3 sm:px-5">
+                  <p className="font-display text-2xl font-extrabold leading-none text-accent-400 sm:text-3xl"><CountUp value={s.value} /></p>
+                  <p className="mt-1.5 text-xs font-medium leading-tight text-white/80 sm:text-sm">{s.label}</p>
                 </li>
               ))}
             </ul>
           )}
         </div>
+
+        {/* the waving banner: each time it changes, the photo behind moves on too */}
+        <div className="mx-auto w-full max-w-xl lg:mx-0 lg:w-[47%] lg:max-w-none lg:shrink-0 lg:self-center xl:w-[50%]">
+          <Link to="/contact-us" aria-label="Contact Bethel Associates" className="block">
+            <ClothBanner images={BANNERS} onImage={() => setI((n) => (n + 1) % SCENES.length)} />
+          </Link>
+        </div>
       </div>
+      </div>
+      <WaveEdge color="#ffffff" />
     </section>
   );
 }

@@ -24,7 +24,7 @@ function activeKeyFor(pathname, projectSlugs) {
 // transparent-background logo, so it blends into the bar whether it is white or frosted
 const LOGO = '/uploads/2023/08/Bethel-Associates-logo.png';
 import { lockScroll } from '../lib/scrollLock.js';
-const MASK_URL = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0%20-1%20H1440%20V14%20C%201300%2040,%201120%2040,%20960%2020%20S%20600%20-2,%20420%2016%20S%20130%2038,%200%2016%20Z\' fill=\'black\'/%3E%3C/svg%3E")';
+const MASK_URL = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 40\' preserveAspectRatio=\'none\'%3E%3Cpath d=\'M0%20-1%20H1440%20V20%20C%201200%202,%20960%204,%20720%2020%20S%20240%2038,%200%2020%20Z\' fill=\'black\'/%3E%3C/svg%3E")';
 
 const MASK_STACK = `linear-gradient(#000,#000), ${MASK_URL}`;
 
@@ -125,7 +125,7 @@ export default function Header() {
       <div className="relative">
         {/* one frosted layer behind the bar and its wavy edge, so there is no seam between them */}
         <div
-          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 [--wh:1.25rem] sm:[--wh:1.75rem] transition-colors duration-300 ${scrolled ? 'bg-white/65 backdrop-blur-xl backdrop-saturate-150' : 'bg-white'}`}
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 [--wh:0.875rem] sm:[--wh:1.25rem] transition-colors duration-300 ${scrolled ? 'bg-white/65 backdrop-blur-xl backdrop-saturate-150' : 'bg-white'}`}
           style={{ bottom: mobile ? 0 : 'calc(var(--wh) * -1)', WebkitMaskImage: mobile ? 'none' : MASK_STACK, maskImage: mobile ? 'none' : MASK_STACK, WebkitMaskSize: '100% calc(100% - var(--wh) + 1px), 100% var(--wh)', maskSize: '100% calc(100% - var(--wh) + 1px), 100% var(--wh)', WebkitMaskPosition: 'top, bottom', maskPosition: 'top, bottom', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' }}
           aria-hidden="true"
         />
@@ -267,11 +267,11 @@ export default function Header() {
         </div>
 
         {/* gradient line along the wavy bottom edge */}
-        <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-5 w-full overflow-visible sm:h-7 ${mobile ? 'hidden' : ''}`} aria-hidden="true">
+        <svg viewBox="0 0 1440 40" preserveAspectRatio="none" className={`pointer-events-none absolute inset-x-0 top-[calc(100%-1px)] h-3.5 w-full overflow-visible sm:h-5 ${mobile ? 'hidden' : ''}`} aria-hidden="true">
           <defs>
             <linearGradient id="hdr-wave" x1="0" x2="1"><stop offset="0" stopColor="#2b4c9b" /><stop offset="0.5" stopColor="#f28c28" /><stop offset="1" stopColor="#2b4c9b" /></linearGradient>
           </defs>
-          <path d="M1440 14 C 1300 40, 1120 40, 960 20 S 600 -2, 420 16 S 130 38, 0 16" fill="none" stroke="url(#hdr-wave)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d="M1440 20 C 1200 2, 960 4, 720 20 S 240 38, 0 20" fill="none" stroke="url(#hdr-wave)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
 

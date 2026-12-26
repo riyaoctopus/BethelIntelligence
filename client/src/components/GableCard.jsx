@@ -6,78 +6,82 @@ import Reveal from './Reveal.jsx';
 
 export const ICONS = { size: Ruler, area: Maximize2, facing: Compass, bhk: BedDouble, price: IndianRupee, khata: FileCheck2, floors: Layers, towers: Building2, status: BadgeCheck, date: CalendarClock };
 
-const RAYS = Array.from({ length: 12 }, (_, i) => i * 30);
+const RAYS = Array.from({ length: 11 }, (_, i) => -150 + i * 30);
+const ROOF = 'polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%)';
 
-// "Sunrise home" card, shared by the Property page, the Projects page and the home page cards.
-// The photo is cut into a house roofline, a sun with turning rays rises from behind the roof, and a strip of
-// grass runs along the bottom.
+// The card is drawn from the company logo: an orange sun rising behind a blue solar-panel roof, a white
+// four-pane window in the gable, and the smooth green leaf sweep along the ground.
 export default function GableCard({ to, image, chip, title, date, place, text, facts: given, cta = 'Read More', index = 0 }) {
   const parsed = given ? { facts: given, text: '' } : extractFacts(text);
   const facts = parsed.facts;
   return (
     <Reveal as="article" delay={(index % 3) * 90} className="group h-full">
-      <div className="relative flex h-full flex-col pt-10 transition-transform duration-500 group-hover:-translate-y-1.5">
-        {/* the sun, behind the roof */}
-        <span className="pointer-events-none absolute left-[76%] top-[0.35rem] z-0 h-[5.5rem] w-[5.5rem] -translate-x-1/2 transition-transform duration-700 ease-out group-hover:-translate-y-2.5" aria-hidden="true">
+      <div className="relative flex h-full flex-col pt-6 transition-transform duration-500 group-hover:-translate-y-1">
+        <span className="pointer-events-none absolute left-[78%] top-0 z-0 h-16 w-16 -translate-x-1/2 transition-transform duration-700 ease-out group-hover:-translate-y-1.5" aria-hidden="true">
           <svg viewBox="0 0 100 100" className="h-full w-full overflow-visible">
             <g className="sun-rays">
-              {RAYS.map((a) => <polygon key={a} points="50,1 45,15 55,15" fill="#f9a03a" transform={`rotate(${a} 50 50)`} />)}
+              {RAYS.map((a) => <polygon key={a} points="50,0 42,17 58,17" fill="#f7941d" transform={`rotate(${a} 50 50)`} />)}
             </g>
-            <circle cx="50" cy="50" r="25" fill="#f28c28" />
-            <circle cx="43" cy="43" r="14" fill="#ffb257" opacity="0.7" />
+            <circle cx="50" cy="50" r="29" fill="#f28c28" />
+            <circle cx="44" cy="44" r="17" fill="#ffa640" opacity="0.75" />
           </svg>
         </span>
 
-        <div className="relative z-10 flex flex-1 cursor-pointer flex-col drop-shadow-[0_14px_18px_rgb(11_26_61/0.18)]">
-          <Link to={to} className="relative block aspect-[4/3]" tabIndex={-1} aria-hidden="true">
-            <span className="gable-cut absolute inset-0 bg-accent-500 transition-colors duration-500 group-hover:bg-brand-600" />
-            <span className="gable-cut absolute inset-x-0 bottom-0 top-[4px] overflow-hidden bg-brand-50">
-              <Img src={image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-              <span className="absolute inset-0 bg-gradient-to-t from-brand-900/35 via-transparent to-transparent" />
+        <div className="relative z-10 flex flex-1 cursor-pointer flex-col drop-shadow-[0_8px_16px_rgb(11_26_61/0.13)]">
+          <Link to={to} className="relative block aspect-[16/11]" tabIndex={-1} aria-hidden="true">
+            {/* blue roof with panel lines, over a white gable */}
+            <span className="absolute inset-0 bg-[linear-gradient(100deg,#0a6ac4_20%,#27206b)]" style={{ clipPath: ROOF }}>
+              <span className="absolute inset-0 bg-[repeating-linear-gradient(72deg,transparent_0_21px,rgb(255_255_255/0.75)_21px_22px),repeating-linear-gradient(-6deg,transparent_0_8px,rgb(255_255_255/0.6)_8px_9px)]" />
+            </span>
+            <span className="absolute inset-x-0 bottom-0 top-[13px] overflow-hidden bg-white" style={{ clipPath: ROOF }}>
+              <span className="absolute inset-x-0 bottom-0 top-[3px] overflow-hidden" style={{ clipPath: ROOF }}>
+                <Img src={image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+              </span>
+            </span>
+            {/* the logo's window */}
+            <span className="absolute left-1/2 top-[22px] grid h-[18px] w-[18px] -translate-x-1/2 grid-cols-2 gap-[2px] rounded-[2px] bg-white p-[2px]">
+              {[0, 1, 2, 3].map((k) => <span key={k} className="bg-brand-600" />)}
             </span>
           </Link>
 
-          <div className="relative flex flex-1 flex-col rounded-b-2xl bg-white px-5 pb-7 pt-6">
+          <div className="relative flex flex-1 flex-col rounded-b-2xl bg-white px-4 pb-10 pt-4">
             {chip && (
-              <span className="absolute left-5 top-0 inline-flex max-w-[calc(100%-2.5rem)] -translate-y-1/2 items-center gap-1.5 rounded-lg border border-brand-100 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-700 shadow-md">
-                <Home size={13} aria-hidden="true" className="shrink-0 text-accent-500" /><span className="truncate">{chip}</span>
+              <span className="absolute left-4 top-0 inline-flex max-w-[calc(100%-2rem)] -translate-y-1/2 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-brand-700 shadow-sm">
+                <Home size={12} aria-hidden="true" className="shrink-0 text-accent-500" /><span className="truncate">{chip}</span>
               </span>
             )}
-            <h3 className="line-clamp-2 font-display text-lg font-bold leading-snug text-brand-800 transition group-hover:text-accent-600"><Link to={to} className="after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent-500">{title}</Link></h3>
-            {(date || place || facts.length > 0) && (
-              <div className={`mt-2.5 flex max-w-full min-w-0 flex-col gap-2.5 self-start rounded-xl border border-brand-100 border-l-4 border-l-accent-500 bg-brand-50/60 p-3 ${facts.length ? 'w-full self-stretch' : ''}`}>
-                {(date || place) && (
-                  <p className={`flex min-w-0 items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-wider text-brand-600 ${facts.length ? 'border-b border-dashed border-brand-200 pb-2' : ''}`}>
-                    {place ? <MapPin size={12} className="shrink-0 text-accent-500" aria-hidden="true" /> : <Calendar size={12} className="shrink-0 text-accent-500" aria-hidden="true" />}
-                    <span className="min-w-0 flex-1 truncate">{place || date}</span>
-                  </p>
-                )}
-                {facts.length > 0 && (
-                  <dl className="grid grid-cols-1 gap-x-3 gap-y-2.5 min-[480px]:grid-cols-2">
-                    {facts.map((f) => {
-                      const Icon = ICONS[f.icon] || Home;
-                      return (
-                        <div key={f.label} className="flex min-w-0 items-center gap-2">
-                          <span className="hdr-grad grid h-8 w-8 shrink-0 place-items-center rounded-lg text-white shadow-sm"><Icon size={15} aria-hidden="true" /></span>
-                          <span className="min-w-0 leading-tight">
-                            <dt className="text-[0.62rem] font-bold uppercase tracking-wider text-slate-400">{f.label}</dt>
-                            <dd className="break-words text-sm font-bold leading-snug text-brand-800">{f.value}</dd>
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </dl>
-                )}
-              </div>
+            <h3 className="line-clamp-2 font-display text-base font-bold leading-snug text-brand-800 transition group-hover:text-accent-600"><Link to={to} className="after:absolute after:inset-0 after:z-20 after:content-[''] focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-accent-500">{title}</Link></h3>
+            {(date || place) && (
+              <p className="mt-1.5 flex min-w-0 items-center gap-1.5 text-sm text-slate-500">
+                {place ? <MapPin size={14} className="shrink-0 text-accent-500" aria-hidden="true" /> : <Calendar size={14} className="shrink-0 text-accent-500" aria-hidden="true" />}
+                <span className="min-w-0 flex-1 truncate">{place || date}</span>
+              </p>
+            )}
+            {facts.length > 0 && (
+              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-slate-100 pt-3">
+                {facts.map((f) => {
+                  const Icon = ICONS[f.icon] || Home;
+                  return (
+                    <div key={f.label} className="flex min-w-0 items-center gap-2">
+                      <Icon size={16} strokeWidth={1.7} className="shrink-0 text-brand-500" aria-hidden="true" />
+                      <span className="min-w-0 leading-tight">
+                        <dt className="sr-only">{f.label}</dt>
+                        <dd className="line-clamp-2 break-words text-[0.8rem] font-bold leading-snug text-brand-800">{f.value}</dd>
+                      </span>
+                    </div>
+                  );
+                })}
+              </dl>
             )}
             <div className="mt-auto flex items-center justify-between pt-3">
-              <Link to={to} className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-brand-600 transition hover:text-accent-600">
-                <span className="h-0.5 w-6 rounded bg-accent-500 transition-all duration-300 group-hover:w-10" aria-hidden="true" />{cta}
-              </Link>
-              <Link to={to} aria-label={`${cta}: ${title}`} className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-brand-700 transition duration-500 group-hover:rotate-45 group-hover:bg-accent-500 group-hover:text-white"><ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <span className="text-sm font-bold text-brand-700 transition group-hover:text-accent-600">{cta}</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-accent-500 text-white transition duration-300 group-hover:rotate-45 group-hover:bg-brand-600" aria-hidden="true"><ArrowUpRight size={15} /></span>
             </div>
-            {/* the lawn */}
-            <span className="lawn pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden rounded-b-2xl" aria-hidden="true" />
+            {/* plain ground: the leaf sweep from the logo */}
+            <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-7 w-full rounded-b-2xl" viewBox="0 0 320 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 14C60 2 120 4 180 13S280 20 320 4V28H0Z" fill="#397d3f" />
+              <path d="M0 22C55 8 115 10 175 19S275 27 320 17V28H0Z" fill="#62bb3b" />
+            </svg>
           </div>
         </div>
       </div>

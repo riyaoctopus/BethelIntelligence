@@ -1,48 +1,72 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Building2, Home as HomeIcon, Sun, KeyRound, Sparkles, Landmark, Phone, BatteryCharging, Hammer, Sofa, Paintbrush, Zap, Droplets, Ruler, Axe, Quote, Star, ShieldCheck, BadgeCheck, Trees, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Check, Building2, Sparkles, Landmark, Phone, BatteryCharging, Hammer, Sofa, Paintbrush, Zap, Droplets, Ruler, Axe, Quote, Star, ShieldCheck, Home as HomeIcon, Trees, MapPin, Users } from 'lucide-react';
 import { useContent } from '../context/ContentContext.jsx';
 import { useApi } from '../lib/api.js';
 import HeroSlider from '../components/HeroSlider.jsx';
 import Reveal from '../components/Reveal.jsx';
-import RevealText from '../components/RevealText.jsx';
 import CountUp from '../components/CountUp.jsx';
-import SectionHeading from '../components/SectionHeading.jsx';
 import LoanBand from '../components/LoanBand.jsx';
+import MobileMarquee from '../components/MobileMarquee.jsx';
+import SectionHeading from '../components/SectionHeading.jsx';
 import PolaroidPair from '../components/PolaroidPair.jsx';
 import GableMosaic from '../components/GableMosaic.jsx';
 import Img from '../components/Img.jsx';
-import MobileMarquee from '../components/MobileMarquee.jsx';
 import NewLaunchCard from '../components/NewLaunchCard.jsx';
 import GableCard from '../components/GableCard.jsx';
 import HomeGuides from '../components/HomeGuides.jsx';
 import Seo from '../components/Seo.jsx';
+import { WaveEdge, WaveRule } from '../components/Wave.jsx';
 
 export const serviceIcons = { landmark: Landmark, battery: BatteryCharging, hammer: Hammer, sofa: Sofa, paintbrush: Paintbrush, zap: Zap, droplets: Droplets, ruler: Ruler, axe: Axe };
+
+const SECTION = 'py-16 sm:py-20';
+const CARD = 'rounded-xl border border-slate-200 bg-white transition duration-300 hover:border-brand-300 hover:shadow-lg hover:shadow-brand-900/5';
+
+// One heading style for the whole page: small label, title, short wave.
+function Head({ eyebrow, title, text, light = false, center = false, children }) {
+  return (
+    <div className={`flex flex-wrap items-end gap-x-10 gap-y-5 ${center ? 'justify-center text-center' : 'justify-between'}`}>
+      <Reveal className="max-w-2xl">
+        {eyebrow && <p className={`mb-3 text-xs font-bold uppercase tracking-[0.2em] ${light ? 'text-accent-400' : 'text-accent-600'}`}>{eyebrow}</p>}
+        <h2 className={`font-display text-[1.65rem] font-bold leading-tight sm:text-[2.1rem] ${light ? 'text-white' : 'text-brand-800'}`}>{title}</h2>
+        <WaveRule className={`mt-3 ${center ? 'mx-auto' : ''}`} />
+        {text && <p className={`mt-4 leading-relaxed ${light ? 'text-white/80' : 'text-slate-600'}`}>{text}</p>}
+      </Reveal>
+      {children}
+    </div>
+  );
+}
+
+const More = ({ to, children }) => (
+  <Link to={to} className="group inline-flex items-center gap-2 border-b-2 border-accent-500 pb-1 text-sm font-bold text-brand-800 transition hover:text-accent-600">
+    {children} <ArrowRight size={16} className="transition group-hover:translate-x-1" aria-hidden="true" />
+  </Link>
+);
 
 function QuickLinks() {
   const items = [
     { icon: Building2, title: 'Property', text: 'Plots, houses & apartments', to: '/property' },
-    { icon: Sparkles, title: 'New Launch Properties', text: 'Latest launches across Bengaluru', to: '/new-launch-properties', hot: true },
+    { icon: Sparkles, title: 'New Launch Properties', text: 'Latest launches across Bengaluru', to: '/new-launch-properties' },
     { icon: Landmark, title: 'Our Projects', text: 'Lodha, Godrej, Arvind & more', to: '/our-projects' },
     { icon: Phone, title: 'Contact Us', text: 'Get a free quote today', to: '/contact-us' },
   ];
   return (
-    <div className="container-x relative z-20 -mt-8 sm:-mt-10">
-      <ul className="grid grid-cols-2 gap-1.5 rounded-2xl bg-white p-1.5 shadow-2xl shadow-brand-900/15 lg:grid-cols-4">
-        {items.map(({ icon: Icon, title, text, to, hot }, i) => (
-          <Reveal as="li" key={to} delay={i * 80}>
-            <Link to={to} className={`group flex h-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 transition sm:gap-3 sm:px-3.5 duration-300 hover:-translate-y-1 ${hot ? 'bg-accent-500 text-white hover:bg-accent-600' : 'hover:bg-brand-50'}`}>
-              <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition group-hover:rotate-6 sm:h-10 sm:w-10 ${hot ? 'bg-white/20 text-white' : 'bg-brand-600 text-white'}`}><Icon size={20} aria-hidden="true" /></span>
+    <nav className="container-x relative z-20 -mt-10" aria-label="Quick links">
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 shadow-xl shadow-brand-900/10 lg:grid-cols-4">
+        {items.map(({ icon: Icon, title, text, to }) => (
+          <li key={to}>
+            <Link to={to} className="group flex h-full items-center gap-3 bg-white p-3.5 transition hover:bg-surface sm:p-5">
+              <Icon size={24} strokeWidth={1.6} className="shrink-0 text-accent-500" aria-hidden="true" />
               <span className="min-w-0">
-                <span className={`block font-display text-[0.8rem] font-bold leading-tight sm:truncate sm:text-[0.95rem] ${hot ? 'text-white' : 'text-brand-800'}`}>{title}</span>
-                <span className={`mt-0.5 hidden truncate text-xs sm:block ${hot ? 'text-white/85' : 'text-slate-500'}`}>{text}</span>
+                <span className="block font-display text-[0.82rem] font-bold leading-tight text-brand-800 sm:text-base">{title}</span>
+                <span className="mt-0.5 hidden text-xs text-slate-500 sm:block">{text}</span>
               </span>
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -86,33 +110,30 @@ function Intro({ d }) {
   const points = about.unique.items.slice(1, 5);
   const icons = [MapPin, Users, ShieldCheck, Ruler];
   return (
-    <section className="relative overflow-hidden bg-surface py-20">
-      <div className="pointer-events-none absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${d.bg})` }} aria-hidden="true" />
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:max-xl:gap-8">
-        <Reveal variant="stagger" className="lg:flex lg:flex-col lg:justify-between lg:self-stretch">
-          <p className="eyebrow self-start">{d.title}</p>
-          <RevealText as="h2" className="section-title mt-3" text={d.title} />
-          <h3 className="mt-4 font-sans text-sm font-bold uppercase tracking-wide text-brand-700 sm:text-base">{d.kicker}</h3>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">{d.text}</p>
-          <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3">
+    <section className={`relative isolate bg-white ${SECTION}`}>
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-60" style={{ backgroundImage: `url(${d.bg})` }} aria-hidden="true" />
+      <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <Head eyebrow={d.kicker} title={d.title} text={d.text} />
+          <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
             {points.map((u, i) => {
               const Icon = icons[i];
               return (
-                <li key={u.title} className="flex flex-col gap-2 lg:max-xl:items-center rounded-2xl border border-white bg-white/80 p-3 shadow-md shadow-brand-900/5 transition duration-300 hover:-translate-y-1 hover:border-accent-300 sm:flex-row sm:gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent-500 to-brand-600 text-white"><Icon size={17} aria-hidden="true" /></span>
-                  <span className="min-w-0"><span className="block font-display text-[0.82rem] font-bold leading-tight text-brand-800">{u.title}</span><span className="mt-1 block text-xs leading-snug text-slate-500 lg:max-xl:hidden">{u.text}</span></span>
-                </li>
+                <Reveal as="li" key={u.title} delay={i * 80} className="border-t border-slate-200 py-4">
+                  <h3 className="flex items-center gap-2.5 font-display text-base font-bold text-brand-800"><Icon size={19} strokeWidth={1.7} className="shrink-0 text-accent-500" aria-hidden="true" />{u.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{u.text}</p>
+                </Reveal>
               );
             })}
           </ul>
-          <div className="mt-6 flex flex-wrap items-center gap-6">
+          <Reveal className="mt-6 flex flex-wrap items-center gap-8">
             <Link to={d.cta.to} className="btn-accent">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
-            <div className="flex items-center gap-3">
-              <span className="font-display text-5xl font-extrabold text-brand-600"><CountUp value="18+" /></span>
-              <span className="max-w-[6rem] text-sm font-medium leading-tight text-slate-600">{d.badge}</span>
-            </div>
-          </div>
-        </Reveal>
+            <p className="flex items-center gap-3">
+              <span className="font-display text-4xl font-bold text-brand-700"><CountUp value="18+" /></span>
+              <span className="max-w-[6rem] text-sm leading-tight text-slate-600">{d.badge}</span>
+            </p>
+          </Reveal>
+        </div>
         <IntroArt src={d.images[0]} />
       </div>
     </section>
@@ -121,10 +142,8 @@ function Intro({ d }) {
 
 function Who({ d }) {
   return (
-    <section className="relative overflow-hidden bg-white py-20 sm:py-24">
-      <span className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-50" aria-hidden="true" />
-      <span className="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-accent-500/10 blur-2xl" aria-hidden="true" />
-      <div className="container-x relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+    <section className={`bg-surface ${SECTION}`}>
+      <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal variant="left" className="relative mx-auto aspect-square w-full max-w-lg [container-type:inline-size] max-lg:order-last lg:mx-0">
           <svg width="0" height="0" className="absolute" aria-hidden="true">
             <clipPath id="who-notch" clipPathUnits="objectBoundingBox">
@@ -145,20 +164,20 @@ function Who({ d }) {
           </div>
           <span className="absolute right-0 top-0 h-[9%] w-[33.6%] bg-[radial-gradient(#2b4c9b_1.6px,transparent_1.6px)] [background-size:12px_12px] opacity-40" aria-hidden="true" />
         </Reveal>
-        <Reveal variant="stagger">
-          <p className="eyebrow">{d.kicker}</p>
-          <RevealText as="h2" className="section-title mt-3" text={d.title} />
-          <span className="mt-4 block h-1 w-14 rounded bg-accent-500" aria-hidden="true" />
-          <p className="mt-5 text-base leading-relaxed text-slate-600">{d.text}</p>
-          <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:gap-3">
+        <div>
+          <Head eyebrow={d.kicker} title={d.title} text={d.text} />
+          <ul className="mt-6 grid grid-cols-2 gap-x-6">
             {d.list.map((t) => (
-              <li key={t} className="group flex items-center gap-2 rounded-xl border border-brand-100 bg-white px-2.5 py-2 text-[0.8rem] font-semibold leading-tight text-brand-800 shadow-sm last:odd:col-span-2 sm:gap-3 sm:px-4 sm:py-3 sm:text-base transition duration-300 hover:-translate-y-0.5 hover:border-accent-300 hover:shadow-md">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-500 text-white shadow shadow-accent-500/40 transition group-hover:scale-110 sm:h-7 sm:w-7"><Check size={14} aria-hidden="true" /></span>{t}
+              <li key={t} className="flex items-center gap-2.5 border-b border-slate-200 py-3 text-sm font-semibold text-brand-800 sm:text-base">
+                <Check size={16} className="shrink-0 text-accent-500" aria-hidden="true" />{t}
               </li>
             ))}
           </ul>
-          <Link to={d.cta.to} className="btn-accent mt-8">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
-        </Reveal>
+          <div className="mt-8 flex flex-wrap items-center gap-8">
+            <Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
+            <p className="text-sm text-slate-600"><b className="mr-2 font-display text-2xl text-brand-700"><CountUp value={d.badge.value} /></b>{d.badge.label}</p>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -166,75 +185,69 @@ function Who({ d }) {
 
 function Dream({ d }) {
   return (
-    <section className="relative overflow-hidden bg-surface py-20 sm:py-24">
-      <span className="pointer-events-none absolute -right-32 -top-24 h-96 w-96 rounded-full bg-brand-100/60 blur-3xl" aria-hidden="true" />
-      <div className="container-x relative">
-        <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <Reveal variant="stagger">
-            <p className="eyebrow">Bethel Associates</p>
-            <RevealText as="h2" className="section-title mt-3" text={d.title} />
-            <span className="mt-4 block h-1 w-14 rounded bg-accent-500" aria-hidden="true" />
-            <p className="mt-5 rounded-r-xl border-l-4 border-accent-500 bg-white/70 py-2 pl-4 pr-3 text-sm font-bold uppercase tracking-wide text-brand-700">{d.subtitle}</p>
-            {d.paras.map((p) => <p key={p} className="mt-4 leading-relaxed text-slate-600">{p}</p>)}
-            <Link to={d.cta.to} className="btn-accent mt-8">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link>
-          </Reveal>
-
-          <PolaroidPair d={d} />
-        </div>
-
-        {/* stats band */}
-        <ul className="relative mt-16 grid grid-cols-3 overflow-hidden rounded-3xl bg-gradient-to-r from-brand-900 via-brand-800 to-brand-600 shadow-2xl shadow-brand-900/30">
-          <span className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full bg-accent-500/25 blur-2xl" aria-hidden="true" />
-          {d.stats.map((s, i) => (
-            <Reveal as="li" key={s.label} delay={i * 120} className="relative flex flex-col items-center gap-2 border-l border-white/10 px-1.5 py-5 text-center first:border-l-0 sm:flex-row sm:justify-center sm:gap-4 sm:px-6 sm:py-6 sm:text-left">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white shadow-lg sm:h-14 sm:w-14 sm:rounded-2xl"><img src={s.icon} alt="" aria-hidden="true" className="h-7 w-7 object-contain sm:h-9 sm:w-9" /></span>
-              <div className="min-w-0"><p className="font-display text-2xl font-extrabold text-white sm:text-4xl"><CountUp value={s.value} /></p><p className="text-[0.58rem] font-semibold uppercase leading-tight tracking-wider text-accent-400 sm:text-xs">{s.label}</p></div>
+    <>
+      <section className={`bg-white ${SECTION}`}>
+        <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div>
+            <Head eyebrow="Bethel Associates" title={d.title} />
+            <Reveal>
+              <p className="mt-5 text-sm font-bold uppercase leading-relaxed tracking-wide text-brand-700">{d.subtitle}</p>
+              {d.paras.map((p) => <p key={p} className="mt-4 leading-relaxed text-slate-600">{p}</p>)}
+              <div className="mt-8"><More to={d.cta.to}>{d.cta.label}</More></div>
             </Reveal>
+          </div>
+          <div className="self-center py-4">
+            <PolaroidPair d={d} />
+          </div>
+        </div>
+      </section>
+      <section className="relative bg-brand-900 py-14 text-white sm:py-20" aria-label="Our numbers">
+        <WaveEdge side="top" color="#ffffff" />
+        <ul className="container-x grid grid-cols-3 divide-x divide-white/15 text-center">
+          {d.stats.map((s) => (
+            <li key={s.label} className="px-2">
+              <span className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-lg bg-white sm:h-14 sm:w-14"><img src={s.icon} alt="" aria-hidden="true" className="h-8 w-8 object-contain sm:h-9 sm:w-9" /></span>
+              <p className="font-display text-3xl font-bold sm:text-5xl"><CountUp value={s.value} /></p>
+              <p className="mt-2 text-[0.65rem] font-semibold uppercase leading-tight tracking-wider text-accent-400 sm:text-xs">{s.label}</p>
+            </li>
           ))}
         </ul>
-      </div>
-    </section>
+        <WaveEdge color="#f6f8fc" />
+      </section>
+    </>
   );
 }
 
-function ImageCard({ image, title, text, place, to, i = 0, cta = 'Read more' }) {
-  return <GableCard to={to} image={image} title={title} text={text} place={place} cta={cta} index={i} />;
-}
-
-function AboutBethel({ a, site }) {
-  // the second paragraph ends with the list of categories the agency serves: show that list as chips
+function AboutBethel({ a }) {
+  // the second paragraph ends with the list of categories the agency serves: show that as its own list
   const listText = (a.paras[1].split('categories:')[1] || '').replace(/\.$/, '');
   const categories = listText.split(',').map((t) => t.trim()).filter(Boolean);
   const story = a.paras[1].split('categories:')[0].replace(/\s*It is known to provide top service in the following\s*$/i, '').trim();
   return (
-    <section className="relative isolate overflow-hidden bg-white py-20 sm:py-24">
-      <span className="pointer-events-none absolute -left-24 top-10 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <Reveal variant="stagger">
-          <p className="eyebrow">Our story</p>
-          <RevealText as="h2" className="section-title mt-3" text={a.title} />
-          <span className="mt-4 flex gap-1.5" aria-hidden="true"><span className="h-1.5 w-16 rounded-full bg-accent-500" /><span className="h-1.5 w-6 rounded-full bg-brand-600" /></span>
-          <p className="mt-6 text-lg leading-relaxed text-slate-700">{a.paras[0]}</p>
-          <p className="mt-4 leading-relaxed text-slate-600">{story}</p>
+    <section className={`bg-surface ${SECTION}`}>
+      <div className="container-x grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+        <div>
+          <Head eyebrow="Our story" title={a.title} />
+          <Reveal>
+            <p className="mt-5 leading-relaxed text-slate-700">{a.paras[0]}</p>
+            <p className="mt-4 leading-relaxed text-slate-600">{story}</p>
+            <div className="mt-8"><More to="/about-us">Know more about us</More></div>
+          </Reveal>
+        </div>
+        <Reveal className="self-center">
+          <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4">
+            <Img src={a.images[0]} alt="NRI layout plots" className="aspect-[4/3] w-full rounded-xl object-cover" />
+            <Img src={a.images[1]} alt="Find your dream house" className="aspect-[4/3] w-full rounded-xl object-cover" />
+          </div>
+          <blockquote className="border-l-4 border-accent-500 pl-6 font-display text-xl leading-snug text-brand-800 sm:text-2xl">{a.quote}</blockquote>
           {categories.length > 1 && (
             <>
-              <p className="mt-6 text-xs font-extrabold uppercase tracking-[0.18em] text-brand-600">Categories we serve</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {categories.map((t) => <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-brand-100 bg-brand-50/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-700"><Check size={13} className="text-accent-500" aria-hidden="true" />{t}</li>)}
+              <p className="mt-10 text-xs font-bold uppercase tracking-[0.2em] text-accent-600">Categories we serve</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-6">
+                {categories.map((t) => <li key={t} className="border-b border-slate-200 py-2.5 text-sm font-semibold text-brand-800">{t}</li>)}
               </ul>
             </>
           )}
-          <Link to="/about-us" className="btn-accent mt-8">Know more about us <ArrowRight size={16} aria-hidden="true" /></Link>
-        </Reveal>
-        <Reveal variant="right" className="relative mx-auto w-full max-w-xl">
-          <div className="grid grid-cols-2 gap-4">
-            <Img src={a.images[0]} alt="NRI layout plots" className="aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
-            <Img src={a.images[1]} alt="Find your dream house" className="mt-8 aspect-[4/5] w-full rounded-3xl object-cover shadow-xl" />
-          </div>
-          <figure className="relative -mt-6 ml-4 mr-4 overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 to-brand-700 p-5 pl-7 text-white shadow-2xl shadow-brand-900/30 sm:ml-10 sm:mr-0">
-            <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-accent-500 to-sky-400" aria-hidden="true" />
-            <blockquote className="font-display text-lg font-bold italic leading-snug sm:text-xl">{a.quote}</blockquote>
-          </figure>
         </Reveal>
       </div>
     </section>
@@ -243,16 +256,12 @@ function AboutBethel({ a, site }) {
 
 function BestPlace({ d }) {
   return (
-    <section className="bg-surface py-20">
+    <section className={`bg-white ${SECTION}`}>
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading center={false} title={d.title} />
-          <Reveal className="hidden sm:block"><Link to={d.cta.to} className="btn-outline-dark">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+        <Head eyebrow="Properties" title={d.title}><More to={d.cta.to}>{d.cta.label}</More></Head>
+        <div className="m-scroll mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {d.cards.map((c, i) => <GableCard key={c.title} index={i} to={c.to} image={c.image} title={c.title} text={c.text} cta="Read more" />)}
         </div>
-        <div className="m-scroll mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
-          {d.cards.map((c, i) => <ImageCard key={c.title} i={i} {...c} />)}
-        </div>
-        <Reveal className="mt-4 text-center sm:hidden"><Link to={d.cta.to} className="btn-outline-dark">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>
   );
@@ -265,25 +274,21 @@ function NewLaunches() {
   if (!list.length) return null;
   const types = [['apartment', 'Apartments', Building2], ['villa', 'Villas', HomeIcon], ['plot', 'Plots', Trees]].map(([v, l, I]) => ({ v, l, I, n: all.filter((p) => p.category === v).length })).filter((t) => t.n);
   return (
-    <section className="relative isolate overflow-clip bg-[linear-gradient(180deg,#eef3fb,#f6f8fc_70%,#ffffff)] py-20">
-      <span className="pointer-events-none absolute -left-24 top-10 -z-10 h-80 w-80 rounded-full bg-accent-500/10 blur-3xl" aria-hidden="true" />
-      <span className="pointer-events-none absolute -right-24 bottom-10 -z-10 h-96 w-96 rounded-full bg-brand-500/10 blur-3xl" aria-hidden="true" />
+    <section className={`bg-surface ${SECTION}`}>
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading center={false} eyebrow="Just launched" title="New Launch Properties" text="Explore the latest apartments, villas and plots launching across Bengaluru." />
-          <Reveal className="hidden sm:block"><Link to="/new-launch-properties" className="btn-accent">View all new launches <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
-        </div>
-        <Reveal className="no-scrollbar -mx-4 mt-8 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-          {types.map(({ v, l, I, n }) => (
-            <Link key={v} to={`/new-launch-properties?category=${v}`} className="inline-flex shrink-0 items-center gap-2 rounded-full border border-brand-100 bg-white px-4 py-2.5 text-sm font-bold text-brand-800 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-400 hover:text-accent-600">
-              <span className="hdr-grad grid h-7 w-7 place-items-center rounded-full text-white"><I size={14} aria-hidden="true" /></span>{l}<span className="rounded-full bg-brand-50 px-2 text-xs font-extrabold text-brand-700">{n}</span>
-            </Link>
-          ))}
-        </Reveal>
+        <Head eyebrow="Just launched" title="New Launch Properties" text="Explore the latest apartments, villas and plots launching across Bengaluru.">
+          <div className="no-scrollbar flex max-w-full gap-2 overflow-x-auto">
+            {types.map(({ v, l, I, n }) => (
+              <Link key={v} to={`/new-launch-properties?category=${v}`} className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-brand-800 transition hover:border-accent-400 hover:text-accent-600">
+                <I size={15} className="text-accent-500" aria-hidden="true" />{l}<span className="text-xs text-slate-500">{n}</span>
+              </Link>
+            ))}
+          </div>
+        </Head>
         <div className="m-scroll mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => <NewLaunchCard key={p.id} property={p} index={i} />)}
         </div>
-        <Reveal className="mt-10 text-center"><Link to="/new-launch-properties" className="btn-outline-dark">Browse all {all.length} new launches <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+        <div className="mt-10 text-center"><More to="/new-launch-properties">Browse all {all.length} new launches</More></div>
       </div>
     </section>
   );
@@ -291,16 +296,12 @@ function NewLaunches() {
 
 function RealService({ d }) {
   return (
-    <section className="bg-brand-50 py-20">
+    <section className={`bg-white ${SECTION}`}>
       <div className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading center={false} title={d.title} />
-          <Reveal className="hidden sm:block"><Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
+        <Head eyebrow="Our projects" title={d.title}><More to={d.cta.to}>{d.cta.label}</More></Head>
+        <div className="m-scroll mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {d.cards.map((c, i) => <GableCard key={c.slug} index={i} to={`/${c.slug}`} image={c.image} title={c.title} place={c.text.replace(/\.$/, '')} cta="Read more" />)}
         </div>
-        <div className="m-scroll mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
-          {d.cards.map((c, i) => <ImageCard key={c.slug} i={i} image={c.image} title={c.title} place={c.text.replace(/\.$/, '')} to={`/${c.slug}`} />)}
-        </div>
-        <Reveal className="mt-4 text-center sm:hidden"><Link to={d.cta.to} className="btn-brand">{d.cta.label} <ArrowRight size={16} aria-hidden="true" /></Link></Reveal>
       </div>
     </section>
   );
@@ -344,7 +345,6 @@ function UnderOneRoof({ d }) {
     </section>
   );
 }
-
 
 function Services({ main, loans, services, details = [], title, loanLine }) {
   const mainTitles = main.map((m) => m.title);
@@ -563,12 +563,12 @@ export default function Home() {
   return (
     <>
       <Seo />
-      <HeroSlider slides={h.heroSlides} />
+      <HeroSlider />
       <QuickLinks />
       <Intro d={h.intro} />
       <Who d={h.who} />
       <Dream d={h.dream} />
-      <AboutBethel a={c.about} site={c.site} />
+      <AboutBethel a={c.about} />
       <BestPlace d={h.bestPlace} />
       <NewLaunches />
       <RealService d={h.realService} />

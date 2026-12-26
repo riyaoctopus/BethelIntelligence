@@ -11,6 +11,7 @@ const COLS = 40;
 const ROWS = 22;
 const N = (COLS + 1) * (ROWS + 1);
 const TRANSITION = 2000;
+const SPEED = 0.45; // how fast the wind waves travel (1 = brisk)
 const ASPECT = 1.35; // canvas width / height
 const FOV = (26 * Math.PI) / 180;
 
@@ -244,7 +245,7 @@ export default function ClothBanner({ images, className = '', onImage }) {
     cv.addEventListener('pointerleave', onLeave);
     cv.addEventListener('pointercancel', onLeave);
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: 0 });
-    io.observe(cv);
+    io.observe(cv.closest('section') || cv); // keep changing while any of the hero is on screen
 
     const bind = (a, b) => {
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, textures[a] || textures[0]);
@@ -252,7 +253,8 @@ export default function ClothBanner({ images, className = '', onImage }) {
     };
 
     const step = (t) => {
-      const wind = (1 + gust * 3.5) * (1 + 0.35 * Math.sin(t * 0.45));
+      t *= SPEED;
+      const wind = (0.8 + gust * 1.5) * (1 + 0.35 * Math.sin(t * 0.45));
       for (let j = 1; j <= ROWS; j++) {
         const fall = j / ROWS;
         for (let i = 0; i <= COLS; i++) {
@@ -382,7 +384,7 @@ export default function ClothBanner({ images, className = '', onImage }) {
   }
   return (
     <div className={className}>
-      <canvas ref={canvas} role="img" aria-label={main.alt} className="block aspect-[1.35/1] w-full touch-pan-y drop-shadow-[0_30px_40px_rgb(0_0_0/0.55)]" />
+      <canvas ref={canvas} role="img" aria-label={main.alt} className="block aspect-[1.35/1] w-full touch-pan-y cloth-glow" />
     </div>
   );
 }
